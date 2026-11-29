@@ -369,7 +369,8 @@ const moves = {};
 for (const [id, m] of Object.entries(movesPBS)) {
   const flags = list(m.Flags);
   const entry = {
-    type: typeName(m.Type),
+    // The calc has no Stellar type: Stellar moves (Tera Shield) are typeless here
+    type: typeName(m.Type) === 'Stellar' ? '???' : typeName(m.Type),
     category: m.Category || 'Status',
     bp: Number(m.Power) || 0,
     priority: Number(m.Priority) || 0,

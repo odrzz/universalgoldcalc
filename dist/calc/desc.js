@@ -667,6 +667,12 @@ function squashMultihit(gen, d, hits, err) {
         return d;
     }
 }
+function withSecondAbility(ability, pokemon) {
+    var second = pokemon.secondAbility();
+    if (!ability || !second || ability !== pokemon.ability)
+        return ability;
+    return "".concat(ability, " + ").concat(second);
+}
 function buildDescription(description, attacker, defender) {
     var _a = __read(getDescriptionLevels(attacker, defender), 2), attackerLevel = _a[0], defenderLevel = _a[1];
     var output = '';
@@ -679,7 +685,7 @@ function buildDescription(description, attacker, defender) {
     output = appendIfSet(output, attackerLevel);
     output = appendIfSet(output, description.attackEVs);
     output = appendIfSet(output, description.attackerItem);
-    output = appendIfSet(output, description.attackerAbility);
+    output = appendIfSet(output, withSecondAbility(description.attackerAbility, attacker));
     output = appendIfSet(output, description.rivalry);
     if (description.isBurned) {
         output += 'burned ';
@@ -740,7 +746,7 @@ function buildDescription(description, attacker, defender) {
         output += '/ ' + description.defenseEVs + ' ';
     }
     output = appendIfSet(output, description.defenderItem);
-    output = appendIfSet(output, description.defenderAbility);
+    output = appendIfSet(output, withSecondAbility(description.defenderAbility, defender));
     if (description.isTabletsOfRuin) {
         output += 'Tablets of Ruin ';
     }

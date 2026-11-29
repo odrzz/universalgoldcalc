@@ -637,6 +637,7 @@ q
 			} else {
 				setSelectValueIfValid(abilityObj, set.ability, abilityFallback);
 				setSelectValueIfValid(itemObj, set.item, "");
+				pokeObj.data("ugRareSet", set); // Universal Gold: Form / Ability 2 (applied below)
 			}
 			var setMoves = set.moves;
 			if (randset) {
@@ -951,6 +952,8 @@ function createPokemon(pokeInfo) {
 			isSaltCure: pokeInfo.find(".saltcure").is(":checked"),
 			alliesFainted: parseInt(pokeInfo.find(".alliesFainted").val()),
 			teraType: teraType,
+			rareForm: pokeInfo.find(".rareForm").val() || undefined,
+			ability2: pokeInfo.find(".ability2-row").is(":visible") ? (pokeInfo.find("select.ability2").val() || undefined) : undefined,
 			boosts: boosts,
 			curHP: curHP,
 			status: CALC_STATUS[pokeInfo.find(".status").val()],
@@ -2166,4 +2169,81 @@ $("#mainResult").click(function () {
 			document.getElementById('tooltipText').style.visibility = 'hidden';
 		}, 2000);
 	});
+});
+
+//------------------------------------------------------------------------------
+// Universal Gold: rare forms, Form Orbs and the Universal Orb's second ability.
+// The damage rules are in calc/src (Pokemon#orb / #secondAbility, mechanics/gen789.ts).
+//------------------------------------------------------------------------------
+var UG_FORM_ORB = {"Universal": "Universal Orb", "Stellar": "Stellar Orb", "Nova": "Nova Orb"};
+
+function ugSpeciesName(pokeInfo) {
+	var setName = pokeInfo.find("input.set-selector").val() || "";
+	var name = setName.indexOf(" (") >= 0 ? setName.substring(0, setName.indexOf(" (")) : setName;
+	var forme = pokeInfo.find(".forme");
+	if (forme.is(":visible") && forme.val()) name = forme.val();
+	return name;
+}
+
+// Shows the Ability 2 box for Universal forms and a hint when the Orb is missing.
+// reset: pick the default second ability (the Hidden Ability, or a regular one if it has the HA).
+function ugRefreshRareForm(pokeInfo, reset) {
+	var form = pokeInfo.find(".rareForm").val();
+	var orb = UG_FORM_ORB[form];
+	var item = pokeInfo.find(".item").val();
+	var hint = pokeInfo.find(".orb-hint");
+	if (!orb) hint.text("");
+	else if (item === orb) hint.text("Orb active");
+	else hint.text("needs " + orb);
+	var row = pokeInfo.find(".ability2-row");
+	var select = pokeInfo.find("select.ability2");
+	if (form !== "Universal") {
+		row.hide();
+		return;
+	}
+	var species = pokedex && pokedex[ugSpeciesName(pokeInfo)];
+	var first = pokeInfo.find(".ability").val();
+	var own = [];
+	if (species && species.abilities) {
+		["0", "1", "H"].forEach(function (k) {
+			var a = species.abilities[k];
+			if (a && own.indexOf(a) < 0) own.push(a);
+		});
+	}
+	var current = select.val();
+	if (current && current === first) reset = true; // never the same as Ability 1
+	if (reset || !select.children().length) {
+		var html = own.map(function (a) { return '<option value="' + a + '">' + a + '</option>'; }).join("");
+		html += '<option disabled>──────────</option>';
+		pokeInfo.find("select.ability option").each(function () {
+			var v = $(this).val();
+			if (v && own.indexOf(v) < 0) html += '<option value="' + v + '">' + v + '</option>';
+		});
+		select.html(html);
+		var hidden = species && species.abilities ? species.abilities.H : undefined;
+		var regular = own.filter(function (a) { return a !== hidden; });
+		var order = first === hidden ? regular.concat(hidden ? [hidden] : []) : (hidden ? [hidden] : []).concat(regular);
+		var pick = order.filter(function (a) { return a && a !== first; })[0];
+		select.val(reset ? (pick || "") : current);
+	}
+	row.show();
+}
+
+$(".rareForm").change(function () {
+	ugRefreshRareForm($(this).closest(".poke-info"), true);
+});
+$(".item, .ability").change(function () {
+	ugRefreshRareForm($(this).closest(".poke-info"), false);
+});
+// A new Pokémon or set: use the set's Form / Ability 2 (imported sets), otherwise none.
+$(".set-selector, .forme").change(function () {
+	var pokeInfo = $(this).closest(".poke-info");
+	var set = pokeInfo.data("ugRareSet");
+	pokeInfo.removeData("ugRareSet");
+	var form = set && UG_FORM_ORB[set.rareForm] ? set.rareForm : "";
+	pokeInfo.find(".rareForm").val(form);
+	ugRefreshRareForm(pokeInfo, true);
+	if (form === "Universal" && set.ability2 && set.ability2 !== pokeInfo.find(".ability").val()) {
+		setSelectValueIfValid(pokeInfo.find("select.ability2"), set.ability2, pokeInfo.find("select.ability2").val());
+	}
 });

@@ -17,6 +17,8 @@ export declare namespace State {
         originalCurHP?: number;
         status?: I.StatusName | '';
         teraType?: I.TypeName;
+        rareForm?: string;
+        ability2?: I.AbilityName;
         toxicCounter?: number;
         moves?: I.MoveName[];
         overrides?: Partial<I.Specie>;

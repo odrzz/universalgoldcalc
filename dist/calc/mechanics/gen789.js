@@ -84,7 +84,10 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     }
     var breaksProtect = move.breaksProtect || move.isZ || attacker.isDynamaxed ||
         (attacker.hasAbility('Unseen Fist') && move.flags.contact);
-    if (field.defenderSide.isProtected && !breaksProtect) {
+    var atkOrb = field.isMagicRoom ? undefined : attacker.orb();
+    var defOrb = field.isMagicRoom ? undefined : defender.orb();
+    var novaPierce = atkOrb === 'nova' && field.defenderSide.isProtected && !breaksProtect;
+    if (field.defenderSide.isProtected && !breaksProtect && !novaPierce) {
         desc.isProtected = true;
         return result;
     }
@@ -94,15 +97,21 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     if (!defenderIgnoresAbility && !defender.hasAbility('Poison Heal')) {
         if (attackerIgnoresAbility) {
             defender.ability = '';
+            defender.ability2 = undefined;
             desc.attackerAbility = attacker.ability;
         }
         if (moveIgnoresAbility) {
             defender.ability = '';
+            defender.ability2 = undefined;
         }
     }
     var isCritical = !defender.hasAbility('Battle Armor', 'Shell Armor') &&
         (move.isCrit || (attacker.hasAbility('Merciless') && defender.hasStatus('psn', 'tox'))) &&
-        move.timesUsed === 1;
+        move.timesUsed === 1 &&
+        defOrb !== 'stellar';
+    if (defOrb === 'stellar' && move.isCrit)
+        desc.defenderItem = defender.item;
+    var stellarBlast = move.named('Tera Blast') && !attacker.teraType && atkOrb === 'stellar';
     var type = move.type;
     if (move.named('Weather Ball')) {
         var holdingUmbrella = attacker.hasItem('Utility Umbrella');
@@ -171,7 +180,7 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     var isLiquidVoice = false;
     var isNormalize = false;
     var isUGTypeChange = false;
-    var noTypeChange = move.named('Revelation Dance', 'Judgment', 'Nature Power', 'Techno Blast', 'Multi Attack', 'Natural Gift', 'Weather Ball', 'Terrain Pulse') || (move.named('Tera Blast') && attacker.teraType);
+    var noTypeChange = move.named('Revelation Dance', 'Judgment', 'Nature Power', 'Techno Blast', 'Multi Attack', 'Natural Gift', 'Weather Ball', 'Terrain Pulse') || (move.named('Tera Blast') && attacker.teraType) || stellarBlast;
     if (!move.isZ && !noTypeChange) {
         var normal = move.hasType('Normal');
         if ((isAerilate = attacker.hasAbility('Aerilate') && normal)) {
@@ -211,6 +220,10 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     }
     if (move.named('Tera Blast') && attacker.teraType) {
         type = attacker.teraType;
+    }
+    if (stellarBlast) {
+        type = '???';
+        desc.attackerItem = attacker.item;
     }
     move.type = type;
     if ((attacker.hasAbility('Triage') && move.drain) ||
@@ -259,6 +272,12 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     if (typeEffectiveness === 0 && move.named('Thousand Arrows')) {
         typeEffectiveness = 1;
     }
+    if (typeEffectiveness === 0 && atkOrb === 'nova') {
+        typeEffectiveness = 0.5;
+        desc.attackerItem = attacker.item;
+    }
+    if (stellarBlast)
+        typeEffectiveness = 1;
     if (typeEffectiveness === 0) {
         return result;
     }
@@ -371,7 +390,7 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     var attack = calculateAttackSMSSSV(gen, attacker, defender, move, field, desc, isCritical);
     var attackSource = move.named('Foul Play') ? defender : attacker;
     if (move.named('Photon Geyser', 'Light That Burns The Sky') ||
-        (move.named('Tera Blast') && attackSource.teraType)) {
+        (move.named('Tera Blast') && (attackSource.teraType || stellarBlast))) {
         move.category = attackSource.stats.atk > attackSource.stats.spa ? 'Physical' : 'Special';
     }
     var attackStat = move.named('Shell Side Arm') &&
@@ -454,6 +473,11 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
         (attacker.isDynamaxed || (move.isZ && attacker.item && attacker.item.includes(' Z')))) {
         protect = true;
         desc.isProtected = true;
+    }
+    if (novaPierce) {
+        protect = true;
+        desc.isProtected = true;
+        desc.attackerItem = attacker.item;
     }
     var finalMod = (0, util_2.chainMods)(finalMods, 41, 131072);
     var childDamage;
@@ -908,7 +932,8 @@ function calculateAttackSMSSSV(gen, attacker, defender, move, field, desc, isCri
     var attack;
     var attackSource = move.named('Foul Play') ? defender : attacker;
     if (move.named('Photon Geyser', 'Light That Burns The Sky') ||
-        (move.named('Tera Blast') && attackSource.teraType)) {
+        (move.named('Tera Blast') && (attackSource.teraType ||
+            (attackSource.orb() === 'stellar' && !field.isMagicRoom)))) {
         move.category = attackSource.stats.atk > attackSource.stats.spa ? 'Physical' : 'Special';
     }
     var attackStat = move.named('Shell Side Arm') &&
@@ -1190,6 +1215,14 @@ function calculateFinalModsSMSSSV(gen, attacker, defender, move, field, desc, is
     }
     if (defender.isDynamaxed && move.named('Dynamax Cannon', 'Behemoth Blade', 'Behemoth Bash')) {
         finalMods.push(8192);
+    }
+    if (!field.isMagicRoom && attacker.orb() === 'nova') {
+        finalMods.push(4710);
+        desc.attackerItem = attacker.item;
+    }
+    if (!field.isMagicRoom && defender.orb() === 'stellar' && typeEffectiveness > 1) {
+        finalMods.push(3072);
+        desc.defenderItem = defender.item;
     }
     if (defender.hasAbility('Multiscale', 'Shadow Shield') &&
         defender.curHP() === defender.maxHP() &&

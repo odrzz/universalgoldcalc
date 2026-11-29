@@ -533,10 +533,24 @@
                                     <option value="5">Five allies fainted</option>
                             </select>
                     </div>
+                    <div class="ability2-row" style="display:none">
+                        <label for="ability2L1">Ability 2</label>
+                        <select class="ability2 calc-trigger" id="ability2L1" title="Universal Orb: this Pok&eacute;mon has both abilities at once."></select>
+                    </div>
                     <div class="gen-specific g2 g3 g4 g5 g6 g7 g8 g9">
                         <label for="itemL1">Item</label>
                         <select class="item terrain-trigger save-trigger calc-trigger" id="itemL1"></select>
                         <button id="ball-item"><img src="https://raw.githubusercontent.com/msikma/pokesprite/master/items/key-item/berry-pouch.png" alt=""></button>
+                    </div>
+                    <div class="gen-specific g8 g9">
+                        <label for="rareFormL1">Form</label>
+                        <select class="rareForm calc-trigger" id="rareFormL1" title="Universal Gold rare form. A Universal, Stellar or Nova Pok&eacute;mon holding its own Orb gets the Orb's gimmick.">
+                            <option value="">None</option>
+                            <option value="Universal">Universal</option>
+                            <option value="Stellar">Stellar</option>
+                            <option value="Nova">Nova</option>
+                        </select>
+                        <small class="orb-hint"></small>
                     </div>
                     <div>
                         <label for="statusL1">Status</label>
@@ -1453,9 +1467,23 @@
                                     <option value="5">Five allies fainted</option>
                             </select>
                     </div>
+                    <div class="ability2-row" style="display:none">
+                        <label for="ability2R1">Ability 2</label>
+                        <select class="ability2 calc-trigger" id="ability2R1" title="Universal Orb: this Pok&eacute;mon has both abilities at once."></select>
+                    </div>
                     <div class="gen-specific g2 g3 g4 g5 g6 g7 g8 g9">
                         <label for="itemR1">Item</label>
                         <select class="item terrain-trigger calc-trigger" id="itemR1"></select>
+                    </div>
+                    <div class="gen-specific g8 g9">
+                        <label for="rareFormR1">Form</label>
+                        <select class="rareForm calc-trigger" id="rareFormR1" title="Universal Gold rare form. A Universal, Stellar or Nova Pok&eacute;mon holding its own Orb gets the Orb's gimmick.">
+                            <option value="">None</option>
+                            <option value="Universal">Universal</option>
+                            <option value="Stellar">Stellar</option>
+                            <option value="Nova">Nova</option>
+                        </select>
+                        <small class="orb-hint"></small>
                     </div>
                     <div>
                         <label for="statusR1">Status</label>
@@ -1821,8 +1849,8 @@
     </script>
     <script type="text/javascript" src="./calc/util.js?8fa0c7ff"></script>
     <script type="text/javascript" src="./calc/stats.js?9220179f"></script>
-    <script type="text/javascript" src="./calc/data/species_ug.js?91d0bc89"></script>
-    <script type="text/javascript" src="./calc/data/species.js?52af16a9"></script>
+    <script type="text/javascript" src="./calc/data/species_ug.js?39a181f8"></script>
+    <script type="text/javascript" src="./calc/data/species.js?8edba39d"></script>
 	<script type="text/javascript" src="./js/data/sets/gen9.js?6eb5d131"></script>
     <script type="text/javascript" src="./js/data/sets/gen8.js?c461002b"></script>
     <script type="text/javascript" src="./js/data/sets/gen7.js?78168bde"></script>
@@ -1835,28 +1863,28 @@
     <script type="text/javascript" src="./js/data/truck.js"></script>
     <script type="text/javascript" src="./calc/data/types.js?feda570f"></script>
     <script type="text/javascript" src="./calc/data/natures.js?04f00dc5"></script>
-    <script type="text/javascript" src="./calc/data/abilities.js?62145546"></script>
-    <script type="text/javascript" src="./calc/data/moves.js?a2d9f1cb"></script>
-    <script type="text/javascript" src="./calc/data/items.js?26a5e1a7"></script>
+    <script type="text/javascript" src="./calc/data/abilities.js?bd210d2c"></script>
+    <script type="text/javascript" src="./calc/data/moves.js?c6b893e3"></script>
+    <script type="text/javascript" src="./calc/data/items.js?517e5ea3"></script>
     <script type="text/javascript" src="./calc/data/index.js?083d2bc9"></script>
-    <script type="text/javascript" src="./calc/move.js?e195687c"></script>
-    <script type="text/javascript" src="./calc/pokemon.js?ea90f3ad"></script>
-    <script type="text/javascript" src="./calc/field.js?2c7f95da"></script>
+    <script type="text/javascript" src="./calc/move.js?67d3571b"></script>
+    <script type="text/javascript" src="./calc/pokemon.js?11ecd591"></script>
+    <script type="text/javascript" src="./calc/field.js?bbf04408"></script>
     <script type="text/javascript" src="./calc/items.js?6c1bfef0"></script>
-    <script type="text/javascript" src="./calc/mechanics/util.js?7aadb965"></script>
-    <script type="text/javascript" src="./calc/mechanics/gen789.js?a994e752"></script>
-    <script type="text/javascript" src="./calc/mechanics/gen56.js?cce0a8c6"></script>
-    <script type="text/javascript" src="./calc/mechanics/gen4.js?4ddec1cb"></script>
-    <script type="text/javascript" src="./calc/mechanics/gen3.js?cb5c8196"></script>
-    <script type="text/javascript" src="./calc/mechanics/gen12.js?dcacf6cc"></script>
-    <script type="text/javascript" src="./calc/calc.js?cd072314"></script>
-    <script type="text/javascript" src="./calc/desc.js?f9b3565c"></script>
-    <script type="text/javascript" src="./calc/result.js?d5c7552b"></script>
-    <script type="text/javascript" src="./calc/adaptable.js?afeb3759"></script>
-    <script type="text/javascript" src="./calc/index.js?2377cbc8"></script>
-    <script type="text/javascript" src="./js/shared_controls.js?d9de87e5"></script>
+    <script type="text/javascript" src="./calc/mechanics/util.js?6ad256d4"></script>
+    <script type="text/javascript" src="./calc/mechanics/gen789.js?453c980a"></script>
+    <script type="text/javascript" src="./calc/mechanics/gen56.js?7ba8f5e6"></script>
+    <script type="text/javascript" src="./calc/mechanics/gen4.js?c352a0ef"></script>
+    <script type="text/javascript" src="./calc/mechanics/gen3.js?1b8c8afc"></script>
+    <script type="text/javascript" src="./calc/mechanics/gen12.js?15338dfc"></script>
+    <script type="text/javascript" src="./calc/calc.js?40a2d9b1"></script>
+    <script type="text/javascript" src="./calc/desc.js?6ed8d121"></script>
+    <script type="text/javascript" src="./calc/result.js?9f8881b5"></script>
+    <script type="text/javascript" src="./calc/adaptable.js?92e49194"></script>
+    <script type="text/javascript" src="./calc/index.js?0b1745b9"></script>
+    <script type="text/javascript" src="./js/shared_controls.js?e5ac6b99"></script>
     <script type="text/javascript" src="./js/index_randoms_controls.js?e53c78dc"></script>
-    <script type="text/javascript" src="./js/moveset_import.js?c4eafe8c"></script>
+    <script type="text/javascript" src="./js/moveset_import.js?bc67b2a7"></script>
 </div>
 
 <div class="credits">Modification by ForwardFeed Originaly Created by Honko, maintained by Austin and Kris, Special thanks to Hzla

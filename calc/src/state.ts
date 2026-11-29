@@ -18,6 +18,10 @@ export namespace State {
     originalCurHP?: number;
     status?: I.StatusName | '';
     teraType?: I.TypeName;
+    /** Universal Gold rare form, e.g. 'Universal', 'Stellar', 'Nova', 'Partial Nova' */
+    rareForm?: string;
+    /** Universal Gold: the Universal Orb's second ability */
+    ability2?: I.AbilityName;
     toxicCounter?: number;
     moves?: I.MoveName[];
     overrides?: Partial<I.Specie>;

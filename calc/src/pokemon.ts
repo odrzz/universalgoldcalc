@@ -6,6 +6,14 @@ import {State} from './state';
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'] as I.StatID[];
 const SPC = new Set(['spc']);
 
+/** Universal Gold Form Orbs: a full rare form holding its own Orb gets that Orb's gimmick. */
+export type OrbGimmick = 'universal' | 'stellar' | 'nova';
+export const UG_FORM_ORBS: {[form: string]: {item: string; gimmick: OrbGimmick}} = {
+  Universal: {item: 'Universal Orb', gimmick: 'universal'},
+  Stellar: {item: 'Stellar Orb', gimmick: 'stellar'},
+  Nova: {item: 'Nova Orb', gimmick: 'nova'},
+};
+
 
 export class Pokemon implements State.Pokemon {
   gen: I.Generation;
@@ -24,6 +32,8 @@ export class Pokemon implements State.Pokemon {
   alliesFainted?: number;
   item?: I.ItemName;
   teraType?: I.TypeName;
+  rareForm?: string;
+  ability2?: I.AbilityName;
 
   nature: I.NatureName;
   ivs: I.StatsTable;
@@ -64,6 +74,8 @@ export class Pokemon implements State.Pokemon {
     this.isSaltCure = !!options.isSaltCure;
     this.alliesFainted = options.alliesFainted;
     this.teraType = options.teraType;
+    this.rareForm = options.rareForm;
+    this.ability2 = options.ability2;
     this.item = options.item;
     this.nature = options.nature || ('Serious' as I.NatureName);
     this.ivs = Pokemon.withDefault(gen, options.ivs, 31);
@@ -117,7 +129,23 @@ export class Pokemon implements State.Pokemon {
   }
 
   hasAbility(...abilities: string[]) {
-    return !!(this.ability && abilities.includes(this.ability));
+    if (this.ability && abilities.includes(this.ability)) return true;
+    // Universal Gold: a Universal Orb holder also has its second ability
+    const second = this.secondAbility();
+    return !!(second && abilities.includes(second));
+  }
+
+  /** Universal Gold: the gimmick from a held Form Orb (full rare form + its own Orb), or undefined. */
+  orb(): OrbGimmick | undefined {
+    if (!this.rareForm || !this.item || this.ability === 'Klutz') return undefined;
+    const orb = UG_FORM_ORBS[this.rareForm];
+    return orb && this.item === orb.item ? orb.gimmick : undefined;
+  }
+
+  /** Universal Gold: the Universal Orb's second ability, if it's active. */
+  secondAbility(): I.AbilityName | undefined {
+    if (!this.ability2 || !this.ability || this.ability2 === this.ability) return undefined;
+    return this.orb() === 'universal' ? this.ability2 : undefined;
   }
 
   hasItem(...items: string[]) {
@@ -164,6 +192,8 @@ export class Pokemon implements State.Pokemon {
       originalCurHP: this.originalCurHP,
       status: this.status,
       teraType: this.teraType,
+      rareForm: this.rareForm,
+      ability2: this.ability2,
       toxicCounter: this.toxicCounter,
       moves: this.moves.slice(),
       overrides: this.species,

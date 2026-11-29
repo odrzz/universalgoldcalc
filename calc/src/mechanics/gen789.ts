@@ -105,7 +105,11 @@ export function calculateSMSSSV(
   const breaksProtect = move.breaksProtect || move.isZ || attacker.isDynamaxed ||
   (attacker.hasAbility('Unseen Fist') && move.flags.contact);
 
-  if (field.defenderSide.isProtected && !breaksProtect) {
+  // Universal Gold: Nova Orb attacks hit through protection for 25% (applied with the Max-move rule below)
+  const atkOrb = field.isMagicRoom ? undefined : attacker.orb();
+  const defOrb = field.isMagicRoom ? undefined : defender.orb();
+  const novaPierce = atkOrb === 'nova' && field.defenderSide.isProtected && !breaksProtect;
+  if (field.defenderSide.isProtected && !breaksProtect && !novaPierce) {
     desc.isProtected = true;
     return result;
   }
@@ -132,10 +136,12 @@ export function calculateSMSSSV(
   if (!defenderIgnoresAbility && !defender.hasAbility('Poison Heal')) {
     if (attackerIgnoresAbility) {
       defender.ability = '' as AbilityName;
+      defender.ability2 = undefined;
       desc.attackerAbility = attacker.ability;
     }
     if (moveIgnoresAbility) {
       defender.ability = '' as AbilityName;
+      defender.ability2 = undefined;
     }
   }
 
@@ -143,7 +149,13 @@ export function calculateSMSSSV(
   // will not be a critical hit (UltiMario)
   const isCritical = !defender.hasAbility('Battle Armor', 'Shell Armor') &&
     (move.isCrit || (attacker.hasAbility('Merciless') && defender.hasStatus('psn', 'tox'))) &&
-    move.timesUsed === 1;
+    move.timesUsed === 1 &&
+    defOrb !== 'stellar'; // Universal Gold: Stellar Orb holders can't be crit
+  if (defOrb === 'stellar' && move.isCrit) desc.defenderItem = defender.item;
+
+  // Universal Gold: Tera Blast with the Stellar Orb (not Terastallized) is a typeless 80-power hit:
+  // neutral against everything, no same-type bonus, physical or special by the higher attacking stat.
+  const stellarBlast = move.named('Tera Blast') && !attacker.teraType && atkOrb === 'stellar';
 
   let type = move.type;
   if (move.named('Weather Ball')) {
@@ -214,7 +226,7 @@ export function calculateSMSSSV(
     'Natural Gift',
     'Weather Ball',
     'Terrain Pulse',
-  ) || (move.named('Tera Blast') && attacker.teraType);
+  ) || (move.named('Tera Blast') && attacker.teraType) || stellarBlast;
 
   if (!move.isZ && !noTypeChange) {
     const normal = move.hasType('Normal');
@@ -247,6 +259,10 @@ export function calculateSMSSSV(
 
   if (move.named('Tera Blast') && attacker.teraType) {
     type = attacker.teraType;
+  }
+  if (stellarBlast) {
+    type = '???' as TypeName; // shown as Stellar in the game; neutral and no STAB here
+    desc.attackerItem = attacker.item;
   }
 
   move.type = type;
@@ -308,6 +324,13 @@ export function calculateSMSSSV(
   if (typeEffectiveness === 0 && move.named('Thousand Arrows')) {
     typeEffectiveness = 1;
   }
+
+  // Universal Gold: Nova Orb turns type immunities into 0.5x hits (ability/item immunities still apply)
+  if (typeEffectiveness === 0 && atkOrb === 'nova') {
+    typeEffectiveness = 0.5;
+    desc.attackerItem = attacker.item;
+  }
+  if (stellarBlast) typeEffectiveness = 1;
 
   if (typeEffectiveness === 0) {
     return result;
@@ -455,7 +478,7 @@ export function calculateSMSSSV(
   const attack = calculateAttackSMSSSV(gen, attacker, defender, move, field, desc, isCritical);
   const attackSource = move.named('Foul Play') ? defender : attacker;
   if (move.named('Photon Geyser', 'Light That Burns The Sky') ||
-      (move.named('Tera Blast') && attackSource.teraType)) {
+      (move.named('Tera Blast') && (attackSource.teraType || stellarBlast))) {
     move.category = attackSource.stats.atk > attackSource.stats.spa ? 'Physical' : 'Special';
   }
   const attackStat =
@@ -569,6 +592,11 @@ export function calculateSMSSSV(
     (attacker.isDynamaxed || (move.isZ && attacker.item && attacker.item.includes(' Z')))) {
     protect = true;
     desc.isProtected = true;
+  }
+  if (novaPierce) {
+    protect = true;
+    desc.isProtected = true;
+    desc.attackerItem = attacker.item;
   }
 
   const finalMod = chainMods(finalMods, 41, 131072);
@@ -1142,8 +1170,10 @@ export function calculateAttackSMSSSV(
 ) {
   let attack: number;
   const attackSource = move.named('Foul Play') ? defender : attacker;
+  // Universal Gold: Stellar Orb Tera Blast also picks the higher attacking stat
   if (move.named('Photon Geyser', 'Light That Burns The Sky') ||
-      (move.named('Tera Blast') && attackSource.teraType)) {
+      (move.named('Tera Blast') && (attackSource.teraType ||
+        (attackSource.orb() === 'stellar' && !field.isMagicRoom)))) {
     move.category = attackSource.stats.atk > attackSource.stats.spa ? 'Physical' : 'Special';
   }
   const attackStat =
@@ -1506,6 +1536,16 @@ export function calculateFinalModsSMSSSV(
 
   if (defender.isDynamaxed && move.named('Dynamax Cannon', 'Behemoth Blade', 'Behemoth Bash')) {
     finalMods.push(8192);
+  }
+
+  // Universal Gold: Nova Orb +15% damage; Stellar Orb takes super-effective hits x0.75
+  if (!field.isMagicRoom && attacker.orb() === 'nova') {
+    finalMods.push(4710);
+    desc.attackerItem = attacker.item;
+  }
+  if (!field.isMagicRoom && defender.orb() === 'stellar' && typeEffectiveness > 1) {
+    finalMods.push(3072);
+    desc.defenderItem = defender.item;
   }
 
   if (defender.hasAbility('Multiscale', 'Shadow Shield') &&

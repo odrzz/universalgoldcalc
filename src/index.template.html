@@ -533,10 +533,24 @@
                                     <option value="5">Five allies fainted</option>
                             </select>
                     </div>
+                    <div class="ability2-row" style="display:none">
+                        <label for="ability2L1">Ability 2</label>
+                        <select class="ability2 calc-trigger" id="ability2L1" title="Universal Orb: this Pok&eacute;mon has both abilities at once."></select>
+                    </div>
                     <div class="gen-specific g2 g3 g4 g5 g6 g7 g8 g9">
                         <label for="itemL1">Item</label>
                         <select class="item terrain-trigger save-trigger calc-trigger" id="itemL1"></select>
                         <button id="ball-item"><img src="https://raw.githubusercontent.com/msikma/pokesprite/master/items/key-item/berry-pouch.png" alt=""></button>
+                    </div>
+                    <div class="gen-specific g8 g9">
+                        <label for="rareFormL1">Form</label>
+                        <select class="rareForm calc-trigger" id="rareFormL1" title="Universal Gold rare form. A Universal, Stellar or Nova Pok&eacute;mon holding its own Orb gets the Orb's gimmick.">
+                            <option value="">None</option>
+                            <option value="Universal">Universal</option>
+                            <option value="Stellar">Stellar</option>
+                            <option value="Nova">Nova</option>
+                        </select>
+                        <small class="orb-hint"></small>
                     </div>
                     <div>
                         <label for="statusL1">Status</label>
@@ -1453,9 +1467,23 @@
                                     <option value="5">Five allies fainted</option>
                             </select>
                     </div>
+                    <div class="ability2-row" style="display:none">
+                        <label for="ability2R1">Ability 2</label>
+                        <select class="ability2 calc-trigger" id="ability2R1" title="Universal Orb: this Pok&eacute;mon has both abilities at once."></select>
+                    </div>
                     <div class="gen-specific g2 g3 g4 g5 g6 g7 g8 g9">
                         <label for="itemR1">Item</label>
                         <select class="item terrain-trigger calc-trigger" id="itemR1"></select>
+                    </div>
+                    <div class="gen-specific g8 g9">
+                        <label for="rareFormR1">Form</label>
+                        <select class="rareForm calc-trigger" id="rareFormR1" title="Universal Gold rare form. A Universal, Stellar or Nova Pok&eacute;mon holding its own Orb gets the Orb's gimmick.">
+                            <option value="">None</option>
+                            <option value="Universal">Universal</option>
+                            <option value="Stellar">Stellar</option>
+                            <option value="Nova">Nova</option>
+                        </select>
+                        <small class="orb-hint"></small>
                     </div>
                     <div>
                         <label for="statusR1">Status</label>

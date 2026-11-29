@@ -30,6 +30,9 @@ function ExportPokemon(pokeInfo) {
 	finalText += pokemon.nature && gen > 2 ? pokemon.nature + " Nature" + "\n" : "";
 	finalText += pokemon.teraType && gen > 8 ? "Tera Type: " + pokemon.teraType : "";
 	finalText += pokemon.ability ? "Ability: " + pokemon.ability + "\n" : "";
+	// Universal Gold: rare form and the Universal Orb's second ability
+	finalText += pokemon.rareForm ? "Form: " + pokemon.rareForm + "\n" : "";
+	finalText += pokemon.rareForm === "Universal" && pokemon.ability2 ? "Ability 2: " + pokemon.ability2 + "\n" : "";
 	if (gen > 2) {
 		var EVs_Array = [];
 		for (var stat in pokemon.evs) {
@@ -132,7 +135,11 @@ function getStats(currentPoke, rows, offset) {
 	var currentTeraType;
 	var currentNature;
 	currentPoke.level = 100;
-	for (var x = offset; x < offset + 9; x++) {
+	currentPoke.rareForm = undefined; // Universal Gold (the species object is reused between imports)
+	currentPoke.ability2 = undefined;
+	for (var x = offset; x < offset + 11; x++) {
+		// stop at the moves or the blank line before the next Pokémon (don't read its lines)
+		if (!rows[x] || !rows[x].trim() || rows[x].trim()[0] === "-") break;
 		var currentRow = rows[x] ? rows[x].split(/[/:]/) : '';
 		var evs = {};
 		var ivs = {};
@@ -164,6 +171,15 @@ function getStats(currentPoke, rows, offset) {
 		currentAbility = rows[x] ? rows[x].trim().split(":") : '';
 		if (currentAbility[0] == "Ability") {
 			currentPoke.ability = currentAbility[1].trim();
+		}
+
+		// Universal Gold: "Form: Nova" and "Ability 2: Huge Power" lines from the game's export
+		var ugRow = rows[x] ? rows[x].trim().split(":") : '';
+		if (ugRow[0] == "Form" && ["Universal", "Stellar", "Nova"].indexOf((ugRow[1] || "").trim()) !== -1) {
+			currentPoke.rareForm = ugRow[1].trim();
+		}
+		if (ugRow[0] == "Ability 2" && ugRow[1]) {
+			currentPoke.ability2 = ugRow[1].trim();
 		}
 
 		currentTeraType = rows[x] ? rows[x].trim().split(":") : '';
@@ -237,6 +253,8 @@ function addToDex(poke) {
 	if (poke.teraType !== undefined) {
 		dexObject.teraType = poke.teraType;
 	}
+	if (poke.rareForm) dexObject.rareForm = poke.rareForm;
+	if (poke.ability2) dexObject.ability2 = poke.ability2;
 	dexObject.level = poke.level;
 	dexObject.evs = poke.evs;
 	dexObject.ivs = poke.ivs;

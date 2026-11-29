@@ -832,6 +832,14 @@ function squashMultihit(gen: Generation, d: number[], hits: number, err = true) 
   }
 }
 
+// Universal Gold: a Universal Orb holder's two abilities are shown together (the mechanics
+// record the first ability's name even when the second one is the one that applied).
+function withSecondAbility(ability: string | undefined, pokemon: Pokemon) {
+  const second = pokemon.secondAbility();
+  if (!ability || !second || ability !== pokemon.ability) return ability;
+  return `${ability} + ${second}`;
+}
+
 function buildDescription(description: RawDesc, attacker: Pokemon, defender: Pokemon) {
   const [attackerLevel, defenderLevel] = getDescriptionLevels(attacker, defender);
   let output = '';
@@ -844,7 +852,7 @@ function buildDescription(description: RawDesc, attacker: Pokemon, defender: Pok
   output = appendIfSet(output, attackerLevel);
   output = appendIfSet(output, description.attackEVs);
   output = appendIfSet(output, description.attackerItem);
-  output = appendIfSet(output, description.attackerAbility);
+  output = appendIfSet(output, withSecondAbility(description.attackerAbility, attacker));
   output = appendIfSet(output, description.rivalry);
   if (description.isBurned) {
     output += 'burned ';
@@ -903,7 +911,7 @@ function buildDescription(description: RawDesc, attacker: Pokemon, defender: Pok
     output += '/ ' + description.defenseEVs + ' ';
   }
   output = appendIfSet(output, description.defenderItem);
-  output = appendIfSet(output, description.defenderAbility);
+  output = appendIfSet(output, withSecondAbility(description.defenderAbility, defender));
   if (description.isTabletsOfRuin) {
     output += 'Tablets of Ruin ';
   }

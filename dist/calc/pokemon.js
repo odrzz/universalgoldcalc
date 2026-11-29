@@ -27,6 +27,11 @@ var stats_1 = require("./stats");
 var util_1 = require("./util");
 var STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 var SPC = new Set(['spc']);
+exports.UG_FORM_ORBS = {
+    Universal: { item: 'Universal Orb', gimmick: 'universal' },
+    Stellar: { item: 'Stellar Orb', gimmick: 'stellar' },
+    Nova: { item: 'Nova Orb', gimmick: 'nova' }
+};
 var Pokemon = (function () {
     function Pokemon(gen, name, options) {
         var e_1, _a;
@@ -45,6 +50,8 @@ var Pokemon = (function () {
         this.isSaltCure = !!options.isSaltCure;
         this.alliesFainted = options.alliesFainted;
         this.teraType = options.teraType;
+        this.rareForm = options.rareForm;
+        this.ability2 = options.ability2;
         this.item = options.item;
         this.nature = options.nature || 'Serious';
         this.ivs = Pokemon.withDefault(gen, options.ivs, 31);
@@ -101,7 +108,21 @@ var Pokemon = (function () {
         for (var _i = 0; _i < arguments.length; _i++) {
             abilities[_i] = arguments[_i];
         }
-        return !!(this.ability && abilities.includes(this.ability));
+        if (this.ability && abilities.includes(this.ability))
+            return true;
+        var second = this.secondAbility();
+        return !!(second && abilities.includes(second));
+    };
+    Pokemon.prototype.orb = function () {
+        if (!this.rareForm || !this.item || this.ability === 'Klutz')
+            return undefined;
+        var orb = exports.UG_FORM_ORBS[this.rareForm];
+        return orb && this.item === orb.item ? orb.gimmick : undefined;
+    };
+    Pokemon.prototype.secondAbility = function () {
+        if (!this.ability2 || !this.ability || this.ability2 === this.ability)
+            return undefined;
+        return this.orb() === 'universal' ? this.ability2 : undefined;
     };
     Pokemon.prototype.hasItem = function () {
         var items = [];
@@ -185,6 +206,8 @@ var Pokemon = (function () {
             originalCurHP: this.originalCurHP,
             status: this.status,
             teraType: this.teraType,
+            rareForm: this.rareForm,
+            ability2: this.ability2,
             toxicCounter: this.toxicCounter,
             moves: this.moves.slice(),
             overrides: this.species
