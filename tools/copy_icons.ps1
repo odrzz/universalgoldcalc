@@ -65,6 +65,8 @@ if (Test-Path $formMapFile) {
     New-Item -ItemType Directory -Force -Path $dest | Out-Null
     $count = 0
     foreach ($entry in $formMap.PSObject.Properties) {
+      # Names Windows can't use as a file name (Type: Null) just keep the normal icon in the calc
+      if ($entry.Name.IndexOfAny([System.IO.Path]::GetInvalidFileNameChars()) -ge 0) { continue }
       $src = Join-Path $srcDir ($entry.Value + '.png')
       if (-not (Test-Path $src)) { $src = Join-Path $srcDir (($entry.Value -split '_')[0] + '.png') }
       if (-not (Test-Path $src)) { continue }
