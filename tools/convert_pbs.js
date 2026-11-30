@@ -270,7 +270,10 @@ function statSpread(value, fallback) {
 }
 
 const POKEMON_KEYS = new Set(['Form', 'Name', 'Moves', 'Ability', 'AbilityIndex', 'Item', 'Gender', 'Nature',
-  'IV', 'EV', 'Happiness', 'Shiny', 'SuperShiny', 'Shadow', 'Ball']);
+  'IV', 'EV', 'Happiness', 'Shiny', 'SuperShiny', 'Shadow', 'Ball', 'RareForm', 'SecondAbility']);
+
+// Universal Gold rare forms (RareForm = UNIVERSAL/STELLAR/NOVA; partials are only cosmetic, so they're skipped).
+const RARE_FORMS = { UNIVERSAL: 'Universal', FULL: 'Universal', STELLAR: 'Stellar', NOVA: 'Nova' };
 
 const setdex = {};
 let index = 0;
@@ -316,6 +319,9 @@ for (const file of pbsFiles('trainers')) {
       set.moves = moveIds.map((m) => nameOf(movesPBS, m, 'Move'));
       if (mon.props.Nature) set.nature = guess(mon.props.Nature);
       if (mon.props.Item) set.item = nameOf(itemsPBS, mon.props.Item, 'Item');
+      const rare = RARE_FORMS[(mon.props.RareForm || '').trim().toUpperCase()];
+      if (rare) set.rareForm = rare;
+      if (rare === 'Universal' && mon.props.SecondAbility) set.ability2 = nameOf(abilitiesPBS, mon.props.SecondAbility, 'Ability');
       set.ivs = statSpread(mon.props.IV, TRAINER_IV);
       set.evs = statSpread(mon.props.EV, TRAINER_EV);
       set.index = index++;

@@ -537,7 +537,15 @@ $(".set-selector").change(function () {
 				}//this ruined my day
 				var newPoke = document.createElement("img");
 				newPoke.className = "opposite-pok right-side";
-				newPoke.src = `https://raw.githubusercontent.com/May8th1995/sprites/master/${pok_name}.png`;
+				// Universal Gold: show the trainer set's rare Form icon, if it has one
+				var ugId = next_poks[i].split("]")[1] || "";
+				var ugLabel = ugId.indexOf(" (") >= 0 ? ugId.slice(ugId.indexOf(" (") + 2, ugId.lastIndexOf(")")) : "";
+				var ugSet = (typeof SETDEX_SS !== "undefined" && SETDEX_SS[pok_name]) ? SETDEX_SS[pok_name][ugLabel] : null;
+				if (ugSet && ugSet.rareForm) {
+					ugSetBoxIcon(newPoke, {name: pok_name, rareForm: ugSet.rareForm});
+				} else {
+					newPoke.src = `https://raw.githubusercontent.com/May8th1995/sprites/master/${pok_name}.png`;
+				}
 				newPoke.title = `${next_poks[i]}, ${next_poks[i]} BP`;
 				nextTrainer=`${next_poks[i]}`
 				newPoke.dataset.id = `${CURRENT_TRAINER_POKS[i].split("]")[1]}`;
@@ -1501,15 +1509,34 @@ function get_trainer_names() {
 	}
 	return trainer_names
 }
+// Universal Gold: box/team icons show the set's rare Form (img/icons/<Form>/<name>.png),
+// falling back to the normal icon if that form icon is missing.
+function ugSetBoxIcon(img, poke) {
+	var normal = getSrcImgPokemon(poke);
+	delete img.dataset.ugTried;
+	delete img.dataset.ugName;
+	if (poke.rareForm && typeof UG_FORM_ORB !== "undefined" && UG_FORM_ORB[poke.rareForm]) {
+		img.dataset.ugFormFallback = normal;
+		img.src = "./img/icons/" + poke.rareForm + "/" + encodeURIComponent(poke.name) + ".png";
+		img.title = poke.rareForm + " " + poke.name;
+	} else {
+		delete img.dataset.ugFormFallback;
+		img.src = normal;
+		img.title = "";
+	}
+}
+
 function addBoxed(poke, box) {
-	if (document.getElementById(`${poke.name}${poke.nameProp}`)) {
-		//nothing to do it already exist
+	var existing = document.getElementById(`${poke.name}${poke.nameProp}`);
+	if (existing) {
+		// already boxed: just refresh its icon in case the Form changed
+		ugSetBoxIcon(existing, poke);
 		return
 	}
 	var newPoke = document.createElement("img");
 	newPoke.id = `${poke.name}${poke.nameProp}`
 	newPoke.className = "trainer-pok left-side";
-	newPoke.src = getSrcImgPokemon(poke);
+	ugSetBoxIcon(newPoke, poke);
 	newPoke.dataset.id = `${poke.name} (${poke.nameProp})`
 	newPoke.addEventListener("dragstart", dragstart_handler);
 	if (!box){
