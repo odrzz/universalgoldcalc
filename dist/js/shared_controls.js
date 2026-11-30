@@ -7,6 +7,13 @@ document.addEventListener('error', function (e) {
   var img = e.target;
   if (img.tagName !== 'IMG') return;
   var src = img.src;
+  if (img.dataset.ugFormFallback) {
+    // A rare-form icon is missing: show the normal icon instead
+    var normal = img.dataset.ugFormFallback;
+    delete img.dataset.ugFormFallback;
+    img.src = normal;
+    return;
+  }
   var isOnline = src.indexOf('May8th1995/sprites') !== -1;
   var isOurs = src.indexOf('/img/icons/') !== -1;
   if (isOnline && src !== img.dataset.ugTried) {
@@ -2185,10 +2192,34 @@ function ugSpeciesName(pokeInfo) {
 	return name;
 }
 
+// The top icon shows the selected Form (img/icons/<Universal|Stellar|Nova>/<name>.png, from the
+// game's Graphics/Pokemon/Cosmic icons); with no Form it goes back to the normal icon.
+function ugFormIcon(pokeInfo, form) {
+	var id = pokeInfo.prop("id");
+	var img = id === "p1" ? $("#p1mon")[0] : id === "p2" ? $("#p2mon")[0] : null;
+	if (!img) return;
+	var name = ugSpeciesName(pokeInfo);
+	if (!name) return;
+	var normal = getSrcImgPokemon({name: name});
+	delete img.dataset.ugTried;
+	delete img.dataset.ugName;
+	if (UG_FORM_ORB[form]) {
+		img.dataset.ugFormFallback = normal;
+		img.src = "./img/icons/" + form + "/" + encodeURIComponent(name) + ".png";
+		img.title = form + " " + name;
+	} else if (img.dataset.ugFormIcon) {
+		delete img.dataset.ugFormFallback;
+		img.src = normal;
+		img.title = "";
+	}
+	img.dataset.ugFormIcon = UG_FORM_ORB[form] ? form : "";
+}
+
 // Shows the Ability 2 box for Universal forms and a hint when the Orb is missing.
 // reset: pick the default second ability (the Hidden Ability, or a regular one if it has the HA).
 function ugRefreshRareForm(pokeInfo, reset) {
 	var form = pokeInfo.find(".rareForm").val();
+	ugFormIcon(pokeInfo, form);
 	var orb = UG_FORM_ORB[form];
 	var item = pokeInfo.find(".item").val();
 	var hint = pokeInfo.find(".orb-hint");
@@ -2236,7 +2267,11 @@ $(".item, .ability").change(function () {
 	ugRefreshRareForm($(this).closest(".poke-info"), false);
 });
 // A new Pokémon or set: use the set's Form / Ability 2 (imported sets), otherwise none.
-$(".set-selector, .forme").change(function () {
+// A forme change (Mega...) keeps the Form and refreshes its icon and Ability 2 list.
+$(".forme").change(function () {
+	ugRefreshRareForm($(this).closest(".poke-info"), false);
+});
+$(".set-selector").change(function () {
 	var pokeInfo = $(this).closest(".poke-info");
 	var set = pokeInfo.data("ugRareSet");
 	pokeInfo.removeData("ugRareSet");

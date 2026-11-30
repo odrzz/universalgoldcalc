@@ -412,6 +412,15 @@ for (const [key, name] of Object.entries(formNames)) {
 }
 fs.writeFileSync(path.join(__dirname, 'icon_map.json'), JSON.stringify(iconMap, null, 1));
 
+// The same for every calc name, base species included, for the rare-form icons
+// (Graphics/Pokemon/Cosmic/<Full|Stellar|Nova>/Icons), also used by tools/copy_icons.ps1.
+const formIconMap = {};
+for (const [id, name] of Object.entries(baseNames)) formIconMap[name] = id;
+for (const [key, name] of Object.entries(formNames)) {
+  if (!formIconMap[name]) formIconMap[name] = key.replace(',', '_');
+}
+fs.writeFileSync(path.join(__dirname, 'form_icon_map.json'), JSON.stringify(formIconMap, null, 1));
+
 console.log(`Wrote ${index} Pokémon from ${trainerCount} trainers to ${SETDEX_FILE}`);
 console.log(`Wrote ${Object.keys(species).length} species and forms to ${SPECIES_FILE}`);
 if (warnings.size) {
