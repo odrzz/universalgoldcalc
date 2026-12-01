@@ -231,7 +231,7 @@ th {
 .poke-info {
     width: 30em;
 }
-.field-info, .poke-import , .note-button{
+.field-info, .poke-import , .note-button, .color-codes{
     text-align: center;
     width: 27.5em;
 }

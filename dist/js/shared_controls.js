@@ -31,15 +31,42 @@ document.addEventListener('error', function (e) {
   }
 }, true);
 
-// Size our own icons to match; give online icons their normal size back when a slot is reused
+// Size our own icons to match the online ones. The Pokemon is drawn at UG_ICON_SIZE, and padding
+// makes the whole image (and so its Color Code box) the same size as a normal online icon.
+// Online icons get their normal size back when a slot is reused.
+var UG_REF_SIZE = null; // size of a normal online icon, measured once
+function ugSizeIcon(img) {
+  var isOurs = img.src.indexOf('/img/icons/') !== -1;
+  if (!isOurs) {
+    img.style.width = img.style.height = img.style.padding = img.style.boxSizing = img.style.objectFit = '';
+    img.style.imageRendering = '';
+    return;
+  }
+  var w = UG_REF_SIZE ? UG_REF_SIZE.w : UG_ICON_SIZE;
+  var h = UG_REF_SIZE ? UG_REF_SIZE.h : UG_ICON_SIZE;
+  img.style.boxSizing = 'border-box';
+  img.style.width = w + 'px';
+  img.style.height = h + 'px';
+  img.style.padding = Math.max(0, (h - UG_ICON_SIZE) / 2) + 'px ' + Math.max(0, (w - UG_ICON_SIZE) / 2) + 'px';
+  img.style.objectFit = 'contain';
+  img.style.imageRendering = 'pixelated';
+}
+(function () {
+  var ref = new Image();
+  ref.onload = function () {
+    UG_REF_SIZE = {w: ref.naturalWidth, h: ref.naturalHeight};
+    var imgs = document.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++) {
+      if (imgs[i].src.indexOf('/img/icons/') !== -1) ugSizeIcon(imgs[i]);
+    }
+  };
+  ref.src = UG_SPRITE_URL + 'Bulbasaur.png';
+})();
 document.addEventListener('load', function (e) {
   var img = e.target;
   if (img.tagName !== 'IMG') return;
-  var isOurs = img.src.indexOf('/img/icons/') !== -1;
-  if (!isOurs && img.src.indexOf('May8th1995/sprites') === -1) return;
-  img.style.width = isOurs ? UG_ICON_SIZE + 'px' : '';
-  img.style.height = isOurs ? UG_ICON_SIZE + 'px' : '';
-  img.style.imageRendering = isOurs ? 'pixelated' : '';
+  if (img.src.indexOf('/img/icons/') === -1 && img.src.indexOf('May8th1995/sprites') === -1) return;
+  ugSizeIcon(img);
 }, true);
 
 if (!Array.prototype.indexOf) {
