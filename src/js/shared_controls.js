@@ -2243,7 +2243,8 @@ function ugFormIcon(pokeInfo, form) {
 }
 
 // Shows the Ability 2 box for Universal forms and a hint when the Orb is missing.
-// reset: pick the default second ability (the Hidden Ability, or a regular one if it has the HA).
+// Ability 2 is "None" unless the Universal Orb is held; with the Orb it defaults to the
+// Hidden Ability (or a regular one if Ability 1 is the HA). reset: rebuild the list and re-pick.
 function ugRefreshRareForm(pokeInfo, reset) {
 	var form = pokeInfo.find(".rareForm").val();
 	ugFormIcon(pokeInfo, form);
@@ -2255,6 +2256,9 @@ function ugRefreshRareForm(pokeInfo, reset) {
 	else hint.text("needs " + orb);
 	var row = pokeInfo.find(".ability2-row");
 	var select = pokeInfo.find("select.ability2");
+	var hasOrb = item === "Universal Orb";
+	var hadOrb = pokeInfo.data("ugHadOrb");
+	pokeInfo.data("ugHadOrb", hasOrb);
 	if (form !== "Universal") {
 		row.hide();
 		return;
@@ -2268,21 +2272,26 @@ function ugRefreshRareForm(pokeInfo, reset) {
 			if (a && own.indexOf(a) < 0) own.push(a);
 		});
 	}
+	var hidden = species && species.abilities ? species.abilities.H : undefined;
+	var regular = own.filter(function (a) { return a !== hidden; });
+	var order = first === hidden ? regular.concat(hidden ? [hidden] : []) : (hidden ? [hidden] : []).concat(regular);
+	var pick = order.filter(function (a) { return a && a !== first; })[0] || "";
+
 	var current = select.val();
 	if (current && current === first) reset = true; // never the same as Ability 1
 	if (reset || !select.children().length) {
-		var html = own.map(function (a) { return '<option value="' + a + '">' + a + '</option>'; }).join("");
+		var html = '<option value="">None</option>';
+		html += own.map(function (a) { return '<option value="' + a + '">' + a + '</option>'; }).join("");
 		html += '<option disabled>──────────</option>';
 		pokeInfo.find("select.ability option").each(function () {
 			var v = $(this).val();
 			if (v && own.indexOf(v) < 0) html += '<option value="' + v + '">' + v + '</option>';
 		});
 		select.html(html);
-		var hidden = species && species.abilities ? species.abilities.H : undefined;
-		var regular = own.filter(function (a) { return a !== hidden; });
-		var order = first === hidden ? regular.concat(hidden ? [hidden] : []) : (hidden ? [hidden] : []).concat(regular);
-		var pick = order.filter(function (a) { return a && a !== first; })[0];
-		select.val(reset ? (pick || "") : current);
+		select.val(reset ? (hasOrb ? pick : "") : (current || ""));
+	} else if (hadOrb !== undefined && hasOrb !== hadOrb) {
+		// The Orb was just given or taken away
+		select.val(hasOrb ? (current || pick) : "");
 	}
 	row.show();
 }
@@ -2305,7 +2314,8 @@ $(".set-selector").change(function () {
 	var form = set && UG_FORM_ORB[set.rareForm] ? set.rareForm : "";
 	pokeInfo.find(".rareForm").val(form);
 	ugRefreshRareForm(pokeInfo, true);
-	if (form === "Universal" && set.ability2 && set.ability2 !== pokeInfo.find(".ability").val()) {
+	if (form === "Universal" && set.ability2 && set.ability2 !== pokeInfo.find(".ability").val() &&
+		pokeInfo.find(".item").val() === "Universal Orb") {
 		setSelectValueIfValid(pokeInfo.find("select.ability2"), set.ability2, pokeInfo.find("select.ability2").val());
 	}
 });
