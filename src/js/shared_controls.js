@@ -1,6 +1,6 @@
 // Universal Gold: if an icon isn't in the online sprite collection, use our own copy in img/icons.
 // If that's missing too, fall back to the base form's icon (Chimecho-Mega -> Chimecho).
-var UG_ICON_SIZE = 32;
+var UG_ICON_SIZE = 36;
 var UG_SPRITE_URL = 'https://raw.githubusercontent.com/May8th1995/sprites/master/';
 
 document.addEventListener('error', function (e) {
