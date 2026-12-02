@@ -42,6 +42,8 @@ var items_1 = require("../items");
 var result_1 = require("../result");
 var util_2 = require("./util");
 function calculateSMSSSV(gen, attacker, defender, move, field) {
+    var friskUser = attacker.hasAbility('Parental Bond (Child)')
+        ? undefined : checkFrisk(gen, attacker, defender);
     (0, util_2.checkAirLock)(attacker, field);
     (0, util_2.checkAirLock)(defender, field);
     (0, util_2.checkForecast)(attacker, field.weather);
@@ -79,6 +81,10 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
         isWonderRoom: field.isWonderRoom
     };
     var result = new result_1.Result(gen, attacker, defender, move, field, 0, desc);
+    if (friskUser === attacker)
+        desc.attackerAbility = attacker.ability;
+    if (friskUser === defender)
+        desc.defenderAbility = defender.ability;
     if (move.category === 'Status' && !move.named('Nature Power')) {
         return result;
     }
@@ -1357,5 +1363,35 @@ function checkDivination(gen, attacker, defender, move) {
         return;
     var stat = category === 'Physical' ? 'def' : 'spd';
     defender.boosts[stat] = Math.min(6, defender.boosts[stat] + 1);
+}
+var UNTRADEABLE_ITEMS = [
+    'Universal Orb', 'Stellar Orb', 'Nova Orb', 'Red Orb', 'Blue Orb', 'Griseous Orb', 'Griseous Core',
+    'Adamant Crystal', 'Lustrous Globe', 'Rusted Sword', 'Rusted Shield', 'Booster Energy',
+];
+function isUntradeable(gen, item) {
+    if (!item)
+        return false;
+    if (UNTRADEABLE_ITEMS.includes(item) || item.endsWith(' Z') || item.includes('Memory') ||
+        / Drive$/.test(item) || /ite( [XYZ])?$/.test(item)) {
+        return true;
+    }
+    var data = gen.items.get((0, util_1.toID)(item));
+    return !!(data && data.megaEvolves);
+}
+function checkFrisk(gen, attacker, defender) {
+    var _a;
+    var attackerFrisk = attacker.hasAbility('Frisk');
+    var defenderFrisk = defender.hasAbility('Frisk');
+    if (attackerFrisk === defenderFrisk)
+        return undefined;
+    var _b = __read(attackerFrisk ? [attacker, defender] : [defender, attacker], 2), user = _b[0], target = _b[1];
+    if (!user.item && !target.item)
+        return undefined;
+    if (target.hasAbility('Sticky Hold'))
+        return undefined;
+    if (isUntradeable(gen, user.item) || isUntradeable(gen, target.item))
+        return undefined;
+    _a = __read([target.item, user.item], 2), user.item = _a[0], target.item = _a[1];
+    return user;
 }
 //# sourceMappingURL=gen789.js.map

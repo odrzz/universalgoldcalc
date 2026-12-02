@@ -52,6 +52,10 @@ export function calculateSMSSSV(
 ) {
   // #region Initial
 
+  // Universal Gold: Frisk swaps held items with the opponent on entry (before Klutz/Magic Room)
+  const friskUser = attacker.hasAbility('Parental Bond (Child)')
+    ? undefined : checkFrisk(gen, attacker, defender);
+
   checkAirLock(attacker, field);
   checkAirLock(defender, field);
   checkForecast(attacker, field.weather);
@@ -97,6 +101,9 @@ export function calculateSMSSSV(
   };
 
   const result = new Result(gen, attacker, defender, move, field, 0, desc);
+
+  if (friskUser === attacker) desc.attackerAbility = attacker.ability;
+  if (friskUser === defender) desc.defenderAbility = defender.ability;
 
   if (move.category === 'Status' && !move.named('Nature Power')) {
     return result;
@@ -1676,4 +1683,32 @@ function checkDivination(gen: Generation, attacker: Pokemon, defender: Pokemon, 
   if (category === 'Status') return;
   const stat: StatID = category === 'Physical' ? 'def' : 'spd';
   defender.boosts[stat] = Math.min(6, defender.boosts[stat] + 1);
+}
+
+// Frisk: on entry, the Frisk user swaps held items with the opponent. Only when exactly one side
+// has Frisk, and not for items that can't be traded (Mega Stones, Z-Crystals, Form Orbs and other
+// form-changing items) or against Sticky Hold. Returns the Pokemon whose Frisk activated.
+const UNTRADEABLE_ITEMS = [
+  'Universal Orb', 'Stellar Orb', 'Nova Orb', 'Red Orb', 'Blue Orb', 'Griseous Orb', 'Griseous Core',
+  'Adamant Crystal', 'Lustrous Globe', 'Rusted Sword', 'Rusted Shield', 'Booster Energy',
+];
+function isUntradeable(gen: Generation, item?: string) {
+  if (!item) return false;
+  if (UNTRADEABLE_ITEMS.includes(item) || item.endsWith(' Z') || item.includes('Memory') ||
+      / Drive$/.test(item) || /ite( [XYZ])?$/.test(item)) {
+    return true;
+  }
+  const data: any = gen.items.get(toID(item));
+  return !!(data && data.megaEvolves);
+}
+function checkFrisk(gen: Generation, attacker: Pokemon, defender: Pokemon) {
+  const attackerFrisk = attacker.hasAbility('Frisk');
+  const defenderFrisk = defender.hasAbility('Frisk');
+  if (attackerFrisk === defenderFrisk) return undefined;
+  const [user, target] = attackerFrisk ? [attacker, defender] : [defender, attacker];
+  if (!user.item && !target.item) return undefined;
+  if (target.hasAbility('Sticky Hold')) return undefined;
+  if (isUntradeable(gen, user.item) || isUntradeable(gen, target.item)) return undefined;
+  [user.item, target.item] = [target.item, user.item];
+  return user;
 }
