@@ -1,4 +1,4 @@
-import {Generation, AbilityName, StatID, Terrain, TypeName} from '../data/interface';
+import {Generation, AbilityName, ItemName, StatID, Terrain, TypeName} from '../data/interface';
 import {toID} from '../util';
 import {
   getBerryResistType,
@@ -52,9 +52,9 @@ export function calculateSMSSSV(
 ) {
   // #region Initial
 
-  // Universal Gold: Frisk swaps held items with the opponent on entry (before Klutz/Magic Room)
-  const friskUser = attacker.hasAbility('Parental Bond (Child)')
-    ? undefined : checkFrisk(gen, attacker, defender);
+  // Universal Gold: Frisk nullifies the opposing Pokemon's held item
+  const attackerFrisk = checkFrisk(gen, attacker, defender);
+  const defenderFrisk = checkFrisk(gen, defender, attacker);
 
   checkAirLock(attacker, field);
   checkAirLock(defender, field);
@@ -102,8 +102,8 @@ export function calculateSMSSSV(
 
   const result = new Result(gen, attacker, defender, move, field, 0, desc);
 
-  if (friskUser === attacker) desc.attackerAbility = attacker.ability;
-  if (friskUser === defender) desc.defenderAbility = defender.ability;
+  if (attackerFrisk) desc.attackerAbility = attacker.ability;
+  if (defenderFrisk) desc.defenderAbility = defender.ability;
 
   if (move.category === 'Status' && !move.named('Nature Power')) {
     return result;
@@ -1685,30 +1685,18 @@ function checkDivination(gen: Generation, attacker: Pokemon, defender: Pokemon, 
   defender.boosts[stat] = Math.min(6, defender.boosts[stat] + 1);
 }
 
-// Frisk: on entry, the Frisk user swaps held items with the opponent. Only when exactly one side
-// has Frisk, and not for items that can't be traded (Mega Stones, Z-Crystals, Form Orbs and other
-// form-changing items) or against Sticky Hold. Returns the Pokemon whose Frisk activated.
-const UNTRADEABLE_ITEMS = [
-  'Universal Orb', 'Stellar Orb', 'Nova Orb', 'Red Orb', 'Blue Orb', 'Griseous Orb', 'Griseous Core',
-  'Adamant Crystal', 'Lustrous Globe', 'Rusted Sword', 'Rusted Shield', 'Booster Energy',
-];
-function isUntradeable(gen: Generation, item?: string) {
-  if (!item) return false;
-  if (UNTRADEABLE_ITEMS.includes(item) || item.endsWith(' Z') || item.includes('Memory') ||
-      / Drive$/.test(item) || /ite( [XYZ])?$/.test(item)) {
-    return true;
-  }
+// Frisk: the Frisk user's opponent's held item has no effect, except Form Orbs and Mega Stones.
+// Returns true if it removed an item.
+const FORM_ORBS = ['Universal Orb', 'Stellar Orb', 'Nova Orb'];
+function ignoresFrisk(gen: Generation, item: string) {
+  if (FORM_ORBS.includes(item)) return true;
   const data: any = gen.items.get(toID(item));
-  return !!(data && data.megaEvolves);
+  // Mega Stones: stock ones are marked in the item data; Universal Gold's new ones
+  // (Absolite Z, Gigantaite, Megaite X...) are recognised by name
+  return !!(data && data.megaEvolves) || /ite( [XYZ])?$/.test(item);
 }
-function checkFrisk(gen: Generation, attacker: Pokemon, defender: Pokemon) {
-  const attackerFrisk = attacker.hasAbility('Frisk');
-  const defenderFrisk = defender.hasAbility('Frisk');
-  if (attackerFrisk === defenderFrisk) return undefined;
-  const [user, target] = attackerFrisk ? [attacker, defender] : [defender, attacker];
-  if (!user.item && !target.item) return undefined;
-  if (target.hasAbility('Sticky Hold')) return undefined;
-  if (isUntradeable(gen, user.item) || isUntradeable(gen, target.item)) return undefined;
-  [user.item, target.item] = [target.item, user.item];
-  return user;
+function checkFrisk(gen: Generation, user: Pokemon, target: Pokemon) {
+  if (!user.hasAbility('Frisk') || !target.item || ignoresFrisk(gen, target.item)) return false;
+  target.item = '' as ItemName;
+  return true;
 }
