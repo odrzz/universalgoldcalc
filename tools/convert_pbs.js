@@ -284,7 +284,7 @@ for (const file of pbsFiles('trainers')) {
     const [typeId, trainerName, versionStr] = sec.header.split(',');
     const version = parseInt(versionStr || '0', 10);
     let label = `${nameOf(trainerTypesPBS, typeId, 'Trainer type')} ${trainerName}`;
-    if (version > 0) label += ` [${version}]`;
+    if (version > 0) label += ` v${version}`; // no [brackets]: the calc uses them internally
     trainerCount++;
 
     // Pokémon properties follow their "Pokemon =" line; trainer-level lines (LoseText...) are skipped.
