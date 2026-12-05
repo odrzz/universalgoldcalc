@@ -198,3 +198,29 @@ This package is distributed under the terms of the [MIT License][3].
   [7]: https://rollupjs.org/
   [8]: https://parceljs.org/
   [9]: https://github.com/pkmn/ps/blob/master/data
+
+
+## Universal Gold Dex (`src/dex`)
+
+`node tools/build_dex.js "<game folder>"` reads the game's PBS files (species, forms, moves, abilities, items, types)
+and icons and writes `src/dex/data.js`, `src/dex/icons/` (Pokémon) and `src/dex/items/` (items). The dex has Pokémon, Moves,
+Abilities and Items tabs; every entry has Edit and Copy as PBS. `tools/update.ps1` runs it automatically before the build,
+so the dex is published at `<site>/dex/`. Edits made in the dex are kept in the browser (localStorage) only;
+use "Copy as PBS" / "Export all edits" to paste them into the game's PBS files, then run update.ps1 to refresh the dex.
+
+### Splits and Custom (dex)
+- **Splits tab**: trainers (trainers.txt order; a split ends at its gym leader), wild encounters (encounters.txt, split by max level
+  vs the level caps) and items found on maps (item balls, hidden items and given items read from Data/Map*.rxdata with
+  `tools/rxmarshal.js`). Trainer locations come from `TrainerBattle.start` calls in map events.
+- **Custom** checkbox on every tab: entries that differ from official Gen 9 data (`@pkmn/dex`: types, stats, abilities, move
+  type/category/power/accuracy/PP/priority, new moves/abilities/forms, TMs past TM229) plus your notes in `PBS/dex_notes.txt`
+  (`[POKEMON,ID]`, `[POKEMON,ID,form]`, `[MOVE,ID]`, `[ABILITY,ID]`, `[ITEM,ID]` sections with `Note = ...` lines; the game's
+  compiler ignores this file). Notes can be edited in the dex's Edit panel and exported with the PBS.
+
+### Splits layout (Dex Editor)
+The Splits tab shows your own ordered lists (trainers, encounters, items, with labels) from `src/dex/splits.js`.
+Double-click **Dex Editor.cmd** (runs `tools/dex_editor.js` on http://localhost:8790) to edit with saving on: every change is
+written to `src/dex/splits.js` (backups in `tools/splits_backups/`). `update.ps1` publishes it. On the live site, edits only stay
+in that browser. The game files win: trainers/areas in trainers.txt / encounters.txt show the game's version unless edited in
+the dex since; dex-made trainers/areas show until they're pasted into the PBS file. `build_dex.js` only creates splits.js when
+it doesn't exist; new trainers/areas found in the game are added to the end of their split automatically.

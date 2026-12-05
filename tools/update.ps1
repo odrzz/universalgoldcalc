@@ -1,6 +1,7 @@
-# update.ps1
+﻿# update.ps1
 # Updates the Universal Gold calc from the game's PBS files and publishes it, in one step:
 #   1. converts the PBS files (trainers, species, moves, abilities, items)
+#   1b. builds the Universal Gold Dex (src/dex -> /dex) from the PBS files and the game's icons
 #   2. copies form icons from the game
 #   3. builds the calc
 #   4. commits and pushes to GitHub, which updates the live site
@@ -55,6 +56,10 @@ if (-not $SkipIcons) {
   & (Join-Path $PSScriptRoot 'copy_icons.ps1') -Game $Game
   if ($LASTEXITCODE -ne 0) { Fail 'Copying icons failed (see the message above).' }
 }
+
+Step 'Building the dex'
+node tools/build_dex.js $Game
+if ($LASTEXITCODE -ne 0) { Fail 'Building the dex failed (see the message above).' }
 
 Step 'Building the calc'
 node build
