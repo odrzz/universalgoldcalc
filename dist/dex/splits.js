@@ -108,6 +108,14 @@ window.UGSPLITS = {
     },
     {
      "t": "trainer",
+     "sec": "LASS,Amy"
+    },
+    {
+     "t": "trainer",
+     "sec": "LASS,May"
+    },
+    {
+     "t": "trainer",
      "sec": "LASS,Vicky"
     },
     {
@@ -432,6 +440,18 @@ window.UGSPLITS = {
     },
     {
      "t": "label",
+     "text": "Route 2"
+    },
+    {
+     "t": "trainer",
+     "sec": "CRUSHGIRL,Mya"
+    },
+    {
+     "t": "trainer",
+     "sec": "BLACKBELT,Ron"
+    },
+    {
+     "t": "label",
      "text": "Pewter City"
     },
     {
@@ -611,6 +631,14 @@ window.UGSPLITS = {
     {
      "t": "trainer",
      "sec": "PICNICKER,Liz"
+    },
+    {
+     "t": "trainer",
+     "sec": "CAMPER,Kai"
+    },
+    {
+     "t": "trainer",
+     "sec": "PICNICKER,Lani"
     },
     {
      "t": "trainer",
@@ -899,6 +927,14 @@ window.UGSPLITS = {
      "sec": "POKEFAN_F,Ali"
     },
     {
+     "t": "trainer",
+     "sec": "COOLTRAINER_M,Jed"
+    },
+    {
+     "t": "trainer",
+     "sec": "COOLTRAINER_F,Lea"
+    },
+    {
      "t": "label",
      "text": "Route 25"
     },
@@ -1175,6 +1211,14 @@ window.UGSPLITS = {
     {
      "t": "trainer",
      "sec": "COOLTRAINER_M,Irwin"
+    },
+    {
+     "t": "trainer",
+     "sec": "POKEMONBREEDER2,Duff"
+    },
+    {
+     "t": "trainer",
+     "sec": "POKEMONBREEDER,Eda"
     },
     {
      "t": "label",
