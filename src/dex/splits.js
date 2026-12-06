@@ -630,15 +630,15 @@ window.UGSPLITS = {
     },
     {
      "t": "trainer",
-     "sec": "PICNICKER,Liz"
-    },
-    {
-     "t": "trainer",
      "sec": "CAMPER,Kai"
     },
     {
      "t": "trainer",
      "sec": "PICNICKER,Lani"
+    },
+    {
+     "t": "trainer",
+     "sec": "PICNICKER,Liz"
     },
     {
      "t": "trainer",

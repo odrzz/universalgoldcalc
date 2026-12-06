@@ -177,6 +177,15 @@ for (const e of encounters) {
 }
 
 // ---- map events: which trainers are fought where, and the items found / given there
+// t.battle = { kind: 'double' | 'b2b', members: [sec...] } for trainers fought together / back to back
+const battleGroups = new Map();
+function addBattleGroup(kind, ts) {
+  const members = [...new Set(ts.map((t) => t.sec))];
+  const key = kind + ':' + members.join('|');
+  if (battleGroups.has(key)) return;
+  battleGroups.set(key, true);
+  for (const t of ts) if (!t.battle || (t.battle.kind === 'double' && kind === 'b2b' && t.battle.members.length < 2)) t.battle = { kind, members };
+}
 const mapItems = [];   // { map, item, qty, kind: 'ball' | 'hidden' | 'gift' }
 const trainerKey = (type, name, ver) => `${type},${name}${ver ? ',' + ver : ''}`;
 const trainerBySec = {};
@@ -196,12 +205,20 @@ if (rx) {
           else if (c.code === 111 && c.parameters[0] === 12) script += '\n' + c.parameters[1];
         }
         if (!script) continue;
+        const calls = [];   // each TrainerBattle.start call on this page: the trainers in it
         for (const m of script.matchAll(/TrainerBattle\.start\w*\s*\(([^)]*)\)/g)) {
+          const inCall = [];
           for (const p of m[1].matchAll(/:(\w+)\s*,\s*["']([^"']+)["'](?:\s*,\s*(\d+))?/g)) {
             const t = trainerBySec[trainerKey(p[1], p[2], +(p[3] || 0))];
             if (t && !t.maps.includes(mapId)) t.maps.push(mapId);
+            if (t) inCall.push(t);
           }
+          if (inCall.length) calls.push(inCall);
         }
+        // battle groups: 2+ trainers in one call = double battle; 2+ calls in one event page = back-to-back
+        const dblRule = /setBattleRule\s*\(\s*["'](double|2v2)["']/.test(script);
+        for (const c of calls) if (c.length > 1 || dblRule) addBattleGroup('double', c);
+        if (calls.length > 1) addBattleGroup('b2b', calls.flat());
         for (const m of script.matchAll(/pb(ItemBall|ReceiveItem)\s*\(\s*:(\w+)\s*(?:,\s*(\d+))?/g)) {
           mapItems.push({ map: mapId, item: m[2], qty: +(m[3] || 1), kind: m[1] === 'ReceiveItem' ? 'gift' : hidden ? 'hidden' : 'ball' });
         }

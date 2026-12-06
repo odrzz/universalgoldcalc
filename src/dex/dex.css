@@ -199,3 +199,13 @@ h3 { margin:16px 0 6px; font-size:14px; color:var(--acc); border-bottom:1px soli
 .srow.compact .del { color:#e07a6a; }
 .clabel { flex:1; font-size:16px; font-weight:700; color:var(--acc); background:#11121a; border:1px solid var(--line); border-radius:6px; padding:3px 8px; }
 .slist.encounters.editing { gap:4px; }
+
+/* trainers fought together */
+.badge.dbl { background:#6fb3ff; } .badge.b2b { background:#ff8a7a; }
+.tgroup { border:2px solid #6fb3ff; border-radius:12px; padding:8px; margin:10px 0; background:#6fb3ff0d; }
+.tgroup.b2b { border-color:#ff8a7a; background:#ff8a7a0d; }
+.tgroup .ghead { font-weight:700; margin:0 0 8px 2px; }
+.tgroup .ghead .badge { margin:0 6px 0 0; }
+.tgroup .ghead small { font-weight:400; color:var(--dim); margin-left:6px; }
+.tgroup .srow + .srow { margin-top:8px; }
+.tgroup.b2b .srow + .srow::before { content:'↓ then'; display:block; font-size:11px; color:#ff8a7a; margin:-4px 0 4px 8px; font-weight:700; }

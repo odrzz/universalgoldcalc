@@ -446,7 +446,7 @@ function normalize() {
 function trInfo(sec) {
   const g = TRBY[sec], c = L.customTrainers[sec];
   const [type, name, ver] = sec.split(',').map((x) => x.trim());
-  const i = g ? { type: g.type, name: g.name, version: g.version, typeName: g.typeName, file: g.file, maps: g.maps }
+  const i = g ? { type: g.type, name: g.name, version: g.version, typeName: g.typeName, file: g.file, maps: g.maps, battle: g.battle }
     : { type, name, version: +(ver || 0), typeName: (D.trainerTypes || {})[type] || type, file: 'trainers.txt', maps: [] };
   i.sec = sec;
   if (g) { const ed = L.trainerEdits[sec]; i.model = ed ? ed.model : trGameModel(g); i.state = ed ? 'edited' : 'game'; }
@@ -525,6 +525,21 @@ $('#editLayout').addEventListener('click', () => {
 });
 
 // ---- cards
+// Double battles / back-to-back battles (found from the map events by build_dex.js)
+function trShort(sec) { const t = TRBY[sec]; return t ? `${t.typeName} ${t.name}` : sec.split(',').slice(0, 2).join(' '); }
+function battleTag(i) {
+  const b = i.battle; if (!b) return '';
+  const others = b.members.filter((s) => s !== i.sec).map(trShort);
+  if (b.kind === 'double') return `<span class="badge dbl" title="Double battle${others.length ? ' with ' + esc(others.join(' & ')) : ''}">DOUBLE</span>`;
+  const n = b.members.indexOf(i.sec) + 1;
+  return `<span class="badge b2b" title="Back-to-back battles: ${esc(b.members.map(trShort).join(' → '))}. No healing in between.">BACK-TO-BACK ${n}/${b.members.length}</span>`;
+}
+function groupHead(b) {
+  const names = b.members.map(trShort);
+  return b.kind === 'double'
+    ? `<div class="ghead"><span class="badge dbl">DOUBLE BATTLE</span> ${esc(names.join(' & '))}</div>`
+    : `<div class="ghead"><span class="badge b2b">BACK-TO-BACK</span> ${esc(names.join(' → '))} <small>fought one after another, with no healing in between.</small></div>`;
+}
 function trainerCard(i) {
   const boss = BOSS.test(i.type), m = i.model, head = propsDict(m.head);
   const stateTag = i.state === 'edited' ? '<span class="badge" title="Edited in the dex: Copy as PBS and paste it into trainers.txt">EDITED</span>'
@@ -532,7 +547,7 @@ function trainerCard(i) {
     : i.state === 'missing' ? '<span class="badge warn">NOT FOUND</span>' : '';
   let h = `<div class="tcard${boss ? ' boss' : ''}"><div class="tleft">` +
     (trSprites.has(i.type) ? `<span class="tspr"><img loading="lazy" src="trainers/${encodeURIComponent(i.type)}.png" alt=""></span>` : '<span class="tspr"></span>') +
-    `<div class="tinfo"><b>${esc(i.typeName)} ${esc(i.name)}</b>${i.version ? ` <small>(v${i.version})</small>` : ''} ${stateTag}` +
+    `<div class="tinfo"><b>${esc(i.typeName)} ${esc(i.name)}</b>${i.version ? ` <small>(v${i.version})</small>` : ''} ${stateTag}${battleTag(i)}` +
     `<div class="tloc">${i.state === 'custom' ? 'Made in the dex, not in trainers.txt yet' : i.state === 'missing' ? 'Not in trainers.txt any more' : i.maps.length ? i.maps.map((mm) => esc(mapName(mm))).join(', ') : 'Location not found on a map'}</div>` +
     (head.Items ? `<div class="tloc">Items: ${list(head.Items).map((x) => esc(D.items[x] || x)).join(', ')}</div>` : '') +
     `<div class="tbtns"><button class="btn sm" data-edit="trainer:${esc(i.sec)}">Edit</button><button class="btn sm" data-pbs="trainer:${esc(i.sec)}">PBS</button></div>` +
@@ -657,7 +672,18 @@ function renderSplit() {
     $$('[data-scanline]', box).forEach((b) => b.addEventListener('click', () => { ta.value = ta.value.replace(/\s*$/, '') + '\n' + b.dataset.scanline; apply(); b.remove(); }));
     return;
   }
-  let h = `<div class="slist ${splitView}${editLayout ? ' editing' : ''}">` + (editLayout ? addBar : '') + rows.map(rowHtml).join('');
+  let h = `<div class="slist ${splitView}${editLayout ? ' editing' : ''}">` + (editLayout ? addBar : '');
+  // trainers fought together (double / back-to-back) that sit next to each other get one box around them
+  const grp = (r) => { if (!r || r.t !== 'trainer') return null; const b = (TRBY[r.sec] || {}).battle; return b ? b.kind + ':' + b.members.join('|') : null; };
+  for (let k = 0; k < rows.length; k++) {
+    const g = splitView === 'trainers' ? grp(rows[k]) : null;
+    if (g && grp(rows[k + 1]) === g) {
+      let e = k; while (grp(rows[e + 1]) === g) e++;
+      h += `<div class="tgroup ${(TRBY[rows[k].sec].battle.kind)}">` + groupHead(TRBY[rows[k].sec].battle);
+      for (let q = k; q <= e; q++) h += rowHtml(rows[q], q);
+      h += '</div>'; k = e;
+    } else h += rowHtml(rows[k], k);
+  }
   if (!rows.length) h += `<p class="none">Nothing here yet.${editLayout ? '' : ' Press Edit layout to add things.'}</p>`;
   if (editLayout) {
     h += addBar;
