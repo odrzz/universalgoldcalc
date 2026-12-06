@@ -179,6 +179,7 @@ for (const e of encounters) {
 // ---- map events: which trainers are fought where, and the items found / given there
 // t.battle = { kind: 'double' | 'b2b', members: [sec...] } for trainers fought together / back to back
 const battleGroups = new Map();
+const bossRiftMaps = {};   // BOSS_RIFTS key -> map id (from the "BossRift:key" event)
 function addBattleGroup(kind, ts) {
   const members = [...new Set(ts.map((t) => t.sec))];
   const key = kind + ':' + members.join('|');
@@ -197,6 +198,8 @@ if (rx) {
     try { map = rx.load(fs.readFileSync(path.join(dataDir, f))); } catch (e) { console.warn(`Skipped ${f}: ${e.message}`); continue; }
     if (!map || !map.events) continue;
     for (const [, ev] of map.events) {
+      const br = /^BossRift:\s*(\w+)\s*$/i.exec(ev.name || '');
+      if (br) bossRiftMaps[br[1].toLowerCase()] = mapId;
       const hidden = /hidden/i.test(ev.name || '');
       for (const pg of ev.pages || []) {
         let script = '';
@@ -236,6 +239,43 @@ const splitOfMap = (id, depth = 0) => {
   return inf && inf.parent && depth < 10 ? splitOfMap(inf.parent, depth + 1) : 0;
 };
 for (const i of mapItems) i.split = splitOfMap(i.map);
+
+// ---- rift bosses (Plugins/Cosmic Variants/028_BossRifts.rb, BOSS_RIFTS), shown with the trainers.
+// Only rifts placed on a map (an event named "BossRift:key") are listed.
+const COSMIC = { full: ['Universal', 'UNIVERSALORB'], stellar: ['Stellar', 'STELLARORB'], nova: ['Nova', 'NOVAORB'] };
+const bossFile = path.join(gameDir, 'Plugins', 'Cosmic Variants', '028_BossRifts.rb');
+if (fs.existsSync(bossFile)) {
+  const src = fs.readFileSync(bossFile, 'utf8');
+  const start = src.indexOf('BOSS_RIFTS = {');
+  const body = start >= 0 ? src.slice(start, src.indexOf('\n  }\n', start)) : '';
+  for (const m of body.matchAll(/^\s{4}(\w+):\s*\{([\s\S]*?)^\s{4}\},?/gm)) {
+    const key = m[1].toLowerCase(), b = m[2].replace(/^\s*#.*$/gm, '');
+    const mapId = bossRiftMaps[key];
+    if (!mapId) continue;
+    const sym = (k) => { const x = b.match(new RegExp(`\\b${k}:\\s*:(\\w+)`)); return x ? x[1] : null; };
+    const sp = sym('species'); if (!sp) continue;
+    const cosmic = sym('cosmic') || 'full';
+    const form = +((b.match(/\bform:\s*(\d+)/) || [])[1] || 0);
+    const split = splitOfMap(mapId) || 1;
+    const lvm = b.match(/\blevel:\s*(?:\[\s*:cap\s*,\s*(-?\d+)\s*\]|(\d+))/);
+    const lv = lvm ? (lvm[2] ? +lvm[2] : (LEVEL_CAPS[split - 1] || 100) + +lvm[1]) : (LEVEL_CAPS[split - 1] || 100);
+    let item = /\bitem:\s*:orb\b/.test(b) ? (COSMIC[cosmic] || COSMIC.full)[1] : sym('item');
+    const moves = ((b.match(/\bmoves:\s*\[([^\]]*)\]/) || [])[1] || '').match(/\w+/g) || [];
+    const spSec = species.find((x) => x.sec === sp);
+    const spName = spSec ? (get(spSec, 'Name') || sp) : sp;
+    const fields = [['Pokemon', `${sp},${lv}`]];
+    if (form) fields.push(['Form', String(form)]);
+    if (moves.length) fields.push(['Moves', moves.join(',')]);
+    if (sym('ability')) fields.push(['Ability', sym('ability')]);
+    if (item) fields.push(['Item', item]);
+    if (sym('nature')) fields.push(['Nature', sym('nature')]);
+    fields.push(['Cosmic', (COSMIC[cosmic] || COSMIC.full)[0]]);
+    const t = { sec: `BOSSRIFT,${key}`, file: '028_BossRifts.rb', type: 'BOSSRIFT', typeName: 'Rift Boss',
+      name: `${(COSMIC[cosmic] || COSMIC.full)[0]} ${spName}`, version: 0, items: '', maps: [mapId], fields, split,
+      mons: [{ sp, lv, p: Object.fromEntries(fields.slice(1)) }], battle: { kind: 'rift', members: [`BOSSRIFT,${key}`] } };
+    trainers.push(t);
+  }
+}
 const usedMaps = new Set([...encounters.map((e) => e.map), ...mapItems.map((i) => i.map), ...trainers.flatMap((t) => t.maps)]);
 const maps = {};
 for (const id of usedMaps) maps[id] = { name: mapNames[id] || `Map ${id}`, split: splitOfMap(id), order: mapInfo[id] ? mapInfo[id].order : 9999 };
@@ -246,7 +286,7 @@ const trDst = path.join(outDir, 'trainers');
 fs.mkdirSync(trDst, { recursive: true });
 const trainerSprites = [];
 for (const type of new Set(trainers.map((t) => t.type))) {
-  const src = path.join(trSrc, type + '.png');
+  const src = type === 'BOSSRIFT' ? path.join(__dirname, 'assets', 'BOSSRIFT.png') : path.join(trSrc, type + '.png');
   if (fs.existsSync(src)) { copyIfChanged(src, path.join(trDst, type + '.png')); trainerSprites.push(type); }
 }
 

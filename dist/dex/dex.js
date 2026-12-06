@@ -337,7 +337,7 @@ const mapName = (id) => (MAPS[id] ? MAPS[id].name : `Map ${id}`);
 const METHOD = { Land: 'Grass', LandDay: 'Grass (day)', LandNight: 'Grass (night)', LandMorning: 'Grass (morning)', Cave: 'Cave',
   Water: 'Surfing', OldRod: 'Old Rod', GoodRod: 'Good Rod', SuperRod: 'Super Rod', RockSmash: 'Rock Smash', HeadbuttLow: 'Headbutt',
   HeadbuttHigh: 'Headbutt (rare)', BugContest: 'Bug Contest' };
-const BOSS = /^(LEADER|RIVAL|POKEMONTRAINER|ROCKETADMIN|ROCKETEXEC|RESEARCHER|CHAMPION|ELITE)/i;
+const BOSS = /^(BOSSRIFT|LEADER|RIVAL|POKEMONTRAINER|ROCKETADMIN|ROCKETEXEC|RESEARCHER|CHAMPION|ELITE)/i;
 // "RATTATA_1" or RATTATA + Form = 1 -> the dex entry
 function monEntry(sp, form) {
   let id = sp, f = +(form || 0);
@@ -529,6 +529,7 @@ $('#editLayout').addEventListener('click', () => {
 function trShort(sec) { const t = TRBY[sec]; return t ? `${t.typeName} ${t.name}` : sec.split(',').slice(0, 2).join(' '); }
 function battleTag(i) {
   const b = i.battle; if (!b) return '';
+  if (b.kind === 'rift') return '<span class="badge rift" title="A boss rift on the map: can\'t be caught or run from. Beat it to clear the way.">RIFT BOSS</span>';
   const others = b.members.filter((s) => s !== i.sec).map(trShort);
   if (b.kind === 'double') return `<span class="badge dbl" title="Double battle${others.length ? ' with ' + esc(others.join(' & ')) : ''}">DOUBLE</span>`;
   const n = b.members.indexOf(i.sec) + 1;
@@ -550,14 +551,15 @@ function trainerCard(i) {
     `<div class="tinfo"><b>${esc(i.typeName)} ${esc(i.name)}</b>${i.version ? ` <small>(v${i.version})</small>` : ''} ${stateTag}${battleTag(i)}` +
     `<div class="tloc">${i.state === 'custom' ? 'Made in the dex, not in trainers.txt yet' : i.state === 'missing' ? 'Not in trainers.txt any more' : i.maps.length ? i.maps.map((mm) => esc(mapName(mm))).join(', ') : 'Location not found on a map'}</div>` +
     (head.Items ? `<div class="tloc">Items: ${list(head.Items).map((x) => esc(D.items[x] || x)).join(', ')}</div>` : '') +
-    `<div class="tbtns"><button class="btn sm" data-edit="trainer:${esc(i.sec)}">Edit</button><button class="btn sm" data-pbs="trainer:${esc(i.sec)}">PBS</button></div>` +
+    (i.type === 'BOSSRIFT' ? ''
+      : `<div class="tbtns"><button class="btn sm" data-edit="trainer:${esc(i.sec)}">Edit</button><button class="btn sm" data-pbs="trainer:${esc(i.sec)}">PBS</button></div>`) +
     '</div></div><div class="team">';
   for (const x of m.mons) {
     const p = propsDict(x.props), e = monEntry(x.sp, p.Form);
     const ab = p.Ability || (e ? list(eff(e, 'Abilities'))[+(p.AbilityIndex || 0)] || list(eff(e, 'Abilities'))[0] : '');
     const mvs = p.Moves ? list(p.Moves) : (e ? defaultMoves(e, x.lv) : []);
     const ty = e ? list(eff(e, 'Types')) : [];
-    const rare = p.RareForm ? `<span class="rare">${esc(p.RareForm)}</span>` : '';
+    const rare = (p.RareForm ? `<span class="rare">${esc(p.RareForm)}</span>` : '') + (p.Cosmic ? ` <span class="badge cosmic ${esc(p.Cosmic.toLowerCase())}">${esc(p.Cosmic)}</span>` : '');
     h += `<div class="tmon">${e ? `<a href="#${esc(e.sec)}" data-go="pokemon:${esc(e.sec)}">${icon(e)}</a>` : ''}<div class="tmi">` +
       `<div class="tname"><b>${e ? link('pokemon', e.sec, displayName(e)) : esc(x.sp)}</b> <small>Lv ${x.lv}</small> ${rare}</div>` +
       `<div>${ty.map(typePill).join('')}</div>` +

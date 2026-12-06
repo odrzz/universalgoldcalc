@@ -1214,11 +1214,7 @@ window.UGSPLITS = {
     },
     {
      "t": "trainer",
-     "sec": "POKEMONBREEDER2,Duff"
-    },
-    {
-     "t": "trainer",
-     "sec": "POKEMONBREEDER,Eda"
+     "sec": "BOSSRIFT,route34"
     },
     {
      "t": "label",

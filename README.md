@@ -224,3 +224,12 @@ written to `src/dex/splits.js` (backups in `tools/splits_backups/`). `update.ps1
 in that browser. The game files win: trainers/areas in trainers.txt / encounters.txt show the game's version unless edited in
 the dex since; dex-made trainers/areas show until they're pasted into the PBS file. `build_dex.js` only creates splits.js when
 it doesn't exist; new trainers/areas found in the game are added to the end of their split automatically.
+
+Rift bosses: `tools/build_dex.js` also lists the boss rifts from the game's `Plugins/Cosmic Variants/028_BossRifts.rb`
+(only ones placed on a map) on the Trainers tab, with a RIFT BOSS tag. Edit them in the plugin.
+Trainers fought together are found from the map events: a double battle gets a blue box, back-to-back battles a red one.
+The calc gets the rift bosses too: `tools/convert_pbs.js` takes them from `src/dex/data.js` (so `update.ps1` now builds
+the dex first) and puts each one in the Opposing Team order right after the trainer it follows in the dex's Splits list,
+named "Rift Boss <Cosmic> <Species>" with its Orb form set (e.g. Rift Boss Nova Slaking, Lv 40, Nova Orb).
+Double battles are one team in the calc: both trainers' Pokémon share a label like "Lass Amy & Lass May"
+(the first trainer's Pokémon first), taken from the map events via src/dex/data.js.

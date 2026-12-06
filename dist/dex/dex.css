@@ -209,3 +209,6 @@ h3 { margin:16px 0 6px; font-size:14px; color:var(--acc); border-bottom:1px soli
 .tgroup .ghead small { font-weight:400; color:var(--dim); margin-left:6px; }
 .tgroup .srow + .srow { margin-top:8px; }
 .tgroup.b2b .srow + .srow::before { content:'↓ then'; display:block; font-size:11px; color:#ff8a7a; margin:-4px 0 4px 8px; font-weight:700; }
+.badge.rift { background:#b07cff; }
+.tcard.boss .tspr img[src$="BOSSRIFT.png"] { filter: drop-shadow(0 0 6px #b07cffaa); }
+.badge.cosmic.universal { background:#9d7cff; } .badge.cosmic.stellar { background:#7fe0d0; } .badge.cosmic.nova { background:#ff7a8a; }

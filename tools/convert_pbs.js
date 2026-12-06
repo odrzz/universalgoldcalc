@@ -279,12 +279,52 @@ const setdex = {};
 let index = 0;
 let trainerCount = 0;
 
+// Rift bosses (BOSS_RIFTS in the game's 028_BossRifts.rb). tools/build_dex.js reads them into src/dex/data.js
+// (with the level worked out from the split's cap), so they're taken from there, and slotted into the trainer
+// order right after the trainer they follow in the dex's Splits list (src/dex/splits.js). Not in the list:
+// after the last non-leader trainer of their split.
+const bossesAfter = {};   // trainer section "TYPE,Name[,ver]" -> [boss trainer, ...]
+let bossCount = 0;
+// Double battles (two trainers in one TrainerBattle.start, found by build_dex.js from the map events):
+// both trainers' Pokémon get one shared label, e.g. "Lass Amy & Lass May", so the calc shows them as one team.
+const doubleOf = {};      // trainer section -> [member sections]
+try {
+  const vm = require('vm');
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join('src', 'dex', 'data.js'), 'utf8'), ctx);
+  const splitsFile = path.join('src', 'dex', 'splits.js');
+  if (fs.existsSync(splitsFile)) vm.runInNewContext(fs.readFileSync(splitsFile, 'utf8'), ctx);
+  const D = ctx.window.UGDEX || {}, LAY = ctx.window.UGSPLITS || { splits: {} };
+  const all = D.trainers || [], bosses = all.filter((t) => t.type === 'BOSSRIFT');
+  for (const t of all) if (t.battle && t.battle.kind === 'double' && t.battle.members.length > 1) doubleOf[t.sec] = t.battle.members;
+  for (const b of bosses) {
+    let anchor = null;
+    for (const sp of Object.values(LAY.splits || {})) {
+      const rows = (sp.trainers || []).filter((r) => r.t === 'trainer');
+      const k = rows.findIndex((r) => r.sec === b.sec);
+      if (k >= 0) { for (let q = k - 1; q >= 0 && !anchor; q--) if (!/^BOSSRIFT,/.test(rows[q].sec)) anchor = rows[q].sec; break; }
+    }
+    if (!anchor) {
+      const inSplit = all.filter((t) => t.split === b.split && t.type !== 'BOSSRIFT' && !/^LEADER/i.test(t.type));
+      if (inSplit.length) anchor = inSplit[inSplit.length - 1].sec;
+    }
+    if (anchor) (bossesAfter[anchor] = bossesAfter[anchor] || []).push(b);
+    else warn(`Rift boss ${b.name} has no place in the trainer order, so it was left out.`);
+  }
+} catch (e) {
+  warn(`Rift bosses skipped (build the dex first: node tools/build_dex.js): ${e.message}`);
+}
+
 for (const file of pbsFiles('trainers')) {
   for (const sec of parseSections(file)) {
     const [typeId, trainerName, versionStr] = sec.header.split(',');
     const version = parseInt(versionStr || '0', 10);
-    let label = `${nameOf(trainerTypesPBS, typeId, 'Trainer type')} ${trainerName}`;
-    if (version > 0) label += ` v${version}`; // no [brackets]: the calc uses them internally
+    const secKey = `${typeId},${trainerName}${version ? ',' + version : ''}`;
+    const trLabel = (sk) => {
+      const [ty, nm, v] = sk.split(',');
+      return `${nameOf(trainerTypesPBS, ty, 'Trainer type')} ${nm}${+(v || 0) > 0 ? ` v${+v}` : ''}`; // no [brackets]: the calc uses them internally
+    };
+    const label = doubleOf[secKey] ? doubleOf[secKey].map(trLabel).join(' & ') : trLabel(secKey);
     trainerCount++;
 
     // Pokémon properties follow their "Pokemon =" line; trainer-level lines (LoseText...) are skipped.
@@ -297,7 +337,20 @@ for (const file of pbsFiles('trainers')) {
         team[team.length - 1].props[key] = value;
       }
     }
+    addTeam(label, team);
+    for (const b of bossesAfter[secKey] || []) {
+      bossCount++;
+      const f = Object.fromEntries(b.fields);
+      const [spec, lvl] = list(f.Pokemon);
+      const props = {};
+      for (const k of ['Form', 'Moves', 'Ability', 'Item', 'Nature', 'IV', 'EV']) if (f[k]) props[k] = f[k];
+      if (f.Cosmic) props.RareForm = f.Cosmic;
+      addTeam(`Rift Boss ${b.name}`, [{ spec, level: parseInt(lvl, 10), props }]);
+    }
+  }
+}
 
+function addTeam(label, team) {
     for (const mon of team) {
       // Species can be written GRIMER_1 instead of using a Form line.
       let id = mon.spec;
@@ -332,7 +385,6 @@ for (const file of pbsFiles('trainers')) {
       for (let n = 2; setdex[spName][setName]; n++) setName = `${label} (${n})`;
       setdex[spName][setName] = set;
     }
-  }
 }
 
 // ---------------- Write files ----------------
@@ -427,7 +479,7 @@ for (const [key, name] of Object.entries(formNames)) {
 }
 fs.writeFileSync(path.join(__dirname, 'form_icon_map.json'), JSON.stringify(formIconMap, null, 1));
 
-console.log(`Wrote ${index} Pokémon from ${trainerCount} trainers to ${SETDEX_FILE}`);
+console.log(`Wrote ${index} Pokémon from ${trainerCount} trainers${bossCount ? ` and ${bossCount} rift boss${bossCount > 1 ? 'es' : ''}` : ''} to ${SETDEX_FILE}`);
 console.log(`Wrote ${Object.keys(species).length} species and forms to ${SPECIES_FILE}`);
 if (warnings.size) {
   console.log(`\n${warnings.size} warning(s):`);
