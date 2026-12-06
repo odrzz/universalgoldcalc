@@ -60,3 +60,19 @@ cpdir('calc/dist', 'dist/calc');
 makeCachebuster('dist/honkalculate.template.html', 'dist/honkalculate.html');
 makeCachebuster('dist/index.template.html', 'dist/index.html');
 makeCachebuster('dist/randoms.template.html', 'dist/randoms.html');
+
+// The dex (dist/dex/index.html): add a content hash to its css/js links so browsers fetch the new
+// files after every update instead of showing a cached old dex.
+(function dexCachebuster() {
+	const file = path.resolve(rootDir, 'dist', 'dex', 'index.html');
+	if (!fs.existsSync(file)) return;
+	let html = fs.readFileSync(file, 'utf8');
+	html = html.replace(/(src|href)="([\w.-]+\.(?:js|css))(?:\?[a-z0-9]*)?"/g, function (a, attr, name) {
+		try {
+			const hash = crypto.createHash('md5').update(fs.readFileSync(path.resolve(rootDir, 'dist', 'dex', name))).digest('hex').substr(0, 8);
+			return attr + '="' + name + '?' + hash + '"';
+		} catch (e) { return a; }
+	});
+	fs.writeFileSync(file, html);
+	console.log("Updated dex file hashes");
+})();
