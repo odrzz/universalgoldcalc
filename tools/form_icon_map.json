@@ -1330,8 +1330,7 @@
  "Flapple-Gmax": "FLAPPLE_2",
  "Appletun-Gmax": "APPLETUN_2",
  "Sandaconda-Gmax": "SANDACONDA_2",
- "Toxtricity-Mega-X": "TOXTRICITY_4",
- "Toxtricity-Mega-Y": "TOXTRICITY_5",
+ "Toxtricity-Gmax": "TOXTRICITY_4",
  "Centiskorch-Gmax": "CENTISKORCH_2",
  "Hatterene-Gmax": "HATTERENE_2",
  "Grimmsnarl-Gmax": "GRIMMSNARL_2",
@@ -1339,7 +1338,7 @@
  "Copperajah-Gmax": "COPPERAJAH_2",
  "Duraludon-Gmax": "DURALUDON_2",
  "Eternatus-Eternamax": "ETERNATUS_2",
- "Urshifu-Mega-X": "URSHIFU_4",
- "Urshifu-Mega-Y": "URSHIFU_5",
+ "Urshifu-Gmax-Single-Strike": "URSHIFU_4",
+ "Urshifu-Gmax-Rapid-Strike": "URSHIFU_5",
  "Zarude-Dada": "ZARUDE_1"
 }
