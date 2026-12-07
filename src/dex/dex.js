@@ -327,7 +327,7 @@ function renderForms() {
   const card = (cls, name, role, look, orbId, bullets) => `<div class="fcard ${cls}"><div class="fhead"><h3>${name}</h3><span class="frole">${role}</span></div>` +
     `<p class="flook">${look}</p><div class="forb">Power needs: ${orb(orbId)}</div><ul>${bullets.map((b) => `<li>${b}</li>`).join('')}</ul></div>`;
   h += '<div class="fcards">';
-  h += card('universal', 'Universal', 'Consistent', 'Deep space: dark galaxy swirls with pale highlights and twinkling stars.', 'UNIVERSALORB', [
+  h += card('universal', 'Universal', 'Consistent', 'A living galaxy: clouds of blue, purple, pink and lavender gas churn in waves, while stars (some plus-shaped) slowly swirl around the middle.', 'UNIVERSALORB', [
     `Its moves are <b>×${n('UNIVERSAL_ACCURACY', 1.2)} as accurate</b> (still capped at 100%, and not one-hit-KO moves).`,
     '<b>Opponents can\'t lower its stats.</b>',
     'Its <b>status condition is cured when it switches out</b>.',
@@ -345,7 +345,7 @@ function renderForms() {
     `<b>Hits through Protect</b> and similar moves for ${pct(n('NOVA_PIERCE_MULT', 0.25))} damage.`,
     `The power hurts: it <b>loses 1/${n('NOVA_RECOIL_DIV', 16)} of its max HP</b> at the end of each turn it attacked.`]);
   h += '</div>';
-  h += '<div class="fnote">With its Orb, a full form shows a <b>power-up aura</b> in battle (flames in its form\'s colors: Universal gold, Stellar pink and blue, Nova teal). ' +
+  h += '<div class="fnote">With its Orb, a full form shows a <b>power-up aura</b> in battle (flames in its form\'s colors: Universal gold, Stellar pink and blue, Nova teal fading to dark wine). ' +
     'The Orb only works for the matching full form: it does nothing for partials or other Pokémon, and Mega Evolutions can\'t use one (they hold their Mega Stone).</div>';
   h += '<div class="fcard partial"><div class="fhead"><h3>Partial forms</h3><span class="frole">Looks only</span></div>' +
     '<p class="flook">Partial Universal, Partial Stellar and Partial Nova paint only some parts of the Pokémon (a mane, wings, a shell) in that form\'s colors. ' +
