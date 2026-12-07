@@ -305,7 +305,66 @@ function renderItems() {
       `<td class="desc">${esc(own(r, 'Description') || '')}</td></tr>`;
   }).join('');
 }
-const RENDER = { pokemon: renderPokemon, move: renderMoves, ability: renderAbilities, item: renderItems, split: renderSplit };
+// ---- Forms tab: what Universal Gold's rare forms are and what they do (numbers from the game's 001_Config.rb)
+function renderForms() {
+  const F = D.ugForms || { cfg: {}, examples: [], partials: [] }, c = F.cfg || {};
+  const n = (k, d) => (c[k] != null ? c[k] : d);
+  const pct = (x) => Math.round(Math.abs(x) * 100) + '%';
+  const odds = (k, d) => `1 in ${n(k, d).toLocaleString()}`;
+  const charm = (k, d) => { const r = 1 + n('CHARM_EXTRA_ROLLS', 2); return `1 in ${Math.round(n(k, d) / r).toLocaleString()}`; };
+  const orb = (id) => itemLink(id);
+  const fimg = (f, sp) => `<img class="fic" src="forms/${f}_${sp}.png" alt="${f}" loading="lazy">`;
+  const normal = (sp) => (BY.pokemon[sp] ? icon(BY.pokemon[sp], true) : '');
+  $('#count').textContent = 'Universal Gold forms';
+  let h = '<div class="formsp">';
+  h += '<p class="lead">Any Pokémon can turn up in one of Universal Gold\'s rare cosmic forms. <b>Full forms</b> (Universal, Stellar, Nova) recolor the whole Pokémon and ' +
+    'get a battle power while holding their form\'s Orb. <b>Partial forms</b> only recolor some parts and are just for looks.</p>';
+  if (F.examples.length) {
+    h += '<table class="fex"><thead><tr><th></th><th>Normal</th><th>Universal</th><th>Stellar</th><th>Nova</th></tr></thead><tbody>' +
+      F.examples.map((x) => `<tr><td>${BY.pokemon[x.sp] ? link('pokemon', x.sp, displayName(BY.pokemon[x.sp])) : esc(x.sp)}</td><td>${normal(x.sp)}</td>` +
+        ['Universal', 'Stellar', 'Nova'].map((f) => `<td>${x.forms.includes(f) ? fimg(f, x.sp) : ''}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+  }
+  const card = (cls, name, role, look, orbId, bullets) => `<div class="fcard ${cls}"><div class="fhead"><h3>${name}</h3><span class="frole">${role}</span></div>` +
+    `<p class="flook">${look}</p><div class="forb">Power needs: ${orb(orbId)}</div><ul>${bullets.map((b) => `<li>${b}</li>`).join('')}</ul></div>`;
+  h += '<div class="fcards">';
+  h += card('universal', 'Universal', 'Consistent', 'Deep space: dark galaxy swirls with pale highlights and twinkling stars.', 'UNIVERSALORB', [
+    `Its moves are <b>×${n('UNIVERSAL_ACCURACY', 1.2)} as accurate</b> (still capped at 100%, and not one-hit-KO moves).`,
+    '<b>Opponents can\'t lower its stats.</b>',
+    'Its <b>status condition is cured when it switches out</b>.',
+    '<b>Two abilities at once:</b> its own plus a second one picked from its ability list (Change Ability in its utility menu). A few abilities, like Trace or Wonder Guard, can\'t be the second one.']);
+  h += card('stellar', 'Stellar', 'Defensive', 'Holographic crystal: flowing rainbow waves, crystal facets and sparkles.', 'STELLARORB', [
+    `<b>Super-effective hits do ${pct(1 - n('STELLAR_SE_MULT', 0.75))} less</b> damage.`,
+    '<b>Opponents\' added effects don\'t touch it</b> (no flinches, burns, stat drops from their moves\' side effects).',
+    '<b>Can\'t be hit by critical hits.</b>',
+    'Gains the <b>Stellar type</b> on top of its own types.',
+    `Can learn ${link('move', 'TERABLAST', 'Tera Blast')} (Stellar, 80 power, uses its higher attacking stat, neutral against everything) and ` +
+      `${link('move', 'TERASHIELD', 'Tera Shield')} (+4 priority shield; attackers that hit it lose Attack or Sp. Atk) while holding the Orb.`]);
+  h += card('nova', 'Nova', 'Offensive', 'A teal, blue and red burst radiating from its middle, with dark shades churning purple and magenta.', 'NOVAORB', [
+    `Its attacks do <b>${pct(n('NOVA_DAMAGE_MULT', 1.15) - 1)} more damage</b>.`,
+    `<b>Type immunities don't stop it:</b> they take ${pct(n('NOVA_IMMUNE_MULT', 0.5))} damage instead of none (e.g. Normal moves into Ghosts).`,
+    `<b>Hits through Protect</b> and similar moves for ${pct(n('NOVA_PIERCE_MULT', 0.25))} damage.`,
+    `The power hurts: it <b>loses 1/${n('NOVA_RECOIL_DIV', 16)} of its max HP</b> at the end of each turn it attacked.`]);
+  h += '</div>';
+  h += '<div class="fnote">With its Orb, a full form shows a <b>power-up aura</b> in battle (Universal gold flames, Stellar holographic, Nova teal flames with red lightning). ' +
+    'The Orb only works for the matching full form: it does nothing for partials or other Pokémon, and Mega Evolutions can\'t use one (they hold their Mega Stone).</div>';
+  h += '<div class="fcard partial"><div class="fhead"><h3>Partial forms</h3><span class="frole">Looks only</span></div>' +
+    '<p class="flook">Partial Universal, Partial Stellar and Partial Nova paint only some parts of the Pokémon (a mane, wings, a shell) in that form\'s colors. ' +
+    'The rest keeps its normal or shiny colors. They have <b>no battle effects</b>, and Orbs don\'t work on them.</p>' +
+    (F.partials && F.partials.length ? '<div class="fparts">' + F.partials.map((p) => `<span class="fpart"><span class="ic big"><img src="forms/${esc(p.file)}" alt=""></span>${esc(p.label)}<small>${esc(BY.pokemon[p.sp] ? displayName(BY.pokemon[p.sp]) : p.sp)}</small></span>`).join('') + '</div>' : '') +
+    '<p class="flook"><b>Essences</b> turn one of your Pokémon into that partial form. They drop after rift battles and can\'t be used on a full-form Pokémon.</p>' +
+    `<div class="fess">${itemLink('UNIVERSALESSENCE')} ${itemLink('STELLARESSENCE')} ${itemLink('NOVAESSENCE')}</div></div>`;
+  h += '<h3 class="fsub">Where to find them</h3><table class="fhow"><tbody>' + [
+    ['Wild Pokémon', `Each full form: ${odds('FULL_ODDS', 1500)}. Each partial form: ${odds('PARTIAL_ODDS', 1535)} (${charm('PARTIAL_ODDS', 1535)} with the Shiny Charm).`],
+    ['First encounter on a route', `While a route's Nuzlocke encounter is still open, every rare form rolls at ${odds('FIRST_ENCOUNTER_ODDS', 354)} instead.`],
+    ['Rifts', `Crackling tears in space on some routes. Each holds a full Universal, Stellar or Nova Pokémon at the level cap minus ${n('RIFT_LEVELS_UNDER', 2)}. ` +
+      'Stepping in uses up that route\'s encounter, and what\'s inside is decided the first time you enter, so it can\'t be rerolled. Every rift battle you don\'t lose drops a random Essence.'],
+    ['Rift bosses', 'Huge rifts crackling with lightning that block the way. The boss inside can\'t be caught or run from. Beat it to clear the path and get an Essence. See the Splits tab for each boss.'],
+    ['Trainers', `Their Pokémon can randomly be partial forms (${odds('TRAINER_FORM_ODDS', 250)} each). Full forms only appear on certain trainers, with their Orb.`],
+    ['Orbs', 'After Misty, three rifts open outside Bill\'s house on Route 25. Pick one, beat Bill inside, and he gives you that form\'s Orb.'],
+  ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('') + '</tbody></table></div>';
+  $('#formsview').innerHTML = h;
+}
+const RENDER = { pokemon: renderPokemon, move: renderMoves, ability: renderAbilities, item: renderItems, split: renderSplit, forms: renderForms };
 const TABLE = { pokemon: '#list', move: '#list-move', ability: '#list-ability', item: '#list-item' };
 const renderList = () => RENDER[tab]();
 
@@ -1076,7 +1135,7 @@ function select(e) {
   splitEdit = null;
   if (editing && selected !== e) editing = false;
   selected = e;
-  if (tab !== e.kind && tab !== 'split') setTab(e.kind);
+  if (tab !== e.kind && tab !== 'split' && tab !== 'forms') setTab(e.kind);
   $$(`${TABLE[e.kind]} tbody tr`).forEach((tr) => tr.classList.toggle('sel', tr.dataset.sec === e.sec));
   showDetail();
   $('#detail').scrollTop = 0;
@@ -1475,14 +1534,16 @@ $('#mcopy').onclick = async () => {
 // ---------------- start ----------------
 function fromHash() {
   const h = decodeURIComponent(location.hash.slice(1));
+  if (h === 'forms') return 'forms';
   const sp = h.match(/^split:(\d+)$/);
   if (sp) { $('#ss').value = sp[1]; return 'split'; }
   const m = h.match(/^(move|ability|item):(.+)$/);
   return m ? BY[m[1]][m[2]] : BY.pokemon[h];
 }
 const start = fromHash();
-setTab(start === 'split' ? 'split' : start ? start.kind : 'pokemon');
-if (start && start !== 'split') select(start);
-window.addEventListener('hashchange', () => { const e = fromHash(); if (e === 'split') setTab('split'); else if (e && selected !== e) select(e); });
+setTab(start === 'split' || start === 'forms' ? start : start ? start.kind : 'pokemon');
+if (start && start !== 'split' && start !== 'forms') select(start);
+window.addEventListener('hashchange', () => { const e = fromHash(); if (e === 'split' || e === 'forms') setTab(e); else if (e && selected !== e) select(e); });
+$('#formsview').addEventListener('click', (ev) => { const a = ev.target.closest('[data-go]'); if (!a) return; ev.preventDefault(); go(a.dataset.go); });
 window.addEventListener('resize', () => { $('#detail').style.top = $('.top').offsetHeight + 'px'; });
 })();

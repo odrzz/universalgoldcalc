@@ -233,3 +233,5 @@ the dex first) and puts each one in the Opposing Team order right after the trai
 named "Rift Boss <Cosmic> <Species>" with its Orb form set (e.g. Rift Boss Nova Slaking, Lv 40, Nova Orb).
 Double battles are one team in the calc: both trainers' Pokémon share a label like "Lass Amy & Lass May"
 (the first trainer's Pokémon first), taken from the map events via src/dex/data.js.
+Forms tab (dex): explains Universal / Stellar / Nova and the partial forms. The numbers (odds, Orb effects) are read from the
+game's `Plugins/Cosmic Variants/001_Config.rb` on every dex build, so they follow the game. Example icons go to `src/dex/forms/`.

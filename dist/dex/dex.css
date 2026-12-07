@@ -212,3 +212,33 @@ h3 { margin:16px 0 6px; font-size:14px; color:var(--acc); border-bottom:1px soli
 .badge.rift { background:#b07cff; }
 .tcard.boss .tspr img[src$="BOSSRIFT.png"] { filter: drop-shadow(0 0 6px #b07cffaa); }
 .badge.cosmic.universal { background:#9d7cff; } .badge.cosmic.stellar { background:#7fe0d0; } .badge.cosmic.nova { background:#ff7a8a; }
+
+/* Forms tab */
+#formsview { padding:14px; }
+.formsp { max-width:1100px; }
+.formsp .lead { font-size:15px; line-height:1.5; margin:0 0 14px; }
+.fex { border-collapse:collapse; margin:0 0 16px; }
+.fex th, .fex td { padding:4px 14px; text-align:center; } .fex td:first-child { text-align:left; }
+.fex th { color:var(--dim); font-weight:600; }
+.fic { width:96px; height:96px; image-rendering:pixelated; }
+.fcards { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:12px; margin-bottom:12px; }
+.fcard { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+.fcard.universal { border-color:#9d7cff; box-shadow:0 0 0 1px #9d7cff33 inset; }
+.fcard.stellar { border-color:#7fe0d0; box-shadow:0 0 0 1px #7fe0d033 inset; }
+.fcard.nova { border-color:#ff7a8a; box-shadow:0 0 0 1px #ff7a8a33 inset; }
+.fcard.partial { margin:12px 0; }
+.fhead { display:flex; align-items:baseline; gap:10px; } .fhead h3 { margin:0; }
+.frole { font-size:11px; font-weight:700; padding:1px 8px; border-radius:8px; background:var(--line); color:var(--text); }
+.universal .frole { background:#9d7cff; color:#140c2a; } .stellar .frole { background:#7fe0d0; color:#0c2420; } .nova .frole { background:#ff7a8a; color:#2a0c12; }
+.flook { color:var(--dim); margin:6px 0; line-height:1.45; } .flook b { color:var(--text); }
+.forb { margin:6px 0; }
+.fcard ul { margin:6px 0 0; padding-left:18px; line-height:1.5; }
+.fnote { color:var(--dim); font-size:13px; line-height:1.5; margin:4px 0 0; }
+.fparts { display:flex; gap:18px; flex-wrap:wrap; margin:8px 0; }
+.fpart { display:flex; flex-direction:column; align-items:center; font-size:12px; font-weight:600; }
+.fpart small { color:var(--dim); font-weight:400; }
+.fsub { margin:18px 0 6px; }
+.fhow { border-collapse:collapse; width:100%; }
+.fhow th { text-align:left; vertical-align:top; padding:8px 14px 8px 0; white-space:nowrap; color:var(--acc); }
+.fhow td { padding:8px 0; line-height:1.5; border-bottom:1px solid var(--line); } .fhow th { border-bottom:1px solid var(--line); }
+.fess { display:flex; gap:18px; flex-wrap:wrap; margin:4px 0 2px; }
