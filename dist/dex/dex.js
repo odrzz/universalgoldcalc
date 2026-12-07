@@ -318,7 +318,7 @@ function renderForms() {
   $('#count').textContent = 'Universal Gold forms';
   let h = '<div class="formsp">';
   h += '<p class="lead">Any Pokémon can turn up in one of Universal Gold\'s rare cosmic forms. <b>Full forms</b> (Universal, Stellar, Nova) recolor the whole Pokémon and ' +
-    'get a battle power while holding their form\'s Orb. <b>Partial forms</b> only recolor some parts and are just for looks.</p>';
+    'get a battle power while holding their form\'s Orb. They\'re only found in rifts. <b>Partial forms</b> only recolor some parts and are just for looks.</p>';
   if (F.examples.length) {
     h += '<table class="fex"><thead><tr><th></th><th>Normal</th><th>Universal</th><th>Stellar</th><th>Nova</th></tr></thead><tbody>' +
       F.examples.map((x) => `<tr><td>${BY.pokemon[x.sp] ? link('pokemon', x.sp, displayName(BY.pokemon[x.sp])) : esc(x.sp)}</td><td>${normal(x.sp)}</td>` +
@@ -345,7 +345,7 @@ function renderForms() {
     `<b>Hits through Protect</b> and similar moves for ${pct(n('NOVA_PIERCE_MULT', 0.25))} damage.`,
     `The power hurts: it <b>loses 1/${n('NOVA_RECOIL_DIV', 16)} of its max HP</b> at the end of each turn it attacked.`]);
   h += '</div>';
-  h += '<div class="fnote">With its Orb, a full form shows a <b>power-up aura</b> in battle (Universal gold flames, Stellar holographic, Nova teal flames with red lightning). ' +
+  h += '<div class="fnote">With its Orb, a full form shows a <b>power-up aura</b> in battle (flames in its form\'s colors: Universal gold, Stellar pink and blue, Nova teal). ' +
     'The Orb only works for the matching full form: it does nothing for partials or other Pokémon, and Mega Evolutions can\'t use one (they hold their Mega Stone).</div>';
   h += '<div class="fcard partial"><div class="fhead"><h3>Partial forms</h3><span class="frole">Looks only</span></div>' +
     '<p class="flook">Partial Universal, Partial Stellar and Partial Nova paint only some parts of the Pokémon (a mane, wings, a shell) in that form\'s colors. ' +
@@ -354,13 +354,13 @@ function renderForms() {
     '<p class="flook"><b>Essences</b> turn one of your Pokémon into that partial form. They drop after rift battles and can\'t be used on a full-form Pokémon.</p>' +
     `<div class="fess">${itemLink('UNIVERSALESSENCE')} ${itemLink('STELLARESSENCE')} ${itemLink('NOVAESSENCE')}</div></div>`;
   h += '<h3 class="fsub">Where to find them</h3><table class="fhow"><tbody>' + [
-    ['Wild Pokémon', `Each full form: ${odds('FULL_ODDS', 1500)}. Each partial form: ${odds('PARTIAL_ODDS', 1535)} (${charm('PARTIAL_ODDS', 1535)} with the Shiny Charm).`],
-    ['First encounter on a route', `While a route's Nuzlocke encounter is still open, every rare form rolls at ${odds('FIRST_ENCOUNTER_ODDS', 354)} instead.`],
+    ['Wild Pokémon', `Full forms never appear in the wild: they're only found in rifts. Each partial form: ${odds('PARTIAL_ODDS', 1535)} (${charm('PARTIAL_ODDS', 1535)} with the Shiny Charm).`],
+    ['First encounter on a route', `While a route's Nuzlocke encounter is still open, shinies and partial forms roll at ${odds('FIRST_ENCOUNTER_ODDS', 354)} instead.`],
     ['Rifts', `Crackling tears in space on some routes. Each holds a full Universal, Stellar or Nova Pokémon at the level cap minus ${n('RIFT_LEVELS_UNDER', 2)}. ` +
       'Stepping in uses up that route\'s encounter, and what\'s inside is decided the first time you enter, so it can\'t be rerolled. Every rift battle you don\'t lose drops a random Essence.'],
     ['Rift bosses', 'Huge rifts crackling with lightning that block the way. The boss inside can\'t be caught or run from. Beat it to clear the path and get an Essence. See the Splits tab for each boss.'],
     ['Trainers', `Their Pokémon can randomly be partial forms (${odds('TRAINER_FORM_ODDS', 250)} each). Full forms only appear on certain trainers, with their Orb.`],
-    ['Orbs', 'After Misty, three rifts open outside Bill\'s house on Route 25. Pick one, beat Bill inside, and he gives you that form\'s Orb.'],
+    ['Orbs', 'Orbs are handed out at different points during the game.'],
   ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('') + '</tbody></table></div>';
   $('#formsview').innerHTML = h;
 }

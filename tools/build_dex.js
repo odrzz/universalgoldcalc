@@ -476,7 +476,8 @@ const ugForms = { cfg: {}, examples: [] };
   for (const [dir, label] of [['Partial', 'Partial Universal'], ['PartialStellar', 'Partial Stellar'], ['PartialNova', 'Partial Nova']]) {
     const d = path.join(cosDir, dir, 'Icons');
     if (!fs.existsSync(d)) continue;
-    const pick = fs.readdirSync(d).filter((f) => /^[A-Z0-9_]+\.png$/.test(f)).sort((a, b) => (/^(LOPUNNY|VENUSAUR|CHARIZARD)/.test(a) ? -1 : 0) - (/^(LOPUNNY|VENUSAUR|CHARIZARD)/.test(b) ? -1 : 0))[0];
+    const files = fs.readdirSync(d).filter((f) => /^[A-Z0-9_]+\.png$/.test(f));
+    const pick = files.includes('VENUSAUR.png') ? 'VENUSAUR.png' : files.sort()[0];   // same Pokémon in all three, to compare
     if (!pick) continue;
     copyIfChanged(path.join(d, pick), path.join(fdst, `${dir}_${pick}`));
     ugForms.partials.push({ label, file: `${dir}_${pick}`, sp: pick.replace(/\.png$/, '') });
