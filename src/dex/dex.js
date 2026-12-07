@@ -317,7 +317,7 @@ function renderForms() {
   const normal = (sp) => (BY.pokemon[sp] ? icon(BY.pokemon[sp], true) : '');
   $('#count').textContent = 'Universal Gold forms';
   let h = '<div class="formsp">';
-  h += '<p class="lead">Any Pokémon can turn up in one of Universal Gold\'s rare cosmic forms. <b>Full forms</b> (Universal, Stellar, Nova) recolor the whole Pokémon and ' +
+  h += '<p class="lead">Any Pokémon can turn up in one of Universal Gold\'s rare rift forms. <b>Full forms</b> (Universal, Stellar, Nova) recolor the whole Pokémon and ' +
     'get a battle power while holding their form\'s Orb. They\'re only found in rifts. <b>Partial forms</b> only recolor some parts and are just for looks.</p>';
   if (F.examples.length) {
     h += '<table class="fex"><thead><tr><th></th><th>Normal</th><th>Universal</th><th>Stellar</th><th>Nova</th></tr></thead><tbody>' +
@@ -327,19 +327,19 @@ function renderForms() {
   const card = (cls, name, role, look, orbId, bullets) => `<div class="fcard ${cls}"><div class="fhead"><h3>${name}</h3><span class="frole">${role}</span></div>` +
     `<p class="flook">${look}</p><div class="forb">Power needs: ${orb(orbId)}</div><ul>${bullets.map((b) => `<li>${b}</li>`).join('')}</ul></div>`;
   h += '<div class="fcards">';
-  h += card('universal', 'Universal', 'Consistent', 'A living galaxy: clouds of blue, purple, pink and lavender gas churn in waves, while stars (some plus-shaped) slowly swirl around the middle.', 'UNIVERSALORB', [
+  h += card('universal', 'Universal', 'Consistent', 'A churning galaxy alive with stars.', 'UNIVERSALORB', [
     `Its moves are <b>×${n('UNIVERSAL_ACCURACY', 1.2)} as accurate</b> (still capped at 100%, and not one-hit-KO moves).`,
     '<b>Opponents can\'t lower its stats.</b>',
     'Its <b>status condition is cured when it switches out</b>.',
     '<b>Two abilities at once:</b> its own plus a second one picked from its ability list (Change Ability in its utility menu). A few abilities, like Trace or Wonder Guard, can\'t be the second one.']);
-  h += card('stellar', 'Stellar', 'Defensive', 'Holographic crystal: flowing rainbow waves, crystal facets and sparkles.', 'STELLARORB', [
+  h += card('stellar', 'Stellar', 'Defensive', 'Brilliant crystal, as tough as it is beautiful.', 'STELLARORB', [
     `<b>Super-effective hits do ${pct(1 - n('STELLAR_SE_MULT', 0.75))} less</b> damage.`,
     '<b>Opponents\' added effects don\'t touch it</b> (no flinches, burns, stat drops from their moves\' side effects).',
     '<b>Can\'t be hit by critical hits.</b>',
     'Gains the <b>Stellar type</b> on top of its own types.',
     `Can learn ${link('move', 'TERABLAST', 'Tera Blast')} (Stellar, 80 power, uses its higher attacking stat, neutral against everything) and ` +
       `${link('move', 'TERASHIELD', 'Tera Shield')} (+4 priority shield; attackers that hit it lose Attack or Sp. Atk) while holding the Orb.`]);
-  h += card('nova', 'Nova', 'Offensive', 'A teal, blue and red burst radiating from its middle, with dark shades churning purple and magenta.', 'NOVAORB', [
+  h += card('nova', 'Nova', 'Offensive', 'A burst of uncontained energy.', 'NOVAORB', [
     `Its attacks do <b>${pct(n('NOVA_DAMAGE_MULT', 1.15) - 1)} more damage</b>.`,
     `<b>Type immunities don't stop it:</b> they take ${pct(n('NOVA_IMMUNE_MULT', 0.5))} damage instead of none (e.g. Normal moves into Ghosts).`,
     `<b>Hits through Protect</b> and similar moves for ${pct(n('NOVA_PIERCE_MULT', 0.25))} damage.`,
