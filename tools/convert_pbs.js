@@ -350,8 +350,43 @@ for (const file of pbsFiles('trainers')) {
   }
 }
 
+// Universal Gold: a trainer Pokemon holding its own Mega Stone (or knowing the Mega Move) also gets
+// its Mega form as an extra entry after the team (a 7th member), since it Mega Evolves in battle.
+// The Mega's ability: the Mega form's own ability (Essentials resets it on Mega Evolution);
+// if the Mega form doesn't list abilities, the trainer's ability is kept.
+function megaFormOf(id, form, itemId, moveIds) {
+  for (const [key, f] of Object.entries(formsPBS)) {
+    const [fid, num] = key.split(',');
+    if (fid !== id || !num || num === '0') continue;
+    if (parseInt(f.UnmegaForm || '0', 10) !== form) continue;
+    if ((f.MegaStone && f.MegaStone === itemId) || (f.MegaMove && moveIds.includes(f.MegaMove))) {
+      return { num: parseInt(num, 10), data: f };
+    }
+  }
+  return null;
+}
+
 function addTeam(label, team) {
+    const megas = [];
     for (const mon of team) {
+      if (!mon.isMega) {
+        let mid = mon.spec, mform = parseInt(mon.props.Form || '0', 10);
+        const mi = mid.match(/^(.+)_(\d+)$/);
+        if (mi && !speciesPBS[mid]) { mid = mi[1]; if (!mon.props.Form) mform = parseInt(mi[2], 10); }
+        const mMoves = mon.props.Moves ? list(mon.props.Moves) : [];
+        const mega = megaFormOf(mid, mform, mon.props.Item, mMoves);
+        if (mega) {
+          const props = Object.assign({}, mon.props, { Form: String(mega.num) });
+          const megaAbilities = list(mega.data.Abilities);
+          if (megaAbilities.length) {
+            const idx = mon.props.AbilityIndex ? parseInt(mon.props.AbilityIndex, 10) : 0;
+            props.Ability = megaAbilities[idx] || megaAbilities[0];
+          }
+          megas.push({ spec: mid, level: mon.level, props, isMega: true });
+        }
+      }
+    }
+    for (const mon of team.concat(megas)) {
       // Species can be written GRIMER_1 instead of using a Form line.
       let id = mon.spec;
       let form = parseInt(mon.props.Form || '0', 10);

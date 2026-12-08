@@ -600,6 +600,26 @@ function groupHead(b) {
     ? `<div class="ghead"><span class="badge dbl">DOUBLE BATTLE</span> ${esc(names.join(' & '))}</div>`
     : `<div class="ghead"><span class="badge b2b">BACK-TO-BACK</span> ${esc(names.join(' → '))} <small>fought one after another, with no healing in between.</small></div>`;
 }
+// Universal Gold: a Pokemon holding its own Mega Stone (or knowing the Mega Move) Mega Evolves in battle,
+// so its Mega form is shown after the team as an extra (7th) member. Display only: it isn't part of the
+// trainer's PBS. Its ability is the Mega form's own (Essentials resets it), else the trainer's.
+function megaRowOf(x) {
+  const p = propsDict(x.props), e = monEntry(x.sp, p.Form);
+  if (!e || !p.Item) return null;
+  const mvs = p.Moves ? list(p.Moves) : [];
+  for (const f of entries) {
+    if (f.id !== e.id || !f.form) continue;
+    if (+(own(f, 'UnmegaForm') || 0) !== +(e.form || 0)) continue;
+    const ms = own(f, 'MegaStone'), mm = own(f, 'MegaMove');
+    if (!((ms && ms === p.Item) || (mm && mvs.includes(mm)))) continue;
+    const props = x.props.filter(([k]) => k !== 'Form' && (k !== 'Ability' || !own(f, 'Abilities')));
+    props.push(['Form', String(f.form)]);
+    const ab = list(own(f, 'Abilities') || '');
+    if (ab.length) props.push(['Ability', ab[+(p.AbilityIndex || 0)] || ab[0]]);
+    return { sp: e.id, lv: x.lv, props, mega: true };
+  }
+  return null;
+}
 function trainerCard(i) {
   const boss = BOSS.test(i.type), m = i.model, head = propsDict(m.head);
   const stateTag = i.state === 'edited' ? '<span class="badge" title="Edited in the dex: Copy as PBS and paste it into trainers.txt">EDITED</span>'
@@ -613,14 +633,14 @@ function trainerCard(i) {
     (i.type === 'BOSSRIFT' ? ''
       : `<div class="tbtns"><button class="btn sm" data-edit="trainer:${esc(i.sec)}">Edit</button><button class="btn sm" data-pbs="trainer:${esc(i.sec)}">PBS</button></div>`) +
     '</div></div><div class="team">';
-  for (const x of m.mons) {
+  for (const x of m.mons.concat(m.mons.map(megaRowOf).filter(Boolean))) {
     const p = propsDict(x.props), e = monEntry(x.sp, p.Form);
     const ab = p.Ability || (e ? list(eff(e, 'Abilities'))[+(p.AbilityIndex || 0)] || list(eff(e, 'Abilities'))[0] : '');
     const mvs = p.Moves ? list(p.Moves) : (e ? defaultMoves(e, x.lv) : []);
     const ty = e ? list(eff(e, 'Types')) : [];
     const rare = (p.RareForm ? `<span class="rare">${esc(p.RareForm)}</span>` : '') + (p.Cosmic ? ` <span class="badge cosmic ${esc(p.Cosmic.toLowerCase())}">${esc(p.Cosmic)}</span>` : '');
     h += `<div class="tmon">${e ? `<a href="#${esc(e.sec)}" data-go="pokemon:${esc(e.sec)}">${icon(e)}</a>` : ''}<div class="tmi">` +
-      `<div class="tname"><b>${e ? link('pokemon', e.sec, displayName(e)) : esc(x.sp)}</b> <small>Lv ${x.lv}</small> ${rare}</div>` +
+      `<div class="tname"><b>${e ? link('pokemon', e.sec, displayName(e)) : esc(x.sp)}</b> <small>Lv ${x.lv}</small> ${x.mega ? '<span class="badge" title="Mega Evolves in battle">MEGA</span> ' : ''}${rare}</div>` +
       `<div>${ty.map(typePill).join('')}</div>` +
       `<div class="tsub">${ab ? link('ability', ab, abilName(ab)) : ''}${p.Nature ? ` · ${esc(p.Nature[0] + p.Nature.slice(1).toLowerCase())}` : ''}` +
       `${p.SecondAbility ? ` · + ${link('ability', p.SecondAbility, abilName(p.SecondAbility))}` : ''}</div>` +
