@@ -221,17 +221,21 @@ h3 { margin:16px 0 6px; font-size:14px; color:var(--acc); border-bottom:1px soli
 .fex th, .fex td { padding:4px 14px; text-align:center; } .fex td:first-child { text-align:left; }
 .fex th { color:var(--dim); font-weight:600; }
 .fic { width:96px; height:96px; image-rendering:pixelated; }
-.fcards { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:12px; margin-bottom:12px; }
+.fcards { display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; margin-bottom:12px; }
+@media (max-width:760px) { .fcards { grid-template-columns:1fr; } }
 .fcard { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
 .fcard.universal { border-color:#9d7cff; box-shadow:0 0 0 1px #9d7cff33 inset; }
 .fcard.stellar { border-color:#7fe0d0; box-shadow:0 0 0 1px #7fe0d033 inset; }
 .fcard.nova { border-color:#ff7a8a; box-shadow:0 0 0 1px #ff7a8a33 inset; }
+.fcard.solar { border-color:#ffb347; box-shadow:0 0 0 1px #ffb34733 inset; }
 .fcard.partial { margin:12px 0; }
 .fhead { display:flex; align-items:baseline; gap:10px; } .fhead h3 { margin:0; }
 .frole { font-size:11px; font-weight:700; padding:1px 8px; border-radius:8px; background:var(--line); color:var(--text); }
-.universal .frole { background:#9d7cff; color:#140c2a; } .stellar .frole { background:#7fe0d0; color:#0c2420; } .nova .frole { background:#ff7a8a; color:#2a0c12; }
+.universal .frole { background:#9d7cff; color:#140c2a; } .stellar .frole { background:#7fe0d0; color:#0c2420; } .nova .frole { background:#ff7a8a; color:#2a0c12; } .solar .frole { background:#ffb347; color:#2a1606; }
 .flook { color:var(--dim); margin:6px 0; line-height:1.45; } .flook b { color:var(--text); }
 .forb { margin:6px 0; }
+.fpass, .fdim { margin:8px 0 2px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--dim); }
+.fpass + p, .fdim + p { margin:2px 0 6px; line-height:1.5; }
 .fcard ul { margin:6px 0 0; padding-left:18px; line-height:1.5; }
 .fnote { color:var(--dim); font-size:13px; line-height:1.5; margin:4px 0 0; }
 .fparts { display:flex; gap:18px; flex-wrap:wrap; margin:8px 0; }

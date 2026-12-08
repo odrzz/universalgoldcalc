@@ -30,7 +30,8 @@ var SPC = new Set(['spc']);
 exports.UG_FORM_ORBS = {
     Universal: { item: 'Universal Orb', gimmick: 'universal' },
     Stellar: { item: 'Stellar Orb', gimmick: 'stellar' },
-    Nova: { item: 'Nova Orb', gimmick: 'nova' }
+    Nova: { item: 'Nova Orb', gimmick: 'nova' },
+    Solar: { item: 'Solar Orb', gimmick: 'solar' }
 };
 var Pokemon = (function () {
     function Pokemon(gen, name, options) {
@@ -114,10 +115,11 @@ var Pokemon = (function () {
         return !!(second && abilities.includes(second));
     };
     Pokemon.prototype.orb = function () {
-        if (!this.rareForm || !this.item || this.ability === 'Klutz')
-            return undefined;
-        var orb = exports.UG_FORM_ORBS[this.rareForm];
-        return orb && this.item === orb.item ? orb.gimmick : undefined;
+        return undefined;
+    };
+    Pokemon.prototype.passive = function () {
+        var orb = this.rareForm ? exports.UG_FORM_ORBS[this.rareForm] : undefined;
+        return orb ? orb.gimmick : undefined;
     };
     Pokemon.prototype.secondAbility = function () {
         if (!this.ability2 || !this.ability || this.ability2 === this.ability)

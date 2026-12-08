@@ -8,7 +8,16 @@ document.addEventListener('error', function (e) {
   if (img.tagName !== 'IMG') return;
   var src = img.src;
   if (img.dataset.ugFormFallback) {
-    // A rare-form icon is missing: show the normal icon instead
+    // A rare-form icon is missing: try the same form's icon for the name minus its last part
+    // (Mimikyu-Busted -> Mimikyu), then the normal icon
+    var m = src.match(/\/img\/icons\/([^\/]+)\/([^\/]+)\.png$/);
+    if (m) {
+      var fname = decodeURIComponent(m[2]), cut = fname.lastIndexOf('-');
+      if (cut > 0) {
+        img.src = './img/icons/' + m[1] + '/' + encodeURIComponent(fname.slice(0, cut)) + '.png';
+        return;
+      }
+    }
     var normal = img.dataset.ugFormFallback;
     delete img.dataset.ugFormFallback;
     img.src = normal;
@@ -1047,6 +1056,7 @@ function createField() {
 	var isMagicRoom = $("#magicroom").prop("checked");
 	var isWonderRoom = $("#wonderroom").prop("checked");
 	var isGravity = $("#gravity").prop("checked");
+	var dimension = $("input:checkbox[name='dimension']:checked").val() || undefined; // Universal Gold
 	var isSR = [$("#srL").prop("checked"), $("#srR").prop("checked")];
 	var weather;
 	var spikes;
@@ -1090,7 +1100,7 @@ function createField() {
 	};
 	return new calc.Field({
 		gameType: gameType, weather: weather, terrain: terrain,
-		isMagicRoom: isMagicRoom, isWonderRoom: isWonderRoom, isGravity: isGravity,
+		isMagicRoom: isMagicRoom, isWonderRoom: isWonderRoom, isGravity: isGravity, dimension: dimension,
 		isBeadsOfRuin: isBeadsOfRuin, isTabletsOfRuin: isTabletsOfRuin,
 		isSwordOfRuin: isSwordOfRuin, isVesselOfRuin: isVesselOfRuin,
 		attackerSide: createSide(0), defenderSide: createSide(1)
@@ -1284,6 +1294,7 @@ function clearField() {
 	$("#switchingL").prop("checked", false);
 	$("#switchingR").prop("checked", false);
 	$("input:checkbox[name='terrain']").prop("checked", false);
+	$("input:checkbox[name='dimension']").prop("checked", false);
 }
 
 function getSetOptions(sets) {
@@ -1544,7 +1555,7 @@ function ugSetBoxIcon(img, poke) {
 	delete img.dataset.ugName;
 	if (poke.rareForm && typeof UG_FORM_ORB !== "undefined" && UG_FORM_ORB[poke.rareForm]) {
 		img.dataset.ugFormFallback = normal;
-		img.src = "./img/icons/" + poke.rareForm + "/" + encodeURIComponent(poke.name) + ".png";
+		img.src = ugFormIconSrc(poke.rareForm, poke.name);
 		img.title = poke.rareForm + " " + poke.name;
 	} else {
 		delete img.dataset.ugFormFallback;
@@ -2233,10 +2244,22 @@ $("#mainResult").click(function () {
 });
 
 //------------------------------------------------------------------------------
-// Universal Gold: rare forms, Form Orbs and the Universal Orb's second ability.
-// The damage rules are in calc/src (Pokemon#orb / #secondAbility, mechanics/gen789.ts).
+// Universal Gold: rare forms and their always-on passives.
+// The damage rules are in calc/src (Pokemon#passive, mechanics/gen789.ts). Orbs open dimensions
+// in battle, which the calc doesn't model; the old Universal Orb second ability is gone.
 //------------------------------------------------------------------------------
-var UG_FORM_ORB = {"Universal": "Universal Orb", "Stellar": "Stellar Orb", "Nova": "Nova Orb"};
+var UG_FORM_ORB = {"Universal": "Universal Orb", "Stellar": "Stellar Orb", "Nova": "Nova Orb", "Solar": "Solar Orb"};
+// Calc formes that use another name's rare-form icon (Aegislash-Shield is the game's normal Aegislash)
+var UG_FORM_ICON_ALIAS = {"Aegislash-Shield": "Aegislash", "Aegislash-Both": "Aegislash-Blade"};
+function ugFormIconSrc(form, name) {
+	return "./img/icons/" + form + "/" + encodeURIComponent(UG_FORM_ICON_ALIAS[name] || name) + ".png";
+}
+var UG_FORM_PASSIVE = {
+	"Universal": "can't have its stats lowered by foes; ignores their boosts",
+	"Stellar": "every hit it takes is neutral",
+	"Nova": "its moves are never resisted",
+	"Solar": "moves first in its priority bracket"
+};
 
 function ugSpeciesName(pokeInfo) {
 	var setName = pokeInfo.find("input.set-selector").val() || "";
@@ -2246,7 +2269,7 @@ function ugSpeciesName(pokeInfo) {
 	return name;
 }
 
-// The top icon shows the selected Form (img/icons/<Universal|Stellar|Nova>/<name>.png, from the
+// The top icon shows the selected Form (img/icons/<Universal|Stellar|Nova|Solar>/<name>.png, from the
 // game's Graphics/Pokemon/Cosmic icons); with no Form it goes back to the normal icon.
 function ugFormIcon(pokeInfo, form) {
 	var id = pokeInfo.prop("id");
@@ -2259,7 +2282,7 @@ function ugFormIcon(pokeInfo, form) {
 	delete img.dataset.ugName;
 	if (UG_FORM_ORB[form]) {
 		img.dataset.ugFormFallback = normal;
-		img.src = "./img/icons/" + form + "/" + encodeURIComponent(name) + ".png";
+		img.src = ugFormIconSrc(form, name);
 		img.title = form + " " + name;
 	} else if (img.dataset.ugFormIcon) {
 		delete img.dataset.ugFormFallback;
@@ -2269,59 +2292,20 @@ function ugFormIcon(pokeInfo, form) {
 	img.dataset.ugFormIcon = UG_FORM_ORB[form] ? form : "";
 }
 
-// Shows the Ability 2 box for Universal forms and a hint when the Orb is missing.
-// Ability 2 is "None" unless the Universal Orb is held; with the Orb it defaults to the
-// Hidden Ability (or a regular one if Ability 1 is the HA). reset: rebuild the list and re-pick.
+// Shows the Form's passive under the Form box. (The Ability 2 box from the old Universal Orb
+// stays hidden and empty.)
 function ugRefreshRareForm(pokeInfo, reset) {
 	var form = pokeInfo.find(".rareForm").val();
 	ugFormIcon(pokeInfo, form);
-	var orb = UG_FORM_ORB[form];
-	var item = pokeInfo.find(".item").val();
-	var hint = pokeInfo.find(".orb-hint");
-	if (!orb) hint.text("");
-	else if (item === orb) hint.text("Orb active");
-	else hint.text("needs " + orb);
-	var row = pokeInfo.find(".ability2-row");
-	var select = pokeInfo.find("select.ability2");
-	var hasOrb = item === "Universal Orb";
-	var hadOrb = pokeInfo.data("ugHadOrb");
-	pokeInfo.data("ugHadOrb", hasOrb);
-	if (form !== "Universal") {
-		row.hide();
-		return;
-	}
-	var species = pokedex && pokedex[ugSpeciesName(pokeInfo)];
-	var first = pokeInfo.find(".ability").val();
-	var own = [];
-	if (species && species.abilities) {
-		["0", "1", "H"].forEach(function (k) {
-			var a = species.abilities[k];
-			if (a && own.indexOf(a) < 0) own.push(a);
-		});
-	}
-	var hidden = species && species.abilities ? species.abilities.H : undefined;
-	var regular = own.filter(function (a) { return a !== hidden; });
-	var order = first === hidden ? regular.concat(hidden ? [hidden] : []) : (hidden ? [hidden] : []).concat(regular);
-	var pick = order.filter(function (a) { return a && a !== first; })[0] || "";
-
-	var current = select.val();
-	if (current && current === first) reset = true; // never the same as Ability 1
-	if (reset || !select.children().length) {
-		var html = '<option value="">None</option>';
-		html += own.map(function (a) { return '<option value="' + a + '">' + a + '</option>'; }).join("");
-		html += '<option disabled>──────────</option>';
-		pokeInfo.find("select.ability option").each(function () {
-			var v = $(this).val();
-			if (v && own.indexOf(v) < 0) html += '<option value="' + v + '">' + v + '</option>';
-		});
-		select.html(html);
-		select.val(reset ? (hasOrb ? pick : "") : (current || ""));
-	} else if (hadOrb !== undefined && hasOrb !== hadOrb) {
-		// The Orb was just given or taken away
-		select.val(hasOrb ? (current || pick) : "");
-	}
-	row.show();
+	pokeInfo.find(".orb-hint").text(UG_FORM_PASSIVE[form] || "");
+	pokeInfo.find("select.ability2").html("").val("");
+	pokeInfo.find(".ability2-row").hide();
 }
+
+// Universal Gold: only one dimension can be open at a time
+$("input:checkbox[name='dimension']").change(function () {
+	if ($(this).prop("checked")) $("input:checkbox[name='dimension']").not(this).prop("checked", false);
+});
 
 $(".rareForm").change(function () {
 	ugRefreshRareForm($(this).closest(".poke-info"), true);
@@ -2341,8 +2325,4 @@ $(".set-selector").change(function () {
 	var form = set && UG_FORM_ORB[set.rareForm] ? set.rareForm : "";
 	pokeInfo.find(".rareForm").val(form);
 	ugRefreshRareForm(pokeInfo, true);
-	if (form === "Universal" && set.ability2 && set.ability2 !== pokeInfo.find(".ability").val() &&
-		pokeInfo.find(".item").val() === "Universal Orb") {
-		setSelectValueIfValid(pokeInfo.find("select.ability2"), set.ability2, pokeInfo.find("select.ability2").val());
-	}
 });

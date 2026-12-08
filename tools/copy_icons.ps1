@@ -52,12 +52,13 @@ foreach ($entry in $map.PSObject.Properties) {
 
 Write-Host "Copied $copied icons to src\img\icons"
 
-# Rare-form icons: Graphics\Pokemon\Cosmic\<Full|Stellar|Nova>\Icons -> src\img\icons\<Universal|Stellar|Nova>\<calc name>.png
+# Rare-form icons: Graphics\Pokemon\Cosmic\<Full|Stellar|Nova|Solar>\Icons -> src\img\icons\<Universal|Stellar|Nova|Solar>\<calc name>.png
+# (Solar icons can also be made without baking: CosmicTools\calc_icons\solar_icons.rb in the game folder.)
 # A form without its own rare-form icon (ABSOL_1) uses the species' one (ABSOL).
 $formMapFile = Join-Path $PSScriptRoot 'form_icon_map.json'
 if (Test-Path $formMapFile) {
   $formMap = Get-Content $formMapFile -Raw -Encoding UTF8 | ConvertFrom-Json
-  $folders = [ordered]@{ Universal = 'Full'; Stellar = 'Stellar'; Nova = 'Nova' }
+  $folders = [ordered]@{ Universal = 'Full'; Stellar = 'Stellar'; Nova = 'Nova'; Solar = 'Solar' }
   foreach ($form in $folders.Keys) {
     $srcDir = Join-Path $Game ('Graphics\Pokemon\Cosmic\' + $folders[$form] + '\Icons')
     if (-not (Test-Path $srcDir)) { continue }

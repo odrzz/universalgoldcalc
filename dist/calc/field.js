@@ -25,7 +25,8 @@ var Field = (function () {
         this.weather = field.weather;
         this.isMagicRoom = !!field.isMagicRoom;
         this.isWonderRoom = !!field.isWonderRoom;
-        this.isGravity = !!field.isGravity;
+        this.dimension = field.dimension;
+        this.isGravity = !!field.isGravity || field.dimension === 'Gravity Well';
         this.isAuraBreak = field.isAuraBreak || false;
         this.isFairyAura = field.isFairyAura || false;
         this.isDarkAura = field.isDarkAura || false;
@@ -42,6 +43,13 @@ var Field = (function () {
             weathers[_i] = arguments[_i];
         }
         return !!(this.weather && weathers.includes(this.weather));
+    };
+    Field.prototype.hasDimension = function () {
+        var dims = [];
+        for (var _i = 0; _i < arguments.length; _i++) {
+            dims[_i] = arguments[_i];
+        }
+        return !!(this.dimension && dims.includes(this.dimension));
     };
     Field.prototype.hasTerrain = function () {
         var terrains = [];
@@ -63,6 +71,7 @@ var Field = (function () {
             isMagicRoom: this.isMagicRoom,
             isWonderRoom: this.isWonderRoom,
             isGravity: this.isGravity,
+            dimension: this.dimension,
             attackerSide: this.attackerSide,
             defenderSide: this.defenderSide,
             isAuraBreak: this.isAuraBreak,

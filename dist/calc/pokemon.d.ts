@@ -1,6 +1,6 @@
 import * as I from './data/interface';
 import { State } from './state';
-export type OrbGimmick = 'universal' | 'stellar' | 'nova';
+export type OrbGimmick = 'universal' | 'stellar' | 'nova' | 'solar';
 export declare const UG_FORM_ORBS: {
     [form: string]: {
         item: string;
@@ -50,6 +50,7 @@ export declare class Pokemon implements State.Pokemon {
     curHP(original?: boolean): number;
     hasAbility(...abilities: string[]): boolean;
     orb(): OrbGimmick | undefined;
+    passive(): OrbGimmick | undefined;
     secondAbility(): I.AbilityName | undefined;
     hasItem(...items: string[]): boolean;
     hasStatus(...statuses: I.StatusName[]): boolean;

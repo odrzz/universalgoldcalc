@@ -64,13 +64,17 @@ export function calculateSMSSSV(
   checkItem(defender, field.isMagicRoom);
   checkWonderRoom(attacker, field.isWonderRoom);
   checkWonderRoom(defender, field.isWonderRoom);
-  checkSeedBoost(attacker, field);
-  checkSeedBoost(defender, field);
-  checkDauntlessShield(attacker, gen);
-  checkDauntlessShield(defender, gen);
+  // Universal Gold: under Crystal Lock no stat stage can change, so entry/seed boosts and drops don't happen
+  const crystalLock = field.hasDimension('Crystal Lock');
+  if (!crystalLock) {
+    checkSeedBoost(attacker, field);
+    checkSeedBoost(defender, field);
+    checkDauntlessShield(attacker, gen);
+    checkDauntlessShield(defender, gen);
+  }
   // Universal Gold: Hivemind (-1 to all stats at 33% HP or less) and Divination (+1 Def or Sp. Def)
   // (skipped for Parental Bond's second hit, since the first hit already applied them)
-  if (!attacker.hasAbility('Parental Bond (Child)')) {
+  if (!attacker.hasAbility('Parental Bond (Child)') && !crystalLock) {
     checkHivemind(attacker);
     checkHivemind(defender);
     checkDivination(gen, attacker, defender, move);
@@ -78,12 +82,14 @@ export function calculateSMSSSV(
 
   computeFinalStats(gen, attacker, defender, field, 'def', 'spd', 'spe');
 
-  checkIntimidate(gen, attacker, defender);
-  checkIntimidate(gen, defender, attacker);
-  checkDownload(attacker, defender, field.isWonderRoom);
-  checkDownload(defender, attacker, field.isWonderRoom);
-  checkIntrepidSword(attacker, gen);
-  checkIntrepidSword(defender, gen);
+  if (!crystalLock) {
+    checkIntimidate(gen, attacker, defender);
+    checkIntimidate(gen, defender, attacker);
+    checkDownload(attacker, defender, field.isWonderRoom);
+    checkDownload(defender, attacker, field.isWonderRoom);
+    checkIntrepidSword(attacker, gen);
+    checkIntrepidSword(defender, gen);
+  }
 
   computeFinalStats(gen, attacker, defender, field, 'atk', 'spa');
 
@@ -332,6 +338,17 @@ export function calculateSMSSSV(
     typeEffectiveness = 1;
   }
 
+  // Universal Gold passives: a Stellar defender takes every hit neutrally, and a Nova attacker's
+  // moves are never resisted (type immunities still apply to both)
+  if (typeEffectiveness > 0 && typeEffectiveness !== 1 && defender.passive() === 'stellar') {
+    typeEffectiveness = 1;
+    desc.defenderForm = 'Stellar';
+  }
+  if (typeEffectiveness > 0 && typeEffectiveness < 1 && attacker.passive() === 'nova') {
+    typeEffectiveness = 1;
+    desc.attackerForm = 'Nova';
+  }
+
   // Universal Gold: Nova Orb turns type immunities into 0.5x hits (ability/item immunities still apply)
   if (typeEffectiveness === 0 && atkOrb === 'nova') {
     typeEffectiveness = 0.5;
@@ -397,6 +414,12 @@ export function calculateSMSSSV(
 
   if (move.priority > 0 && field.hasTerrain('Psychic') && isGrounded(defender, field)) {
     desc.terrain = field.terrain;
+    return result;
+  }
+
+  // Universal Gold: in the Scorched dimension, priority moves fail against opponents
+  if (move.priority > 0 && field.hasDimension('Scorched')) {
+    desc.dimension = 'Scorched';
     return result;
   }
 
@@ -654,6 +677,11 @@ export function calculateSMSSSV(
         }
         return affectedAmount;
       });
+      // Universal Gold: Crystal Lock stops the move from lowering its user's stats
+      if (field.hasDimension('Crystal Lock')) {
+        desc.dimension = 'Crystal Lock';
+        continue;
+      }
 
       if (attacker.hasAbility('Contrary')) {
         dropCount = Math.min(6, dropCount + move.dropsStats);
@@ -1203,6 +1231,10 @@ export function calculateAttackSMSSSV(
   } else if (defender.hasAbility('Unaware')) {
     attack = attackSource.rawStats[attackStat];
     desc.defenderAbility = defender.ability;
+  } else if (defender.passive() === 'universal' && attackSource.boosts[attackStat] > 0) {
+    // Universal Gold: a Universal Pokemon ignores the opposing side's stat boosts
+    attack = attackSource.rawStats[attackStat];
+    desc.defenderForm = 'Universal';
   } else {
     attack = attackSource.stats[attackStat];
     desc.attackBoost = attackSource.boosts[attackStat];
@@ -1381,6 +1413,10 @@ export function calculateDefenseSMSSSV(
   } else if (attacker.hasAbility('Unaware')) {
     defense = defender.rawStats[defenseStat];
     desc.attackerAbility = attacker.ability;
+  } else if (attacker.passive() === 'universal' && defender.boosts[defenseStat] > 0) {
+    // Universal Gold: a Universal Pokemon ignores the opposing side's stat boosts
+    defense = defender.rawStats[defenseStat];
+    desc.attackerForm = 'Universal';
   } else {
     defense = defender.stats[defenseStat];
     desc.defenseBoost = defender.boosts[defenseStat];
@@ -1687,7 +1723,7 @@ function checkDivination(gen: Generation, attacker: Pokemon, defender: Pokemon, 
 
 // Frisk: the Frisk user's opponent's held item has no effect, except Form Orbs and Mega Stones.
 // Returns true if it removed an item.
-const FORM_ORBS = ['Universal Orb', 'Stellar Orb', 'Nova Orb'];
+const FORM_ORBS = ['Universal Orb', 'Stellar Orb', 'Nova Orb', 'Solar Orb'];
 function ignoresFrisk(gen: Generation, item: string) {
   if (FORM_ORBS.includes(item)) return true;
   const data: any = gen.items.get(toID(item));

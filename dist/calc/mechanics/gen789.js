@@ -52,22 +52,27 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     (0, util_2.checkItem)(defender, field.isMagicRoom);
     (0, util_2.checkWonderRoom)(attacker, field.isWonderRoom);
     (0, util_2.checkWonderRoom)(defender, field.isWonderRoom);
-    (0, util_2.checkSeedBoost)(attacker, field);
-    (0, util_2.checkSeedBoost)(defender, field);
-    (0, util_2.checkDauntlessShield)(attacker, gen);
-    (0, util_2.checkDauntlessShield)(defender, gen);
-    if (!attacker.hasAbility('Parental Bond (Child)')) {
+    var crystalLock = field.hasDimension('Crystal Lock');
+    if (!crystalLock) {
+        (0, util_2.checkSeedBoost)(attacker, field);
+        (0, util_2.checkSeedBoost)(defender, field);
+        (0, util_2.checkDauntlessShield)(attacker, gen);
+        (0, util_2.checkDauntlessShield)(defender, gen);
+    }
+    if (!attacker.hasAbility('Parental Bond (Child)') && !crystalLock) {
         checkHivemind(attacker);
         checkHivemind(defender);
         checkDivination(gen, attacker, defender, move);
     }
     (0, util_2.computeFinalStats)(gen, attacker, defender, field, 'def', 'spd', 'spe');
-    (0, util_2.checkIntimidate)(gen, attacker, defender);
-    (0, util_2.checkIntimidate)(gen, defender, attacker);
-    (0, util_2.checkDownload)(attacker, defender, field.isWonderRoom);
-    (0, util_2.checkDownload)(defender, attacker, field.isWonderRoom);
-    (0, util_2.checkIntrepidSword)(attacker, gen);
-    (0, util_2.checkIntrepidSword)(defender, gen);
+    if (!crystalLock) {
+        (0, util_2.checkIntimidate)(gen, attacker, defender);
+        (0, util_2.checkIntimidate)(gen, defender, attacker);
+        (0, util_2.checkDownload)(attacker, defender, field.isWonderRoom);
+        (0, util_2.checkDownload)(defender, attacker, field.isWonderRoom);
+        (0, util_2.checkIntrepidSword)(attacker, gen);
+        (0, util_2.checkIntrepidSword)(defender, gen);
+    }
     (0, util_2.computeFinalStats)(gen, attacker, defender, field, 'atk', 'spa');
     (0, util_2.checkInfiltrator)(attacker, field.defenderSide);
     (0, util_2.checkInfiltrator)(defender, field.attackerSide);
@@ -278,6 +283,14 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     if (typeEffectiveness === 0 && move.named('Thousand Arrows')) {
         typeEffectiveness = 1;
     }
+    if (typeEffectiveness > 0 && typeEffectiveness !== 1 && defender.passive() === 'stellar') {
+        typeEffectiveness = 1;
+        desc.defenderForm = 'Stellar';
+    }
+    if (typeEffectiveness > 0 && typeEffectiveness < 1 && attacker.passive() === 'nova') {
+        typeEffectiveness = 1;
+        desc.attackerForm = 'Nova';
+    }
     if (typeEffectiveness === 0 && atkOrb === 'nova') {
         typeEffectiveness = 0.5;
         desc.attackerItem = attacker.item;
@@ -331,6 +344,10 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     }
     if (move.priority > 0 && field.hasTerrain('Psychic') && (0, util_2.isGrounded)(defender, field)) {
         desc.terrain = field.terrain;
+        return result;
+    }
+    if (move.priority > 0 && field.hasDimension('Scorched')) {
+        desc.dimension = 'Scorched';
         return result;
     }
     var weightBasedMove = move.named('Heat Crash', 'Heavy Slam', 'Low Kick', 'Grass Knot');
@@ -519,6 +536,10 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
                 }
                 return affectedAmount;
             });
+            if (field.hasDimension('Crystal Lock')) {
+                desc.dimension = 'Crystal Lock';
+                return "continue";
+            }
             if (attacker.hasAbility('Contrary')) {
                 dropCount = Math.min(6, dropCount + move.dropsStats);
                 desc.attackerAbility = attacker.ability;
@@ -962,6 +983,10 @@ function calculateAttackSMSSSV(gen, attacker, defender, move, field, desc, isCri
         attack = attackSource.rawStats[attackStat];
         desc.defenderAbility = defender.ability;
     }
+    else if (defender.passive() === 'universal' && attackSource.boosts[attackStat] > 0) {
+        attack = attackSource.rawStats[attackStat];
+        desc.defenderForm = 'Universal';
+    }
     else {
         attack = attackSource.stats[attackStat];
         desc.attackBoost = attackSource.boosts[attackStat];
@@ -1100,6 +1125,10 @@ function calculateDefenseSMSSSV(gen, attacker, defender, move, field, desc, isCr
     else if (attacker.hasAbility('Unaware')) {
         defense = defender.rawStats[defenseStat];
         desc.attackerAbility = attacker.ability;
+    }
+    else if (attacker.passive() === 'universal' && defender.boosts[defenseStat] > 0) {
+        defense = defender.rawStats[defenseStat];
+        desc.attackerForm = 'Universal';
     }
     else {
         defense = defender.stats[defenseStat];
@@ -1364,7 +1393,7 @@ function checkDivination(gen, attacker, defender, move) {
     var stat = category === 'Physical' ? 'def' : 'spd';
     defender.boosts[stat] = Math.min(6, defender.boosts[stat] + 1);
 }
-var FORM_ORBS = ['Universal Orb', 'Stellar Orb', 'Nova Orb'];
+var FORM_ORBS = ['Universal Orb', 'Stellar Orb', 'Nova Orb', 'Solar Orb'];
 function ignoresFrisk(gen, item) {
     if (FORM_ORBS.includes(item))
         return true;

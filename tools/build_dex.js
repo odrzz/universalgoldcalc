@@ -242,7 +242,7 @@ for (const i of mapItems) i.split = splitOfMap(i.map);
 
 // ---- rift bosses (Plugins/Cosmic Variants/028_BossRifts.rb, BOSS_RIFTS), shown with the trainers.
 // Only rifts placed on a map (an event named "BossRift:key") are listed.
-const COSMIC = { full: ['Universal', 'UNIVERSALORB'], stellar: ['Stellar', 'STELLARORB'], nova: ['Nova', 'NOVAORB'] };
+const COSMIC = { full: ['Universal', 'UNIVERSALORB'], stellar: ['Stellar', 'STELLARORB'], nova: ['Nova', 'NOVAORB'], solar: ['Solar', 'SOLARORB'] };
 const bossFile = path.join(gameDir, 'Plugins', 'Cosmic Variants', '028_BossRifts.rb');
 if (fs.existsSync(bossFile)) {
   const src = fs.readFileSync(bossFile, 'utf8');
@@ -449,11 +449,12 @@ if (!fs.existsSync(layoutFile)) {
 // ---- Universal Gold forms (the dex's Forms tab): numbers read from the game's settings, plus example icons
 const ugForms = { cfg: {}, examples: [] };
 {
-  const cfgFile = path.join(gameDir, 'Plugins', 'Cosmic Variants', '001_Config.rb');
-  const cfgSrc = fs.existsSync(cfgFile) ? fs.readFileSync(cfgFile, 'utf8') : '';
-  for (const k of ['FULL_ODDS', 'STELLAR_ODDS', 'NOVA_ODDS', 'PARTIAL_ODDS', 'PARTIAL_STELLAR_ODDS', 'PARTIAL_NOVA_ODDS', 'CHARM_EXTRA_ROLLS',
-    'FIRST_ENCOUNTER_ODDS', 'TRAINER_FORM_ODDS', 'RIFT_LEVELS_UNDER', 'STELLAR_SE_MULT', 'UNIVERSAL_ACCURACY', 'NOVA_DAMAGE_MULT',
-    'NOVA_IMMUNE_MULT', 'NOVA_PIERCE_MULT', 'NOVA_RECOIL_DIV']) {
+  // settings live in 001_Config.rb, plus Solar's (036_Solar.rb) and the dimensions' (038_Dimensions.rb)
+  const cfgSrc = ['001_Config.rb', '036_Solar.rb', '038_Dimensions.rb'].map((f) => path.join(gameDir, 'Plugins', 'Cosmic Variants', f))
+    .filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+  for (const k of ['FULL_ODDS', 'STELLAR_ODDS', 'NOVA_ODDS', 'SOLAR_ODDS', 'PARTIAL_ODDS', 'PARTIAL_STELLAR_ODDS', 'PARTIAL_NOVA_ODDS',
+    'PARTIAL_SOLAR_ODDS', 'CHARM_EXTRA_ROLLS', 'FIRST_ENCOUNTER_ODDS', 'TRAINER_FORM_ODDS', 'RIFT_LEVELS_UNDER',
+    'AURORA_HEAL_DIV', 'SCORCHED_HEAL_MULT']) {
     const m = cfgSrc.match(new RegExp(`^\\s*${k}\\s*=\\s*([\\d.]+)`, 'm'));
     if (m) ugForms.cfg[k] = +m[1];
   }
@@ -465,7 +466,7 @@ const ugForms = { cfg: {}, examples: [] };
     const spSec = species.find((x) => x.sec === sp); if (!spSec) continue;
     const nm = get(spSec, 'Name') || sp;
     const ex = { sp, forms: [] };
-    for (const f of ['Universal', 'Stellar', 'Nova']) {
+    for (const f of ['Universal', 'Stellar', 'Nova', 'Solar']) {
       const src = path.join(calcIcons, f, nm + '.png');
       if (fs.existsSync(src)) { copyIfChanged(src, path.join(fdst, `${f}_${sp}.png`)); ex.forms.push(f); }
     }
@@ -473,11 +474,11 @@ const ugForms = { cfg: {}, examples: [] };
   }
   const cosDir = path.join(gameDir, 'Graphics', 'Pokemon', 'Cosmic');
   ugForms.partials = [];
-  for (const [dir, label] of [['Partial', 'Partial Universal'], ['PartialStellar', 'Partial Stellar'], ['PartialNova', 'Partial Nova']]) {
+  for (const [dir, label] of [['Partial', 'Partial Universal'], ['PartialStellar', 'Partial Stellar'], ['PartialNova', 'Partial Nova'], ['PartialSolar', 'Partial Solar']]) {
     const d = path.join(cosDir, dir, 'Icons');
     if (!fs.existsSync(d)) continue;
     const files = fs.readdirSync(d).filter((f) => /^[A-Z0-9_]+\.png$/.test(f));
-    const pick = files.includes('VENUSAUR.png') ? 'VENUSAUR.png' : files.sort()[0];   // same Pokémon in all three, to compare
+    const pick = files.includes('VENUSAUR.png') ? 'VENUSAUR.png' : files.sort()[0];   // same Pokémon in all of them, to compare
     if (!pick) continue;
     copyIfChanged(path.join(d, pick), path.join(fdst, `${dir}_${pick}`));
     ugForms.partials.push({ label, file: `${dir}_${pick}`, sp: pick.replace(/\.png$/, '') });

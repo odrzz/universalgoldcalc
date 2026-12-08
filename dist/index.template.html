@@ -545,11 +545,12 @@
                     </div>
                     <div class="gen-specific g8 g9">
                         <label for="rareFormL1">Form</label>
-                        <select class="rareForm calc-trigger" id="rareFormL1" title="Universal Gold rare form. A Universal, Stellar or Nova Pok&eacute;mon holding its own Orb gets the Orb's gimmick.">
+                        <select class="rareForm calc-trigger" id="rareFormL1" title="Universal Gold full rare form. Passives (always on): Universal = opponents can't lower its stats and it ignores their boosts; Stellar = every hit it takes is neutral; Nova = its moves are never resisted; Solar = moves first in its priority bracket. Dimensions from Orbs aren't calculated.">
                             <option value="">None</option>
                             <option value="Universal">Universal</option>
                             <option value="Stellar">Stellar</option>
                             <option value="Nova">Nova</option>
+                            <option value="Solar">Solar</option>
                         </select>
                         <small class="orb-hint"></small>
                     </div>
@@ -862,6 +863,14 @@
                     <span hidden id="gravityInstruction">Is gravity in effect?</span>
                     <input aria-describedby="gravityInstruction" class="visually-hidden calc-trigger" type="checkbox" id="gravity" />
                     <label class="btn" for="gravity">Gravity</label>
+                </div>
+                <!-- Universal Gold: dimensions opened by the Form Orbs (one at a time, affects both sides) -->
+                <div aria-labelledby="selectDimensionInstruction" class="gen-specific g8 g9" role="group" style="margin: 5px auto;" title="Universal Gold dimension (opened by a Form Orb).">
+                    <span class="visually-hidden" id="selectDimensionInstruction">Select the current Universal Gold dimension.</span>
+                    <input class="visually-hidden calc-trigger" type="checkbox" name="dimension" value="Gravity Well" id="dimGravityWell" /><label class="btn btn-xxxwide btn-left" for="dimGravityWell" title="Universal Orb: every Pok&eacute;mon is grounded and no move misses.">Gravity Well</label>
+                    <input class="visually-hidden calc-trigger" type="checkbox" name="dimension" value="Crystal Lock" id="dimCrystalLock" /><label class="btn btn-xxxwide btn-right" for="dimCrystalLock" title="Stellar Orb: no stat stage can change, and every Pok&eacute;mon heals 1/16 of its max HP each turn.">Crystal Lock</label><br />
+                    <input class="visually-hidden calc-trigger" type="checkbox" name="dimension" value="Event Horizon" id="dimEventHorizon" /><label class="btn btn-xxxwide btn-left" for="dimEventHorizon" title="Nova Orb: only Nova Pok&eacute;mon can switch out (no effect on damage).">Event Horizon</label>
+                    <input class="visually-hidden calc-trigger" type="checkbox" name="dimension" value="Scorched" id="dimScorched" /><label class="btn btn-xxxwide btn-right" for="dimScorched" title="Solar Orb: priority moves fail against opponents, and all healing is halved.">Scorched</label>
                 </div>
                 <hr class="gen-specific g2 g3 g4 g5 g6 g7 g8 g9" />
                 <table class="field">
@@ -1481,11 +1490,12 @@
                     </div>
                     <div class="gen-specific g8 g9">
                         <label for="rareFormR1">Form</label>
-                        <select class="rareForm calc-trigger" id="rareFormR1" title="Universal Gold rare form. A Universal, Stellar or Nova Pok&eacute;mon holding its own Orb gets the Orb's gimmick.">
+                        <select class="rareForm calc-trigger" id="rareFormR1" title="Universal Gold full rare form. Passives (always on): Universal = opponents can't lower its stats and it ignores their boosts; Stellar = every hit it takes is neutral; Nova = its moves are never resisted; Solar = moves first in its priority bracket. Dimensions from Orbs aren't calculated.">
                             <option value="">None</option>
                             <option value="Universal">Universal</option>
                             <option value="Stellar">Stellar</option>
                             <option value="Nova">Nova</option>
+                            <option value="Solar">Solar</option>
                         </select>
                         <small class="orb-hint"></small>
                     </div>

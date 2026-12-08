@@ -6,12 +6,14 @@ import {State} from './state';
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'] as I.StatID[];
 const SPC = new Set(['spc']);
 
-/** Universal Gold Form Orbs: a full rare form holding its own Orb gets that Orb's gimmick. */
-export type OrbGimmick = 'universal' | 'stellar' | 'nova';
+/** Universal Gold full rare forms. Each has a passive that is always on (no item needed);
+ *  its Orb only opens a dimension in battle, which the calc doesn't model. */
+export type OrbGimmick = 'universal' | 'stellar' | 'nova' | 'solar';
 export const UG_FORM_ORBS: {[form: string]: {item: string; gimmick: OrbGimmick}} = {
   Universal: {item: 'Universal Orb', gimmick: 'universal'},
   Stellar: {item: 'Stellar Orb', gimmick: 'stellar'},
   Nova: {item: 'Nova Orb', gimmick: 'nova'},
+  Solar: {item: 'Solar Orb', gimmick: 'solar'},
 };
 
 
@@ -135,11 +137,17 @@ export class Pokemon implements State.Pokemon {
     return !!(second && abilities.includes(second));
   }
 
-  /** Universal Gold: the gimmick from a held Form Orb (full rare form + its own Orb), or undefined. */
+  /** Universal Gold: the old Orb gimmicks are gone (the Orbs now open dimensions instead). */
   orb(): OrbGimmick | undefined {
-    if (!this.rareForm || !this.item || this.ability === 'Klutz') return undefined;
-    const orb = UG_FORM_ORBS[this.rareForm];
-    return orb && this.item === orb.item ? orb.gimmick : undefined;
+    return undefined;
+  }
+
+  /** Universal Gold: the full rare form's always-on passive (partials have none), or undefined.
+   *  Stellar: every hit taken is neutral. Nova: never resisted. Universal: opponents can't lower
+   *  its stats and it ignores their stat boosts. Solar: moves first within its priority bracket. */
+  passive(): OrbGimmick | undefined {
+    const orb = this.rareForm ? UG_FORM_ORBS[this.rareForm] : undefined;
+    return orb ? orb.gimmick : undefined;
   }
 
   /** Universal Gold: the Universal Orb's second ability, if it's active. */

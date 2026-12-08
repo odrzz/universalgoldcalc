@@ -175,7 +175,7 @@ function getStats(currentPoke, rows, offset) {
 
 		// Universal Gold: "Form: Nova" and "Ability 2: Huge Power" lines from the game's export
 		var ugRow = rows[x] ? rows[x].trim().split(":") : '';
-		if (ugRow[0] == "Form" && ["Universal", "Stellar", "Nova"].indexOf((ugRow[1] || "").trim()) !== -1) {
+		if (ugRow[0] == "Form" && ["Universal", "Stellar", "Nova", "Solar"].indexOf((ugRow[1] || "").trim()) !== -1) {
 			currentPoke.rareForm = ugRow[1].trim();
 		}
 		if (ugRow[0] == "Ability 2" && ugRow[1]) {

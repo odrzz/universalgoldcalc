@@ -11,10 +11,12 @@ export interface RawDesc {
     attackerItem?: string;
     attackerName: string;
     attackerTera?: string;
+    attackerForm?: string;
     defenderAbility?: string;
     defenderItem?: string;
     defenderName: string;
     defenderTera?: string;
+    defenderForm?: string;
     defenseBoost?: number;
     defenseEVs?: string;
     hits?: number;
@@ -44,6 +46,7 @@ export interface RawDesc {
     rivalry?: 'buffed' | 'nerfed';
     terrain?: Terrain;
     weather?: Weather;
+    dimension?: string;
     isDefenderDynamaxed?: boolean;
 }
 export declare function display(gen: Generation, attacker: Pokemon, defender: Pokemon, move: Move, field: Field, damage: Damage, rawDesc: RawDesc, notation?: string, err?: boolean): string;
