@@ -366,6 +366,21 @@ function megaFormOf(id, form, itemId, moveIds) {
   return null;
 }
 
+// The Mega keeps the same ability slot: a Pokemon with its 1st/2nd regular ability gets the Mega's
+// 1st/2nd regular ability, one with its Hidden Ability gets the Mega's Hidden Ability.
+function megaAbilityFor(id, form, megaData, props) {
+  const cur = Object.assign({}, speciesPBS[id] || {}, form ? formsPBS[`${id},${form}`] || {} : {});
+  const normal = list(cur.Abilities), hidden = list(cur.HiddenAbilities);
+  let slot = props.AbilityIndex ? parseInt(props.AbilityIndex, 10) : 0;
+  if (props.Ability) {
+    if (normal.includes(props.Ability)) slot = normal.indexOf(props.Ability);
+    else if (hidden.includes(props.Ability)) slot = 2 + hidden.indexOf(props.Ability);
+  }
+  const mNormal = list(megaData.Abilities), mHidden = list(megaData.HiddenAbilities);
+  if (slot >= 2) return mHidden[slot - 2] || mHidden[0] || mNormal[0];
+  return mNormal[slot] || mNormal[0];
+}
+
 function addTeam(label, team) {
     const megas = [];
     for (const mon of team) {
@@ -377,11 +392,8 @@ function addTeam(label, team) {
         const mega = megaFormOf(mid, mform, mon.props.Item, mMoves);
         if (mega) {
           const props = Object.assign({}, mon.props, { Form: String(mega.num) });
-          const megaAbilities = list(mega.data.Abilities);
-          if (megaAbilities.length) {
-            const idx = mon.props.AbilityIndex ? parseInt(mon.props.AbilityIndex, 10) : 0;
-            props.Ability = megaAbilities[idx] || megaAbilities[0];
-          }
+          const megaAbility = megaAbilityFor(mid, mform, mega.data, mon.props);
+          if (megaAbility) props.Ability = megaAbility;
           megas.push({ spec: mid, level: mon.level, props, isMega: true });
         }
       }

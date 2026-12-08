@@ -602,7 +602,7 @@ function groupHead(b) {
 }
 // Universal Gold: a Pokemon holding its own Mega Stone (or knowing the Mega Move) Mega Evolves in battle,
 // so its Mega form is shown after the team as an extra (7th) member. Display only: it isn't part of the
-// trainer's PBS. Its ability is the Mega form's own (Essentials resets it), else the trainer's.
+// trainer's PBS. Its ability is the Mega form's ability in the same slot (regular 1/2 or hidden).
 function megaRowOf(x) {
   const p = propsDict(x.props), e = monEntry(x.sp, p.Form);
   if (!e || !p.Item) return null;
@@ -612,10 +612,16 @@ function megaRowOf(x) {
     if (+(own(f, 'UnmegaForm') || 0) !== +(e.form || 0)) continue;
     const ms = own(f, 'MegaStone'), mm = own(f, 'MegaMove');
     if (!((ms && ms === p.Item) || (mm && mvs.includes(mm)))) continue;
-    const props = x.props.filter(([k]) => k !== 'Form' && (k !== 'Ability' || !own(f, 'Abilities')));
+    // Same ability slot on the Mega: 1st/2nd regular ability -> the Mega's 1st/2nd, Hidden -> Hidden
+    const normal = list(eff(e, 'Abilities')), hidden = list(eff(e, 'HiddenAbilities'));
+    let slot = +(p.AbilityIndex || 0);
+    if (p.Ability && normal.includes(p.Ability)) slot = normal.indexOf(p.Ability);
+    else if (p.Ability && hidden.includes(p.Ability)) slot = 2 + hidden.indexOf(p.Ability);
+    const mNormal = list(eff(f, 'Abilities')), mHidden = list(eff(f, 'HiddenAbilities'));
+    const megaAb = slot >= 2 ? (mHidden[slot - 2] || mHidden[0] || mNormal[0]) : (mNormal[slot] || mNormal[0]);
+    const props = x.props.filter(([k]) => k !== 'Form' && (k !== 'Ability' || !megaAb));
     props.push(['Form', String(f.form)]);
-    const ab = list(own(f, 'Abilities') || '');
-    if (ab.length) props.push(['Ability', ab[+(p.AbilityIndex || 0)] || ab[0]]);
+    if (megaAb) props.push(['Ability', megaAb]);
     return { sp: e.id, lv: x.lv, props, mega: true };
   }
   return null;
