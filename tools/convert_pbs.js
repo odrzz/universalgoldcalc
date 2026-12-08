@@ -272,8 +272,8 @@ function statSpread(value, fallback) {
 const POKEMON_KEYS = new Set(['Form', 'Name', 'Moves', 'Ability', 'AbilityIndex', 'Item', 'Gender', 'Nature',
   'IV', 'EV', 'Happiness', 'Shiny', 'SuperShiny', 'Shadow', 'Ball', 'RareForm', 'SecondAbility']);
 
-// Universal Gold rare forms (RareForm = UNIVERSAL/STELLAR/NOVA; partials are only cosmetic, so they're skipped).
-const RARE_FORMS = { UNIVERSAL: 'Universal', FULL: 'Universal', STELLAR: 'Stellar', NOVA: 'Nova' };
+// Universal Gold rare forms (RareForm = UNIVERSAL/STELLAR/NOVA/SOLAR; partials are only cosmetic, so they're skipped).
+const RARE_FORMS = { UNIVERSAL: 'Universal', FULL: 'Universal', STELLAR: 'Stellar', NOVA: 'Nova', SOLAR: 'Solar' };
 
 const setdex = {};
 let index = 0;
