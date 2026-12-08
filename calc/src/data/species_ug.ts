@@ -200,7 +200,7 @@ export const UG_SPECIES: {[name: string]: any} = {
   "Murkrow": {"types":["Dark","Flying"],"bs":{"hp":60,"at":85,"df":42,"sa":85,"sd":42,"sp":91},"weightkg":2.1,"nfe":true,"abilities":{"0":"Insomnia","1":"Super Luck","H":"Prankster"}},
   "Slowking": {"types":["Water","Psychic"],"bs":{"hp":95,"at":75,"df":80,"sa":100,"sd":110,"sp":30},"weightkg":79.5,"abilities":{"0":"Oblivious","1":"Own Tempo","H":"Regenerator"},"otherFormes":["Slowking-Galar"]},
   "Misdreavus": {"types":["Ghost"],"bs":{"hp":60,"at":60,"df":60,"sa":85,"sd":85,"sp":85},"weightkg":1,"nfe":true,"abilities":{"0":"Levitate","1":"Perish Body"}},
-  "Unown": {"types":["Psychic"],"bs":{"hp":70,"at":120,"df":100,"sa":120,"sd":100,"sp":50},"weightkg":5,"gender":"N","abilities":{"0":"Levitate","H":"Hivemind"}},
+  "Unown": {"types":["Psychic"],"bs":{"hp":70,"at":120,"df":100,"sa":120,"sd":100,"sp":50},"weightkg":5,"gender":"N","abilities":{"0":"Hivemind"}},
   "Wobbuffet": {"types":["Psychic"],"bs":{"hp":190,"at":33,"df":58,"sa":33,"sd":58,"sp":33},"weightkg":28.5,"abilities":{"0":"Shadow Tag","H":"Suppression"}},
   "Girafarig": {"types":["Normal","Psychic"],"bs":{"hp":70,"at":80,"df":65,"sa":90,"sd":65,"sp":85},"weightkg":41.5,"nfe":true,"abilities":{"0":"Inner Focus","1":"Early Bird","H":"Sap Sipper"}},
   "Pineco": {"types":["Bug"],"bs":{"hp":50,"at":65,"df":90,"sa":35,"sd":35,"sp":15},"weightkg":7.2,"nfe":true,"abilities":{"0":"Sturdy","H":"Overcoat"}},
