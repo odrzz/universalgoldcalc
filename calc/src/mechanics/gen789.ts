@@ -877,9 +877,10 @@ export function calculateBasePowerSMSSSV(
     basePower = move.hits === 2 ? 30 : move.hits === 3 ? 40 : 20;
     desc.moveBP = basePower;
     break;
-  // Triple Kick's damage doubles after each consecutive hit (10, 20, 30), this is a hack
+  // Triple Kick's power rises with each hit (10, 20, 30); the calc repeats one average power per hit, this is a hack
+  // (Universal Gold fix: 3 hits = 20 on average, not 30)
   case 'Triple Kick':
-    basePower = move.hits === 2 ? 15 : move.hits === 3 ? 30 : 10;
+    basePower = move.hits === 2 ? 15 : move.hits === 3 ? 20 : 10;
     desc.moveBP = basePower;
     break;
   case 'Crush Grip':
