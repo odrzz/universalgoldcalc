@@ -2326,3 +2326,21 @@ $(".set-selector").change(function () {
 	pokeInfo.find(".rareForm").val(form);
 	ugRefreshRareForm(pokeInfo, true);
 });
+
+//------------------------------------------------------------------------------
+// Universal Gold: right-click a Pokémon in Box / Box 2 to move it into the Team (up to 6),
+// and right-click it in the Team to send it back to the box it came from.
+//------------------------------------------------------------------------------
+$(document).on("contextmenu", "#box-poke-list .left-side, #box-poke-list2 .left-side, #team-poke-list .left-side", function (e) {
+	e.preventDefault();
+	var team = document.getElementById("team-poke-list");
+	var from = this.parentNode;
+	if (from === team) {
+		var home = document.getElementById(this.dataset.ugFromBox || "box-poke-list") || document.getElementById("box-poke-list");
+		home.appendChild(this);
+	} else {
+		if (team.querySelectorAll(".left-side").length >= 6) return; // Team is full
+		this.dataset.ugFromBox = from.id;
+		team.appendChild(this);
+	}
+});
