@@ -270,7 +270,7 @@ function statSpread(value, fallback) {
 }
 
 const POKEMON_KEYS = new Set(['Form', 'Name', 'Moves', 'Ability', 'AbilityIndex', 'Item', 'Gender', 'Nature',
-  'IV', 'EV', 'Happiness', 'Shiny', 'SuperShiny', 'Shadow', 'Ball', 'RareForm', 'SecondAbility']);
+  'IV', 'EV', 'Happiness', 'Shiny', 'SuperShiny', 'Shadow', 'Ball', 'RareForm', 'SecondAbility', 'HiddenPower']);
 
 // Universal Gold rare forms (RareForm = UNIVERSAL/STELLAR/NOVA/SOLAR; partials are only cosmetic, so they're skipped).
 const RARE_FORMS = { UNIVERSAL: 'Universal', FULL: 'Universal', STELLAR: 'Stellar', NOVA: 'Nova', SOLAR: 'Solar' };
@@ -417,6 +417,10 @@ function addTeam(label, team) {
       const set = { level: mon.level };
       if (abilityId) set.ability = nameOf(abilitiesPBS, abilityId, 'Ability');
       set.moves = moveIds.map((m) => nameOf(movesPBS, m, 'Move'));
+      // Hidden Power: UG stores the type per Pokémon (HiddenPower = ICE); without it, perfect IVs give Dark.
+      const hpType = (mon.props.HiddenPower || 'DARK').trim().toUpperCase();
+      set.moves = set.moves.map((m, i) => (String(moveIds[i]).trim().toUpperCase() === 'HIDDENPOWER')
+        ? 'Hidden Power ' + hpType.charAt(0) + hpType.slice(1).toLowerCase() : m);
       if (mon.props.Nature) set.nature = guess(mon.props.Nature);
       if (mon.props.Item) set.item = nameOf(itemsPBS, mon.props.Item, 'Item');
       const rare = RARE_FORMS[(mon.props.RareForm || '').trim().toUpperCase()];

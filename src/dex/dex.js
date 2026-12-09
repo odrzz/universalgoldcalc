@@ -409,7 +409,12 @@ function monEntry(sp, form) {
   return (f && bySec[`${id},${f}`]) || bySec[id] || null;
 }
 const itemLink = (id, qty) => `<a class="itm" href="#item:${esc(id)}" data-go="item:${esc(id)}">${BY.item[id] ? itemIcon(BY.item[id]) : ''}${esc(D.items[id] || id)}${qty > 1 ? ` <small>×${qty}</small>` : ''}</a>`;
-const moveChip = (m) => { const d = D.moves[m]; return `<a class="mvchip" style="border-color:${d ? TYPE_COLORS[d[1]] || '#666' : '#666'}" href="#move:${esc(m)}" data-go="move:${esc(m)}">${esc(d ? d[0] : m)}</a>`; };
+// hp: a trainer Pokémon's Hidden Power type (HiddenPower = ICE; none = Dark, as with perfect IVs).
+const moveChip = (m, hp) => {
+  const d = D.moves[m]; let ty = d ? d[1] : '', nm = d ? d[0] : m;
+  if (m === 'HIDDENPOWER' && hp !== undefined) { ty = (hp || 'DARK').toUpperCase(); nm += ' (' + ty[0] + ty.slice(1).toLowerCase() + ')'; }
+  return `<a class="mvchip" style="border-color:${TYPE_COLORS[ty] || '#666'}" href="#move:${esc(m)}" data-go="move:${esc(m)}">${esc(nm)}</a>`;
+};
 function defaultMoves(e, lv) {
   const ms = pairs(eff(e, 'Moves'), 2).filter((p) => +p[0] <= lv).map((p) => p[1]);
   return [...new Set(ms.reverse())].slice(0, 4).reverse();
@@ -418,7 +423,7 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const TR_HEAD_KEYS = ['LoseText', 'Items'];
 const MON_KEYS = ['Form', 'Name', 'Moves', 'Ability', 'AbilityIndex', 'Item', 'Gender', 'Nature', 'IV', 'EV', 'Happiness', 'Shiny',
-  'SuperShiny', 'Shadow', 'Ball', 'RareForm', 'SecondAbility'];
+  'SuperShiny', 'Shadow', 'Ball', 'RareForm', 'SecondAbility', 'HiddenPower'];
 const NATURES = ['HARDY','LONELY','BRAVE','ADAMANT','NAUGHTY','BOLD','DOCILE','RELAXED','IMPISH','LAX','TIMID','HASTY','SERIOUS','JOLLY',
   'NAIVE','MODEST','MILD','QUIET','BASHFUL','RASH','CALM','GENTLE','SASSY','CAREFUL','QUIRKY'];
 const TRBY = {}; TR.forEach((t) => { TRBY[t.sec] = t; });
@@ -655,7 +660,7 @@ function trainerCard(i) {
       `<div class="tsub">${ab ? link('ability', ab, abilName(ab)) : ''}${p.Nature ? ` · ${esc(p.Nature[0] + p.Nature.slice(1).toLowerCase())}` : ''}` +
       `${p.SecondAbility ? ` · + ${link('ability', p.SecondAbility, abilName(p.SecondAbility))}` : ''}</div>` +
       (p.Item ? `<div class="tsub">${itemLink(p.Item)}</div>` : '') +
-      `<div class="mvs">${mvs.map(moveChip).join('')}</div></div></div>`;
+      `<div class="mvs">${mvs.map((mv) => moveChip(mv, p.HiddenPower || '')).join('')}</div></div></div>`;
   }
   if (!m.mons.length) h += '<div class="none">No Pokémon yet. Press Edit to add some.</div>';
   return h + '</div></div>';
