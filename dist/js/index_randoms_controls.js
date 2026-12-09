@@ -120,6 +120,20 @@ function performCalculations(pP2, double) {
 	bestResult.change();
 }
 
+// Universal Gold: lowest and highest total damage of a move, for the color codes. Parental Bond and
+// Swarm moves return two lists of rolls (one per hit), so those are added together; multi-hit moves
+// multiply one hit by the number of hits.
+function ugRollRange(result, hits) {
+	var d = result.damage;
+	if (typeof d === "number") return [d * hits, d * hits];
+	if (Array.isArray(d[0])) {
+		var lo = 0, hi = 0;
+		for (var k = 0; k < d.length; k++) { lo += d[k][0]; hi += d[k][d[k].length - 1]; }
+		return [lo, hi];
+	}
+	return [d[0] * hits, d[d.length - 1] * hits];
+}
+
 function calculationsColors(p1info, p2) {
 	if (!p2) {
 		var p2info = $("#p2");
@@ -147,10 +161,9 @@ function calculationsColors(p1info, p2) {
 		// P1
 		result = damageResults[0][i];
 		//lowest rolls in %
-		damage = result.damage[0] ? result.damage[0] : result.damage;
-		lowestRoll = damage * p1.moves[i].hits / p2.stats.hp * 100;
-		damage = result.damage[15] ? result.damage[15] : result.damage;
-		highestRoll = damage * p1.moves[i].hits / p2.stats.hp * 100;
+		damage = ugRollRange(result, p1.moves[i].hits);
+		lowestRoll = damage[0] / p2.stats.hp * 100;
+		highestRoll = damage[1] / p2.stats.hp * 100;
 		if (highestRoll > p1HD) {
 			p1HD = highestRoll;
 		}
@@ -168,10 +181,9 @@ function calculationsColors(p1info, p2) {
 		// P2
 		result = damageResults[1][i];
 		//some damage like sonic boom acts a bit weird.
-		damage = result.damage[0] ? result.damage[0] : result.damage;
-		lowestRoll = damage * p2.moves[i].hits / p1.stats.hp * 100;
-		damage = result.damage[15] ? result.damage[15] : result.damage;
-		highestRoll = damage * p2.moves[i].hits / p1.stats.hp * 100;
+		damage = ugRollRange(result, p2.moves[i].hits);
+		lowestRoll = damage[0] / p1.stats.hp * 100;
+		highestRoll = damage[1] / p1.stats.hp * 100;
 		if (highestRoll > p2HD) {
 			p2HD = highestRoll;
 		}
