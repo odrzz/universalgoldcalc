@@ -272,6 +272,7 @@ function addToDex(poke) {
 		customsets[poke.name] = {};
 	}
 	customsets[poke.name][poke.nameProp] = dexObject;
+	ugSyncMegas(customsets, poke.name, dexObject);
 	if (poke.name === "Aegislash-Blade") {
 		if (!customsets["Aegislash-Shield"]) {
 			customsets["Aegislash-Shield"] = {};
@@ -279,6 +280,31 @@ function addToDex(poke) {
 		customsets["Aegislash-Shield"][poke.nameProp] = dexObject;
 	}
 	updateDex(customsets);
+}
+
+// Universal Gold: Mega sets (Mega, Gigantamax and Primal forms) are kept in Box 2, and follow their
+// regular form: importing the regular Pokemon again copies its level, nature, moves, IVs and EVs onto
+// the Mega's sets. The Mega keeps its own ability, item and Form.
+function ugIsMega(name) {
+	return /-(Mega|Gmax|Primal)(\b|-)/.test(name);
+}
+function ugMegaBase(name) {
+	var data = calc.SPECIES[8][name] || calc.SPECIES[9][name];
+	return (data && data.baseSpecies) || name.replace(/-(Mega|Gmax|Primal)\b.*$/, "");
+}
+function ugSyncMegas(customsets, baseName, baseSet) {
+	if (ugIsMega(baseName)) return;
+	for (var name in customsets) {
+		if (!ugIsMega(name) || ugMegaBase(name) !== baseName) continue;
+		for (var setName in customsets[name]) {
+			var mega = customsets[name][setName];
+			mega.level = baseSet.level;
+			mega.nature = baseSet.nature;
+			mega.moves = baseSet.moves;
+			mega.ivs = baseSet.ivs;
+			mega.evs = baseSet.evs;
+		}
+	}
 }
 
 function updateDex(customsets) {
@@ -303,7 +329,7 @@ function updateDex(customsets) {
 			if (!SETDEX_RBY[pokemon]) SETDEX_RBY[pokemon] = {};
 			SETDEX_RBY[pokemon][moveset] = customsets[pokemon][moveset];
 			var poke = {name: pokemon, nameProp: moveset, rareForm: customsets[pokemon][moveset].rareForm};	
-			addBoxed(poke);
+			addBoxed(poke, ugIsMega(pokemon) ? document.getElementById("box-poke-list2") : undefined);
 		}
 	}
 	localStorage.customsets = JSON.stringify(customsets);
