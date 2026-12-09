@@ -25,7 +25,7 @@ const KIND_ORDER = {
 };
 const ORDER = KIND_ORDER.pokemon;
 const MAIN_KEYS = ['Name','FormName','Types','BaseStats','Abilities','HiddenAbilities','Moves','TutorMoves','EggMoves','Evolutions'];
-const EVO_METHODS = ['Level','LevelMale','LevelFemale','LevelDay','LevelNight','LevelMorning','LevelAfternoon','LevelEvening','LevelRain',
+const EVO_METHODS = ['Level','LevelBloodmoon','LevelMale','LevelFemale','LevelDay','LevelNight','LevelMorning','LevelAfternoon','LevelEvening','LevelRain',
   'LevelDarkInParty','Item','ItemMale','ItemFemale','ItemDay','ItemNight','Happiness','HappinessDay','HappinessNight','HappinessMove',
   'HappinessMoveType','HasMove','HasMoveType','HasInParty','Location','Region','Trade','TradeItem','TradeSpecies','Event','AttackGreater',
   'DefenseGreater','AtkDefEqual','Silcoon','Cascoon','Ninjask','Shedinja','Beauty','HoldItem','HoldItemDay','HoldItemNight','DayHoldItem','NightHoldItem'];
@@ -1187,6 +1187,7 @@ $('#detail').addEventListener('click', (ev) => {
 });
 
 function evoText(meth, prm) {
+  if (meth === 'LevelBloodmoon') return `Level ${prm}, becomes Bloodmoon`;   // UG: Ursaring -> Bloodmoon Ursaluna
   if (/^Level/.test(meth)) return (meth === 'Level' ? 'Level' : meth.replace('Level', 'Level ')) + (prm ? ' ' + prm : '');
   if (/Item/.test(meth) && D.items[prm]) return `${meth} ${D.items[prm]}`;
   if (/Move$/.test(meth) && D.moves[prm]) return `${meth} ${D.moves[prm][0]}`;
