@@ -1391,6 +1391,8 @@ function checkDivination(gen, attacker, defender, move) {
     if (category === 'Status')
         return;
     var stat = category === 'Physical' ? 'def' : 'spd';
+    if (defender.boosts[stat] !== 0)
+        return;
     defender.boosts[stat] = Math.min(6, defender.boosts[stat] + 1);
 }
 var FORM_ORBS = ['Universal Orb', 'Stellar Orb', 'Nova Orb', 'Solar Orb'];

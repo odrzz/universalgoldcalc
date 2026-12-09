@@ -1706,6 +1706,7 @@ function checkHivemind(pokemon: Pokemon) {
 
 // Divination: +1 Def or Sp. Def, matching the category of the attacker's strongest damaging move.
 // Uses the attacker's four moves when the calc has them, otherwise the move being calculated.
+// Skipped when that stat already has a stage entered (see below).
 function checkDivination(gen: Generation, attacker: Pokemon, defender: Pokemon, move: Move) {
   if (!defender.hasAbility('Divination')) return;
   let bestPower = 0;
@@ -1719,6 +1720,9 @@ function checkDivination(gen: Generation, attacker: Pokemon, defender: Pokemon, 
   }
   if (category === 'Status') return;
   const stat: StatID = category === 'Physical' ? 'def' : 'spd';
+  // A stage already entered for that stat is the in-battle stage, which already includes
+  // Divination's boost (the game shows it as "+1 Def"), so only add it when the stage is 0.
+  if (defender.boosts[stat] !== 0) return;
   defender.boosts[stat] = Math.min(6, defender.boosts[stat] + 1);
 }
 
