@@ -233,8 +233,12 @@ if (rx) {
 const mapSplit = {};
 for (const t of trainers) for (const m of t.maps) mapSplit[m] = Math.min(mapSplit[m] || 99, t.split);
 for (const e of encounters) if (e.split && !mapSplit[e.map]) mapSplit[e.map] = e.split;
+// Maps with no trainers or encounters of their own that the player passes through in a split
+// (e.g. Saffron in Split 6, gates and buildings locked). Trainers/encounters there, if any, still win.
+const SPLIT_FALLBACK = { 6: 6 };
 const splitOfMap = (id, depth = 0) => {
   if (mapSplit[id]) return mapSplit[id];
+  if (SPLIT_FALLBACK[id]) return SPLIT_FALLBACK[id];
   const inf = mapInfo[id];
   return inf && inf.parent && depth < 10 ? splitOfMap(inf.parent, depth + 1) : 0;
 };

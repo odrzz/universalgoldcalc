@@ -1339,9 +1339,188 @@ window.UGSPLITS = {
    ]
   },
   "6": {
-   "trainers": [],
-   "encounters": [],
-   "items": []
+   "trainers": [
+    {
+     "t": "label",
+     "text": "Route 5"
+    },
+    {
+     "t": "trainer",
+     "sec": "PSYCHIC_F,Lena"
+    },
+    {
+     "t": "label",
+     "text": "Route 6"
+    },
+    {
+     "t": "trainer",
+     "sec": "BIRDKEEPER,Tobias"
+    },
+    {
+     "t": "trainer",
+     "sec": "FISHERMAN,Wade"
+    },
+    {
+     "t": "trainer",
+     "sec": "COOLTRAINER_F,Alina"
+    },
+    {
+     "t": "label",
+     "text": "Vermilion City"
+    },
+    {
+     "t": "trainer",
+     "sec": "POKEMONTRAINER_Blue,Blue,2"
+    },
+    {
+     "t": "label",
+     "text": "Vermilion Gym"
+    },
+    {
+     "t": "trainer",
+     "sec": "SAILOR,Dwayne"
+    },
+    {
+     "t": "trainer",
+     "sec": "ROCKER,Luca"
+    },
+    {
+     "t": "trainer",
+     "sec": "LEADER_Surge,Surge"
+    }
+   ],
+   "encounters": [
+    {
+     "t": "enc",
+     "key": "22,0"
+    },
+    {
+     "t": "enc",
+     "key": "23,0"
+    },
+    {
+     "t": "enc",
+     "key": "59,0"
+    },
+    {
+     "t": "enc",
+     "key": "new-split6-port"
+    }
+   ],
+   "items": [
+    {
+     "t": "label",
+     "text": "Cerulean City - Mega Guru: pick one Mega Stone (Mega under 600 BST) for a Pokémon you own"
+    },
+    {
+     "t": "label",
+     "text": "Route 5"
+    },
+    {
+     "t": "item",
+     "item": "LEFTOVERS",
+     "qty": 1,
+     "note": "Day Care house"
+    },
+    {
+     "t": "label",
+     "text": "Saffron City"
+    },
+    {
+     "t": "item",
+     "item": "TERRAINEXTENDER",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "item",
+     "item": "COVERTCLOAK",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Route 6"
+    },
+    {
+     "t": "item",
+     "item": "TM073",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "item",
+     "item": "TM236",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Vermilion City"
+    },
+    {
+     "t": "item",
+     "item": "ELECTRICSEED",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "item",
+     "item": "PSYCHICSEED",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "item",
+     "item": "GRASSYSEED",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "item",
+     "item": "MISTYSEED",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "item",
+     "item": "TM110",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "item",
+     "item": "TM079",
+     "qty": 1,
+     "note": "House by the lighthouse"
+    },
+    {
+     "t": "item",
+     "item": "MEGARING",
+     "qty": 1,
+     "note": "From Blue"
+    },
+    {
+     "t": "label",
+     "text": "Vermilion Port"
+    },
+    {
+     "t": "item",
+     "item": "LIFEORB",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Vermilion Gym"
+    },
+    {
+     "t": "item",
+     "item": "TM126",
+     "qty": 1,
+     "note": "From Lt. Surge"
+    }
+   ]
   },
   "7": {
    "trainers": [],
@@ -1529,6 +1708,26 @@ window.UGSPLITS = {
         "RIOLU",
         5,
         5
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "new-split6-port": {
+   "name": "Vermilion Port",
+   "map": 28,
+   "model": {
+    "methods": [
+     {
+      "method": "Land",
+      "density": 21,
+      "rows": [
+       [
+        10,
+        "RIFT",
+        42,
+        42
        ]
       ]
      }
