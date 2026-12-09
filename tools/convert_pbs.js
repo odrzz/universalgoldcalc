@@ -308,6 +308,12 @@ try {
       const inSplit = all.filter((t) => t.split === b.split && t.type !== 'BOSSRIFT' && !/^LEADER/i.test(t.type));
       if (inSplit.length) anchor = inSplit[inSplit.length - 1].sec;
     }
+    if (!anchor) {   // nothing in its split yet (e.g. fought right after a gym): after the last earlier trainer
+      const before = all.filter((t) => t.type !== 'BOSSRIFT' && t.split && t.split < b.split);
+      const top = Math.max(0, ...before.map((t) => t.split));
+      const last = before.filter((t) => t.split === top);
+      if (last.length) anchor = last[last.length - 1].sec;
+    }
     if (anchor) (bossesAfter[anchor] = bossesAfter[anchor] || []).push(b);
     else warn(`Rift boss ${b.name} has no place in the trainer order, so it was left out.`);
   }

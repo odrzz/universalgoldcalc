@@ -260,7 +260,11 @@ if (fs.existsSync(bossFile)) {
     const sp = sym('species'); if (!sp) continue;
     const cosmic = sym('cosmic') || 'full';
     const form = +((b.match(/\bform:\s*(\d+)/) || [])[1] || 0);
-    const split = splitOfMap(mapId) || 1;
+    let split = splitOfMap(mapId) || 1;
+    // Locked until a gym leader's "<Leader> Defeated" switch (176 Falkner ... 191 Giovanni):
+    // it's fought in the split after that gym, so use that split's level cap.
+    const unl = +((b.match(/\bunlock_switch:\s*(\d+)/) || [])[1] || 0);
+    if (unl >= 176 && unl <= 191) split = Math.max(split, unl - 175 + 1);
     const lvm = b.match(/\blevel:\s*(?:\[\s*:cap\s*,\s*(-?\d+)\s*\]|(\d+))/);
     const lv = lvm ? (lvm[2] ? +lvm[2] : (LEVEL_CAPS[split - 1] || 100) + +lvm[1]) : (LEVEL_CAPS[split - 1] || 100);
     let item = /\bitem:\s*:orb\b/.test(b) ? (COSMIC[cosmic] || COSMIC.full)[1] : sym('item');
