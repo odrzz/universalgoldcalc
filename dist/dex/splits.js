@@ -277,6 +277,12 @@ window.UGSPLITS = {
      "note": ""
     },
     {
+     "t": "item",
+     "item": "PIDGEOTITE",
+     "qty": 1,
+     "note": "Needs Surf - island south of the dock"
+    },
+    {
      "t": "label",
      "text": "Route 30"
     },
@@ -351,6 +357,12 @@ window.UGSPLITS = {
      "item": "TM027",
      "qty": 1,
      "note": ""
+    },
+    {
+     "t": "item",
+     "item": "VICTREEBELITE",
+     "qty": 1,
+     "note": "Needs Surf - behind the trees west of Sprout Tower"
     },
     {
      "t": "label",
@@ -809,6 +821,12 @@ window.UGSPLITS = {
      "note": ""
     },
     {
+     "t": "item",
+     "item": "CLEARAMULET",
+     "qty": 1,
+     "note": "Needs Surf - ledge in the pool"
+    },
+    {
      "t": "label",
      "text": "Union Cave B1F"
     },
@@ -826,6 +844,28 @@ window.UGSPLITS = {
     },
     {
      "t": "label",
+     "text": "Union Cave B2F"
+    },
+    {
+     "t": "item",
+     "item": "LUMBERRY",
+     "qty": 1,
+     "note": "Needs Surf - west side"
+    },
+    {
+     "t": "item",
+     "item": "SABLENITE",
+     "qty": 1,
+     "note": "Needs Surf - top-right room"
+    },
+    {
+     "t": "item",
+     "item": "EJECTBUTTON",
+     "qty": 1,
+     "note": "Needs Surf - southeast ledge"
+    },
+    {
+     "t": "label",
      "text": "Slowpoke Well"
     },
     {
@@ -839,6 +879,28 @@ window.UGSPLITS = {
      "item": "TM038",
      "qty": 1,
      "note": ""
+    },
+    {
+     "t": "item",
+     "item": "EJECTPACK",
+     "qty": 1,
+     "note": "Needs Surf - lower floor, across the pool"
+    },
+    {
+     "t": "label",
+     "text": "Slowpoke Well B2F"
+    },
+    {
+     "t": "item",
+     "item": "SLOWBRONITE",
+     "qty": 1,
+     "note": "Needs Surf - left room"
+    },
+    {
+     "t": "item",
+     "item": "TOXICORB",
+     "qty": 1,
+     "note": "Needs Surf - right room"
     },
     {
      "t": "label",
@@ -861,6 +923,12 @@ window.UGSPLITS = {
      "item": "CHARCOAL",
      "qty": 1,
      "note": ""
+    },
+    {
+     "t": "item",
+     "item": "SCIZORITE",
+     "qty": 1,
+     "note": "Needs Surf - island in the bay"
     }
    ]
   },
@@ -1307,6 +1375,18 @@ window.UGSPLITS = {
      "note": ""
     },
     {
+     "t": "item",
+     "item": "WHITEHERB",
+     "qty": 1,
+     "note": "Needs Surf - strip along the water"
+    },
+    {
+     "t": "item",
+     "item": "LOPUNNITE",
+     "qty": 1,
+     "note": "Needs Surf - grove south of the beach"
+    },
+    {
      "t": "label",
      "text": "Goldenrod City"
     },
@@ -1624,6 +1704,12 @@ window.UGSPLITS = {
      "note": ""
     },
     {
+     "t": "item",
+     "item": "AIRBALLOON",
+     "qty": 1,
+     "note": "Needs Surf - pond island"
+    },
+    {
      "t": "label",
      "text": "National Park"
     },
@@ -1702,6 +1788,12 @@ window.UGSPLITS = {
      "note": "Dance Theater"
     },
     {
+     "t": "item",
+     "item": "HOUNDOOMINITE",
+     "qty": 1,
+     "note": "Needs Surf - pond islet"
+    },
+    {
      "t": "label",
      "text": "Ecruteak City - Mega Guru: pick one Mega Stone (Mega up to 600 BST) for a Pokémon you own"
     },
@@ -1714,144 +1806,19 @@ window.UGSPLITS = {
      "item": "TM114",
      "qty": 1,
      "note": "From Morty"
+    },
+    {
+     "t": "item",
+     "item": "HM03",
+     "qty": 1,
+     "note": "From the Dance Theater gentleman after beating Morty"
     }
    ]
   },
   "8": {
    "trainers": [],
    "encounters": [],
-   "items": [
-    {
-     "t": "label",
-     "text": "Ecruteak City"
-    },
-    {
-     "t": "item",
-     "item": "HM03",
-     "qty": 1,
-     "note": "Dance Theater gentleman, after beating Morty"
-    },
-    {
-     "t": "item",
-     "item": "HOUNDOOMINITE",
-     "qty": 1,
-     "note": "Pond islet"
-    },
-    {
-     "t": "label",
-     "text": "Cherrygrove City"
-    },
-    {
-     "t": "item",
-     "item": "PIDGEOTITE",
-     "qty": 1,
-     "note": "Island south of the dock"
-    },
-    {
-     "t": "label",
-     "text": "Violet City"
-    },
-    {
-     "t": "item",
-     "item": "VICTREEBELITE",
-     "qty": 1,
-     "note": "Behind the trees west of Sprout Tower"
-    },
-    {
-     "t": "label",
-     "text": "Union Cave"
-    },
-    {
-     "t": "item",
-     "item": "CLEARAMULET",
-     "qty": 1,
-     "note": "Ledge in the pool"
-    },
-    {
-     "t": "label",
-     "text": "Union Cave B2F"
-    },
-    {
-     "t": "item",
-     "item": "LUMBERRY",
-     "qty": 1,
-     "note": "West side"
-    },
-    {
-     "t": "item",
-     "item": "SABLENITE",
-     "qty": 1,
-     "note": "Top-right room"
-    },
-    {
-     "t": "item",
-     "item": "EJECTBUTTON",
-     "qty": 1,
-     "note": "Southeast ledge"
-    },
-    {
-     "t": "label",
-     "text": "Azalea Town"
-    },
-    {
-     "t": "item",
-     "item": "SCIZORITE",
-     "qty": 1,
-     "note": "Island in the bay"
-    },
-    {
-     "t": "label",
-     "text": "Slowpoke Well"
-    },
-    {
-     "t": "item",
-     "item": "EJECTPACK",
-     "qty": 1,
-     "note": "Lower floor, across the pool"
-    },
-    {
-     "t": "label",
-     "text": "Slowpoke Well B2F"
-    },
-    {
-     "t": "item",
-     "item": "SLOWBRONITE",
-     "qty": 1,
-     "note": "Left room"
-    },
-    {
-     "t": "item",
-     "item": "TOXICORB",
-     "qty": 1,
-     "note": "Right room"
-    },
-    {
-     "t": "label",
-     "text": "Route 34"
-    },
-    {
-     "t": "item",
-     "item": "WHITEHERB",
-     "qty": 1,
-     "note": "Strip along the water"
-    },
-    {
-     "t": "item",
-     "item": "LOPUNNITE",
-     "qty": 1,
-     "note": "Grove south of the beach"
-    },
-    {
-     "t": "label",
-     "text": "Route 35"
-    },
-    {
-     "t": "item",
-     "item": "AIRBALLOON",
-     "qty": 1,
-     "note": "Pond island"
-    }
-   ]
+   "items": []
   },
   "9": {
    "trainers": [],
