@@ -140,7 +140,7 @@ window.UGSPLITS = {
     },
     {
      "t": "label",
-     "text": "Violet City"
+     "text": "Violet City Gym"
     },
     {
      "t": "trainer",
@@ -452,7 +452,7 @@ window.UGSPLITS = {
     },
     {
      "t": "label",
-     "text": "Pewter City"
+     "text": "Pewter City Gym"
     },
     {
      "t": "trainer",
@@ -698,7 +698,7 @@ window.UGSPLITS = {
     },
     {
      "t": "label",
-     "text": "Azalea Town"
+     "text": "Azalea Town Gym"
     },
     {
      "t": "trainer",
@@ -956,7 +956,7 @@ window.UGSPLITS = {
     },
     {
      "t": "label",
-     "text": "Cerulean City"
+     "text": "Cerulean City Gym"
     },
     {
      "t": "trainer",
@@ -1177,6 +1177,10 @@ window.UGSPLITS = {
      "sec": "RESEARCHER_Bill,Bill,3"
     },
     {
+     "t": "trainer",
+     "sec": "RESEARCHER_Bill,Bill,4"
+    },
+    {
      "t": "label",
      "text": "Ilex Forest"
     },
@@ -1218,7 +1222,7 @@ window.UGSPLITS = {
     },
     {
      "t": "label",
-     "text": "Goldenrod City"
+     "text": "Goldenrod City Gym"
     },
     {
      "t": "trainer",
@@ -1374,7 +1378,7 @@ window.UGSPLITS = {
     },
     {
      "t": "label",
-     "text": "Vermilion Gym"
+     "text": "Vermilion City Gym"
     },
     {
      "t": "trainer",
@@ -1525,8 +1529,80 @@ window.UGSPLITS = {
   "7": {
    "trainers": [
     {
+     "t": "label",
+     "text": "Vermilion City"
+    },
+    {
      "t": "trainer",
      "sec": "BOSSRIFT,route11"
+    },
+    {
+     "t": "label",
+     "text": "Route 35"
+    },
+    {
+     "t": "trainer",
+     "sec": "PICNICKER,Brooke"
+    },
+    {
+     "t": "trainer",
+     "sec": "JUGGLER,Irwin"
+    },
+    {
+     "t": "trainer",
+     "sec": "BIRDKEEPER,Bryan"
+    },
+    {
+     "t": "label",
+     "text": "National Park"
+    },
+    {
+     "t": "trainer",
+     "sec": "TEAMROCKET_M,Dex"
+    },
+    {
+     "t": "trainer",
+     "sec": "TEAMROCKET_F,Mia"
+    },
+    {
+     "t": "trainer",
+     "sec": "ROCKETADMIN_Ariana,Ariana"
+    },
+    {
+     "t": "label",
+     "text": "Route 37"
+    },
+    {
+     "t": "trainer",
+     "sec": "TWINS,Ann"
+    },
+    {
+     "t": "trainer",
+     "sec": "TWINS,Anne"
+    },
+    {
+     "t": "label",
+     "text": "Burned Tower"
+    },
+    {
+     "t": "trainer",
+     "sec": "POKEMONTRAINER_Eusine,Eusine"
+    },
+    {
+     "t": "label",
+     "text": "Ecruteak City Gym"
+    },
+    {
+     "t": "trainer",
+     "sec": "SAGE,Ping"
+    },
+    {
+     "t": "trainer",
+     "sec": "CHANNELER,Grace"
+    },
+    {
+     "t": "trainer",
+     "sec": "LEADER_Morty,Morty"
     }
    ],
    "encounters": [],

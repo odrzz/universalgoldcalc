@@ -506,7 +506,18 @@ function normalize() {
     (sp.trainers || []).forEach((r) => r.t === 'trainer' && usedT.add(r.sec));
     (sp.encounters || []).forEach((r) => r.t === 'enc' && usedE.add(r.key));
   }
-  for (const t of TR) if (!usedT.has(t.sec) && !L.removed.trainers.includes(t.sec)) { S(String(t.split)).trainers.push({ t: 'trainer', sec: t.sec }); changed = true; }
+  for (const t of TR) {
+    if (usedT.has(t.sec) || L.removed.trainers.includes(t.sec)) continue;
+    // a rematch (Bill 4...) goes right after the earlier version if that's in the layout; anything else at the end of its split
+    const rows = S(String(t.split)).trainers;
+    let at = -1;
+    for (let v = (t.version || 0) - 1; v >= 0 && at < 0; v--) {
+      const prev = `${t.type},${t.name}${v ? ',' + v : ''}`;
+      at = rows.findIndex((r) => r.t === 'trainer' && r.sec === prev);
+    }
+    if (at >= 0) rows.splice(at + 1, 0, { t: 'trainer', sec: t.sec }); else rows.push({ t: 'trainer', sec: t.sec });
+    usedT.add(t.sec); changed = true;
+  }
   for (const e of ENC) if (!usedE.has(ENCKEY(e)) && !L.removed.encounters.includes(ENCKEY(e))) { S(String(e.split)).encounters.push({ t: 'enc', key: ENCKEY(e) }); changed = true; }
   return changed;
 }
