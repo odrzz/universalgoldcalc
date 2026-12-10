@@ -1523,7 +1523,12 @@ window.UGSPLITS = {
    ]
   },
   "7": {
-   "trainers": [],
+   "trainers": [
+    {
+     "t": "trainer",
+     "sec": "BOSSRIFT,route11"
+    }
+   ],
    "encounters": [],
    "items": []
   },

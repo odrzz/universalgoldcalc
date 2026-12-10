@@ -304,6 +304,10 @@ try {
       const k = rows.findIndex((r) => r.sec === b.sec);
       if (k >= 0) { for (let q = k - 1; q >= 0 && !anchor; q--) if (!/^BOSSRIFT,/.test(rows[q].sec)) anchor = rows[q].sec; break; }
     }
+    if (!anchor && b.split > 1) {   // not placed in the dex layout: first thing in its split (right after the previous split's last trainer)
+      const prev = all.filter((t) => t.type !== 'BOSSRIFT' && t.split === b.split - 1);
+      if (prev.length) anchor = prev[prev.length - 1].sec;
+    }
     if (!anchor) {
       const inSplit = all.filter((t) => t.split === b.split && t.type !== 'BOSSRIFT' && !/^LEADER/i.test(t.type));
       if (inSplit.length) anchor = inSplit[inSplit.length - 1].sec;
