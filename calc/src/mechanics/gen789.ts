@@ -763,10 +763,21 @@ export function calculateBasePowerSMSSSV(
     desc.moveBP = basePower;
     break;
   case 'Hex':
+  case 'Hex Bolt': // Universal Gold
   case 'Infernal Parade':
     // Hex deals double damage to Pokemon with Comatose (ih8ih8sn0w)
     basePower = move.bp * (defender.status || defender.hasAbility('Comatose') ? 2 : 1);
     desc.moveBP = basePower;
+    break;
+  // Universal Gold: Rift Tear doubles against any rift form; Desert Gale is 1.5x in a sandstorm
+  case 'Rift Tear':
+    basePower = move.bp * (defender.rareForm ? 2 : 1);
+    desc.moveBP = basePower;
+    break;
+  case 'Desert Gale':
+    basePower = field.hasWeather('Sand') ? Math.round(move.bp * 1.5) : move.bp;
+    desc.moveBP = basePower;
+    if (basePower !== move.bp) desc.weather = field.weather;
     break;
   case 'Barb Barrage':
     basePower = move.bp * (defender.hasStatus('psn', 'tox') ? 2 : 1);

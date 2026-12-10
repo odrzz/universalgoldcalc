@@ -611,9 +611,20 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
             desc.moveBP = basePower;
             break;
         case 'Hex':
+        case 'Hex Bolt':
         case 'Infernal Parade':
             basePower = move.bp * (defender.status || defender.hasAbility('Comatose') ? 2 : 1);
             desc.moveBP = basePower;
+            break;
+        case 'Rift Tear':
+            basePower = move.bp * (defender.rareForm ? 2 : 1);
+            desc.moveBP = basePower;
+            break;
+        case 'Desert Gale':
+            basePower = field.hasWeather('Sand') ? Math.round(move.bp * 1.5) : move.bp;
+            desc.moveBP = basePower;
+            if (basePower !== move.bp)
+                desc.weather = field.weather;
             break;
         case 'Barb Barrage':
             basePower = move.bp * (defender.hasStatus('psn', 'tox') ? 2 : 1);
