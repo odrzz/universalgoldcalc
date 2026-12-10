@@ -505,7 +505,10 @@ for (const [id, m] of Object.entries(movesPBS)) {
   moves[nameOf(movesPBS, id, 'Move')] = entry;
 }
 
-const itemNames = [...new Set(Object.keys(itemsPBS).map((id) => nameOf(itemsPBS, id, 'Item')))].sort();
+// Items hidden in the dex/calc (tools/hidden_items.txt) are left out of the item list
+const hiddenItemsFile = path.join(__dirname, 'hidden_items.txt');
+const hiddenItemIds = new Set(fs.existsSync(hiddenItemsFile) ? fs.readFileSync(hiddenItemsFile, 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')) : []);
+const itemNames = [...new Set(Object.keys(itemsPBS).filter((id) => !hiddenItemIds.has(id)).map((id) => nameOf(itemsPBS, id, 'Item')))].sort();
 
 // Every ability name: all of abilities.txt plus any used by species or trainers.
 const abilityNames = new Set(Object.keys(abilitiesPBS).map((id) => nameOf(abilitiesPBS, id, 'Ability')));
@@ -518,6 +521,7 @@ fs.writeFileSync(SPECIES_FILE,
   'export const UG_SPECIES: {[name: string]: any} = {\n' + speciesLines.join('\n') + '\n};\n\n' +
   `export const UG_ABILITIES: string[] = ${JSON.stringify([...abilityNames].sort())};\n\n` +
   `export const UG_ITEMS: string[] = ${JSON.stringify(itemNames)};\n\n` +
+  `export const UG_HIDDEN_ITEMS: string[] = ${JSON.stringify([...hiddenItemIds].filter((id) => itemsPBS[id]).map((id) => nameOf(itemsPBS, id, 'Item')).sort())};\n\n` +
   'export const UG_MOVES: {[name: string]: any} = {\n' +
   Object.entries(moves).map(([name, data]) => `  ${JSON.stringify(name)}: ${JSON.stringify(data)},`).join('\n') + '\n};\n\n' +
   '// Merges UG_MOVES over a generation\'s move table (used from moves.ts).\n' +

@@ -62,7 +62,7 @@ var __values = (this && this.__values) || function(o) {
     };
     throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
 };
-var e_1, _a, e_2, _b, e_3, _c, e_4, _d;
+var e_1, _a, e_2, _b, e_3, _c, e_4, _d, e_5, _e, e_6, _f;
 exports.__esModule = true;
 
 var species_ug_1 = require("./species_ug");
@@ -613,11 +613,11 @@ var BERRIES = {
     'Yache Berry': { t: 'Ice', p: 80 }
 };
 try {
-    for (var _e = __values([SS, SV]), _f = _e.next(); !_f.done; _f = _e.next()) {
-        var gen_1 = _f.value;
+    for (var _g = __values([SS, SV]), _h = _g.next(); !_h.done; _h = _g.next()) {
+        var gen_1 = _h.value;
         try {
-            for (var _g = (e_2 = void 0, __values((species_ug_1.UG_ITEMS || []))), _h = _g.next(); !_h.done; _h = _g.next()) {
-                var i = _h.value;
+            for (var _j = (e_2 = void 0, __values((species_ug_1.UG_ITEMS || []))), _k = _j.next(); !_k.done; _k = _j.next()) {
+                var i = _k.value;
                 if (!gen_1.includes(i))
                     gen_1.push(i);
             }
@@ -625,7 +625,7 @@ try {
         catch (e_2_1) { e_2 = { error: e_2_1 }; }
         finally {
             try {
-                if (_h && !_h.done && (_b = _g["return"])) _b.call(_g);
+                if (_k && !_k.done && (_b = _j["return"])) _b.call(_j);
             }
             finally { if (e_2) throw e_2.error; }
         }
@@ -634,9 +634,36 @@ try {
 catch (e_1_1) { e_1 = { error: e_1_1 }; }
 finally {
     try {
-        if (_f && !_f.done && (_a = _e["return"])) _a.call(_e);
+        if (_h && !_h.done && (_a = _g["return"])) _a.call(_g);
     }
     finally { if (e_1) throw e_1.error; }
+}
+try {
+    for (var _l = __values([SS, SV]), _m = _l.next(); !_m.done; _m = _l.next()) {
+        var gen_2 = _m.value;
+        try {
+            for (var _o = (e_4 = void 0, __values((species_ug_1.UG_HIDDEN_ITEMS || []))), _p = _o.next(); !_p.done; _p = _o.next()) {
+                var i = _p.value;
+                var k = gen_2.indexOf(i);
+                if (k >= 0)
+                    gen_2.splice(k, 1);
+            }
+        }
+        catch (e_4_1) { e_4 = { error: e_4_1 }; }
+        finally {
+            try {
+                if (_p && !_p.done && (_d = _o["return"])) _d.call(_o);
+            }
+            finally { if (e_4) throw e_4.error; }
+        }
+    }
+}
+catch (e_3_1) { e_3 = { error: e_3_1 }; }
+finally {
+    try {
+        if (_m && !_m.done && (_c = _l["return"])) _c.call(_l);
+    }
+    finally { if (e_3) throw e_3.error; }
 }
 exports.ITEMS = [[], RBY, GSC, ADV, DPP, BW, XY, SM, SS, SV];
 var Items = (function () {
@@ -700,28 +727,28 @@ try {
         var items = ITEMS_1_1.value;
         var map = {};
         try {
-            for (var items_1 = (e_4 = void 0, __values(items)), items_1_1 = items_1.next(); !items_1_1.done; items_1_1 = items_1.next()) {
+            for (var items_1 = (e_6 = void 0, __values(items)), items_1_1 = items_1.next(); !items_1_1.done; items_1_1 = items_1.next()) {
                 var item = items_1_1.value;
                 var i = new Item(item, gen);
                 map[i.id] = i;
             }
         }
-        catch (e_4_1) { e_4 = { error: e_4_1 }; }
+        catch (e_6_1) { e_6 = { error: e_6_1 }; }
         finally {
             try {
-                if (items_1_1 && !items_1_1.done && (_d = items_1["return"])) _d.call(items_1);
+                if (items_1_1 && !items_1_1.done && (_f = items_1["return"])) _f.call(items_1);
             }
-            finally { if (e_4) throw e_4.error; }
+            finally { if (e_6) throw e_6.error; }
         }
         ITEMS_BY_ID.push(map);
         gen++;
     }
 }
-catch (e_3_1) { e_3 = { error: e_3_1 }; }
+catch (e_5_1) { e_5 = { error: e_5_1 }; }
 finally {
     try {
-        if (ITEMS_1_1 && !ITEMS_1_1.done && (_c = ITEMS_1["return"])) _c.call(ITEMS_1);
+        if (ITEMS_1_1 && !ITEMS_1_1.done && (_e = ITEMS_1["return"])) _e.call(ITEMS_1);
     }
-    finally { if (e_3) throw e_3.error; }
+    finally { if (e_5) throw e_5.error; }
 }
 //# sourceMappingURL=items.js.map

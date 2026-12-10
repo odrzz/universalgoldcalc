@@ -285,7 +285,9 @@ function renderAbilities() {
 }
 function renderItems() {
   const q = $('#iq').value.trim().toLowerCase(), pk = $('#ipocket').value, onlyEd = $('#iedit').checked;
+  const showHidden = $('#ihidden').checked, HIDDEN = new Set(D.hiddenItems || []);
   const rows = ENT.item.filter((r) => {
+    if (!showHidden && HIDDEN.has(r.sec)) return false;
     if (onlyEd && !isEdited(r) && !notesEdited(r)) return false;
     if (pk && own(r, 'Pocket') !== pk) return false;
     if (q) {
@@ -372,7 +374,7 @@ const RENDER = { pokemon: renderPokemon, move: renderMoves, ability: renderAbili
 const TABLE = { pokemon: '#list', move: '#list-move', ability: '#list-ability', item: '#list-item' };
 const renderList = () => RENDER[tab]();
 
-['#q', '#t1', '#t2', '#fa', '#fm', '#fforms', '#fedit', '#mq', '#mt', '#mc', '#medit', '#aq', '#aedit', '#iq', '#ipocket', '#iedit',
+['#q', '#t1', '#t2', '#fa', '#fm', '#fforms', '#fedit', '#mq', '#mt', '#mc', '#medit', '#aq', '#aedit', '#iq', '#ipocket', '#iedit', '#ihidden',
   '#fcust', '#acust', '#ss']
   .forEach((s) => $(s).addEventListener('input', renderList));
 $$('table.dl').forEach((table) => {

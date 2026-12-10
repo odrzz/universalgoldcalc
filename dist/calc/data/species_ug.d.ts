@@ -3,6 +3,7 @@ export declare const UG_SPECIES: {
 };
 export declare const UG_ABILITIES: string[];
 export declare const UG_ITEMS: string[];
+export declare const UG_HIDDEN_ITEMS: string[];
 export declare const UG_MOVES: {
     [name: string]: any;
 };

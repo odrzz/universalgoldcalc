@@ -1,4 +1,4 @@
-import {UG_ITEMS} from './species_ug';
+import {UG_ITEMS, UG_HIDDEN_ITEMS} from './species_ug';
 import * as I from './interface';
 import {toID} from '../util';
 
@@ -568,6 +568,8 @@ const BERRIES: {[berry: string]: {t: I.TypeName; p: number}} = {
 };
 
 for (const gen of [SS, SV]) for (const i of (UG_ITEMS || [])) if (!(gen as string[]).includes(i)) (gen as string[]).push(i);
+// Universal Gold: items that aren't used in the game (tools/hidden_items.txt) are left out of the item list
+for (const gen of [SS, SV]) for (const i of (UG_HIDDEN_ITEMS || [])) { const k = (gen as string[]).indexOf(i); if (k >= 0) (gen as string[]).splice(k, 1); }
 export const ITEMS = [[], RBY, GSC, ADV, DPP, BW, XY, SM, SS, SV];
 
 export class Items implements I.Items {
