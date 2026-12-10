@@ -1739,54 +1739,6 @@ window.UGSPLITS = {
     },
     {
      "t": "label",
-     "text": "New Bark Town"
-    },
-    {
-     "t": "item",
-     "item": "CLEARAMULET",
-     "qty": 1,
-     "note": "Hidden, in the water east of town"
-    },
-    {
-     "t": "label",
-     "text": "Route 27"
-    },
-    {
-     "t": "item",
-     "item": "SHARPEDONITE",
-     "qty": 1,
-     "note": "East island"
-    },
-    {
-     "t": "item",
-     "item": "ASSAULTVEST",
-     "qty": 1,
-     "note": "Below the cliffs"
-    },
-    {
-     "t": "item",
-     "item": "DAWNSTONE",
-     "qty": 1,
-     "note": "Hidden, southwest grove"
-    },
-    {
-     "t": "label",
-     "text": "Tohjo Falls"
-    },
-    {
-     "t": "item",
-     "item": "BARBARACITE",
-     "qty": 1,
-     "note": "Left ledge"
-    },
-    {
-     "t": "item",
-     "item": "WEAKNESSPOLICY",
-     "qty": 1,
-     "note": "Right ledge"
-    },
-    {
-     "t": "label",
      "text": "Cherrygrove City"
     },
     {
@@ -1796,12 +1748,6 @@ window.UGSPLITS = {
      "note": "Island south of the dock"
     },
     {
-     "t": "item",
-     "item": "DAMPROCK",
-     "qty": 1,
-     "note": "Hidden, northwest islet"
-    },
-    {
      "t": "label",
      "text": "Violet City"
     },
@@ -1809,13 +1755,7 @@ window.UGSPLITS = {
      "t": "item",
      "item": "VICTREEBELITE",
      "qty": 1,
-     "note": "Tree island by Sprout Tower"
-    },
-    {
-     "t": "item",
-     "item": "MENTALHERB",
-     "qty": 1,
-     "note": "Hidden, east islet"
+     "note": "Behind the trees west of Sprout Tower"
     },
     {
      "t": "label",
@@ -1823,23 +1763,19 @@ window.UGSPLITS = {
     },
     {
      "t": "item",
-     "item": "REAPERCLOTH",
+     "item": "CLEARAMULET",
      "qty": 1,
      "note": "Ledge in the pool"
     },
     {
      "t": "label",
-     "text": "Union Cave B1F"
+     "text": "Union Cave B2F"
     },
     {
      "t": "item",
-     "item": "DUSKSTONE",
+     "item": "LUMBERRY",
      "qty": 1,
-     "note": ""
-    },
-    {
-     "t": "label",
-     "text": "Union Cave B2F"
+     "note": "West side"
     },
     {
      "t": "item",
@@ -1859,7 +1795,7 @@ window.UGSPLITS = {
     },
     {
      "t": "item",
-     "item": "KINGSROCK",
+     "item": "SCIZORITE",
      "qty": 1,
      "note": "Island in the bay"
     },
@@ -1895,7 +1831,13 @@ window.UGSPLITS = {
     },
     {
      "t": "item",
-     "item": "SHINYSTONE",
+     "item": "WHITEHERB",
+     "qty": 1,
+     "note": "Strip along the water"
+    },
+    {
+     "t": "item",
+     "item": "LOPUNNITE",
      "qty": 1,
      "note": "Grove south of the beach"
     },
@@ -1908,26 +1850,6 @@ window.UGSPLITS = {
      "item": "AIRBALLOON",
      "qty": 1,
      "note": "Pond island"
-    },
-    {
-     "t": "label",
-     "text": "Viridian City"
-    },
-    {
-     "t": "item",
-     "item": "RAZORCLAW",
-     "qty": 1,
-     "note": "Hidden, in the pond"
-    },
-    {
-     "t": "label",
-     "text": "Route 24"
-    },
-    {
-     "t": "item",
-     "item": "RAZORFANG",
-     "qty": 1,
-     "note": "Hidden, in the river"
     }
    ]
   },
