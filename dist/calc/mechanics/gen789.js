@@ -1,4 +1,15 @@
 "use strict";
+var __values = (this && this.__values) || function(o) {
+    var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
+    if (m) return m.call(o);
+    if (o && typeof o.length === "number") return {
+        next: function () {
+            if (o && i >= o.length) o = void 0;
+            return { value: o && o[i++], done: !o };
+        }
+    };
+    throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
+};
 var __read = (this && this.__read) || function (o, n) {
     var m = typeof Symbol === "function" && o[Symbol.iterator];
     if (!m) return o;
@@ -24,17 +35,6 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     }
     return to.concat(ar || Array.prototype.slice.call(from));
 };
-var __values = (this && this.__values) || function(o) {
-    var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
-    if (m) return m.call(o);
-    if (o && typeof o.length === "number") return {
-        next: function () {
-            if (o && i >= o.length) o = void 0;
-            return { value: o && o[i++], done: !o };
-        }
-    };
-    throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
-};
 exports.__esModule = true;
 
 var util_1 = require("../util");
@@ -42,6 +42,8 @@ var items_1 = require("../items");
 var result_1 = require("../result");
 var util_2 = require("./util");
 function calculateSMSSSV(gen, attacker, defender, move, field) {
+    var e_1, _a, e_2, _b;
+    var _c;
     var attackerFrisk = checkFrisk(gen, attacker, defender);
     var defenderFrisk = checkFrisk(gen, defender, attacker);
     (0, util_2.checkAirLock)(attacker, field);
@@ -104,7 +106,7 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     }
     var defenderIgnoresAbility = defender.hasAbility('Full Metal Body', 'Neutralizing Gas', 'Prism Armor', 'Shadow Shield');
     var attackerIgnoresAbility = attacker.hasAbility('Mold Breaker', 'Teravolt', 'Turboblaze');
-    var moveIgnoresAbility = move.named('G-Max Drum Solo', 'G-Max Fire Ball', 'G-Max Hydrosnipe', 'Light That Burns the Sky', 'Menacing Moonraze Maelstrom', 'Moongeist Beam', 'Photon Geyser', 'Searing Sunraze Smash', 'Sunsteel Strike');
+    var moveIgnoresAbility = move.named('G-Max Drum Solo', 'G-Max Fire Ball', 'G-Max Hydrosnipe', 'Light That Burns the Sky', 'Light That Burns The Sky', 'Fireball', 'Menacing Moonraze Maelstrom', 'Moongeist Beam', 'Photon Geyser', 'Searing Sunraze Smash', 'Sunsteel Strike');
     if (!defenderIgnoresAbility && !defender.hasAbility('Poison Heal')) {
         if (attackerIgnoresAbility) {
             defender.ability = '';
@@ -133,6 +135,44 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
                         : field.hasWeather('Hail', 'Snow') ? 'Ice'
                             : 'Normal';
         desc.weather = field.weather;
+        desc.moveType = type;
+    }
+    else if (move.named('Genesis Supernova')) {
+        var best = 'Psychic';
+        var bestMod = -1;
+        try {
+            for (var _d = __values(gen.types), _e = _d.next(); !_e.done; _e = _d.next()) {
+                var tp = _e.value;
+                if (['???', 'Stellar'].includes(tp.name))
+                    continue;
+                var mod = 1;
+                try {
+                    for (var _f = (e_2 = void 0, __values(defender.types)), _g = _f.next(); !_g.done; _g = _f.next()) {
+                        var dt = _g.value;
+                        mod *= (_c = tp.effectiveness[dt]) !== null && _c !== void 0 ? _c : 1;
+                    }
+                }
+                catch (e_2_1) { e_2 = { error: e_2_1 }; }
+                finally {
+                    try {
+                        if (_g && !_g.done && (_b = _f["return"])) _b.call(_f);
+                    }
+                    finally { if (e_2) throw e_2.error; }
+                }
+                if (mod > bestMod || (mod === bestMod && tp.name === 'Psychic')) {
+                    best = tp.name;
+                    bestMod = mod;
+                }
+            }
+        }
+        catch (e_1_1) { e_1 = { error: e_1_1 }; }
+        finally {
+            try {
+                if (_e && !_e.done && (_a = _d["return"])) _a.call(_d);
+            }
+            finally { if (e_1) throw e_1.error; }
+        }
+        type = best;
         desc.moveType = type;
     }
     else if (move.named('Judgment') && attacker.item && attacker.item.includes('Plate')) {
@@ -251,7 +291,10 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
             return 1;
         if (attacker.hasAbility('Corrosion') && move.hasType('Poison') && t === 'Steel')
             return 1;
-        return (0, util_2.getMoveEffectiveness)(gen, move, t, isGhostRevealed, field.isGravity, isRingTarget);
+        var eff = (0, util_2.getMoveEffectiveness)(gen, move, t, isGhostRevealed, field.isGravity, isRingTarget);
+        if (eff === 0 && move.named('Light That Burns the Sky', 'Light That Burns The Sky'))
+            return 1;
+        return eff;
     };
     var type1Effectiveness = effectivenessAgainst(defender.types[0]);
     var type2Effectiveness = defender.types[1] ? effectivenessAgainst(defender.types[1]) : 1;
@@ -412,7 +455,7 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     }
     var attack = calculateAttackSMSSSV(gen, attacker, defender, move, field, desc, isCritical);
     var attackSource = move.named('Foul Play') ? defender : attacker;
-    if (move.named('Photon Geyser', 'Light That Burns The Sky') ||
+    if (move.named('Photon Geyser', 'Light That Burns The Sky', 'Light That Burns the Sky') ||
         (move.named('Tera Blast') && (attackSource.teraType || stellarBlast))) {
         move.category = attackSource.stats.atk > attackSource.stats.spa ? 'Physical' : 'Special';
     }
@@ -969,7 +1012,7 @@ function calculateAttackSMSSSV(gen, attacker, defender, move, field, desc, isCri
     if (isCritical === void 0) { isCritical = false; }
     var attack;
     var attackSource = move.named('Foul Play') ? defender : attacker;
-    if (move.named('Photon Geyser', 'Light That Burns The Sky') ||
+    if (move.named('Photon Geyser', 'Light That Burns The Sky', 'Light That Burns the Sky') ||
         (move.named('Tera Blast') && (attackSource.teraType ||
             (attackSource.orb() === 'stellar' && !field.isMagicRoom)))) {
         move.category = attackSource.stats.atk > attackSource.stats.spa ? 'Physical' : 'Special';
@@ -1359,7 +1402,7 @@ var LEAD_FOOT_MOVES = [
     'Aqua Step', 'Triple Axel', 'High Horsepower',
 ];
 function checkHivemind(pokemon) {
-    var e_1, _a;
+    var e_3, _a;
     if (pokemon.hasAbility('Hivemind') && pokemon.curHP() <= pokemon.maxHP() / 3) {
         try {
             for (var _b = __values(['atk', 'def', 'spa', 'spd', 'spe']), _c = _b.next(); !_c.done; _c = _b.next()) {
@@ -1367,17 +1410,17 @@ function checkHivemind(pokemon) {
                 pokemon.boosts[stat] = Math.max(-6, pokemon.boosts[stat] - 1);
             }
         }
-        catch (e_1_1) { e_1 = { error: e_1_1 }; }
+        catch (e_3_1) { e_3 = { error: e_3_1 }; }
         finally {
             try {
                 if (_c && !_c.done && (_a = _b["return"])) _a.call(_b);
             }
-            finally { if (e_1) throw e_1.error; }
+            finally { if (e_3) throw e_3.error; }
         }
     }
 }
 function checkDivination(gen, attacker, defender, move) {
-    var e_2, _a;
+    var e_4, _a;
     if (!defender.hasAbility('Divination'))
         return;
     var bestPower = 0;
@@ -1392,12 +1435,12 @@ function checkDivination(gen, attacker, defender, move) {
             }
         }
     }
-    catch (e_2_1) { e_2 = { error: e_2_1 }; }
+    catch (e_4_1) { e_4 = { error: e_4_1 }; }
     finally {
         try {
             if (_c && !_c.done && (_a = _b["return"])) _a.call(_b);
         }
-        finally { if (e_2) throw e_2.error; }
+        finally { if (e_4) throw e_4.error; }
     }
     if (category === 'Status')
         return;

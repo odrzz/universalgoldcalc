@@ -496,6 +496,10 @@ for (const [id, m] of Object.entries(movesPBS)) {
   };
   for (const [flag, field] of Object.entries(FLAG_FIELDS)) entry[field] = flags.includes(flag);
   if (TARGETS[m.Target]) entry.target = TARGETS[m.Target];
+  // Universal Gold: moves that ignore the target's defensive stat changes (Hydrosnipe, like Sacred Sword)
+  if (m.FunctionCode === 'IgnoreTargetDefSpDefEvaStatStages') entry.ignoreDefensive = true;
+  // Universal Gold moves that reuse a Z-Move / G-Max name are ordinary moves here
+  if (/^UG/.test(m.FunctionCode || '')) { entry.isZ = false; entry.isMax = false; }
   const extra = moveExtras(m.FunctionCode || '');
   if (Object.keys(extra).length) entry.extra = extra;
   moves[nameOf(movesPBS, id, 'Move')] = entry;

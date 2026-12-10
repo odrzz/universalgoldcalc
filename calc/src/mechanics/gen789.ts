@@ -140,6 +140,8 @@ export function calculateSMSSSV(
     'G-Max Fire Ball',
     'G-Max Hydrosnipe',
     'Light That Burns the Sky',
+    'Light That Burns The Sky',
+    'Fireball', // Universal Gold
     'Menacing Moonraze Maelstrom',
     'Moongeist Beam',
     'Photon Geyser',
@@ -180,6 +182,18 @@ export function calculateSMSSSV(
       : field.hasWeather('Hail', 'Snow') ? 'Ice'
       : 'Normal';
     desc.weather = field.weather;
+    desc.moveType = type;
+  } else if (move.named('Genesis Supernova')) {
+    // Universal Gold: becomes whichever type is most effective against the target (Psychic on ties)
+    let best = 'Psychic' as TypeName;
+    let bestMod = -1;
+    for (const tp of gen.types) {
+      if (['???', 'Stellar'].includes(tp.name)) continue;
+      let mod = 1;
+      for (const dt of defender.types) mod *= tp.effectiveness[dt] ?? 1;
+      if (mod > bestMod || (mod === bestMod && tp.name === 'Psychic')) { best = tp.name as TypeName; bestMod = mod; }
+    }
+    type = best;
     desc.moveType = type;
   } else if (move.named('Judgment') && attacker.item && attacker.item.includes('Plate')) {
     type = getItemBoostType(attacker.item)!;
@@ -298,7 +312,10 @@ export function calculateSMSSSV(
   const effectivenessAgainst = (t: TypeName) => {
     if (attacker.hasAbility('Fulminate') && move.hasType('Electric') && t === 'Ground') return 1;
     if (attacker.hasAbility('Corrosion') && move.hasType('Poison') && t === 'Steel') return 1;
-    return getMoveEffectiveness(gen, move, t, isGhostRevealed, field.isGravity, isRingTarget);
+    const eff = getMoveEffectiveness(gen, move, t, isGhostRevealed, field.isGravity, isRingTarget);
+    // Universal Gold: Light That Burns the Sky ignores type immunities
+    if (eff === 0 && move.named('Light That Burns the Sky', 'Light That Burns The Sky')) return 1;
+    return eff;
   };
   const type1Effectiveness = effectivenessAgainst(defender.types[0]);
   const type2Effectiveness = defender.types[1] ? effectivenessAgainst(defender.types[1]) : 1;
@@ -507,7 +524,7 @@ export function calculateSMSSSV(
   // #region (Special) Attack
   const attack = calculateAttackSMSSSV(gen, attacker, defender, move, field, desc, isCritical);
   const attackSource = move.named('Foul Play') ? defender : attacker;
-  if (move.named('Photon Geyser', 'Light That Burns The Sky') ||
+  if (move.named('Photon Geyser', 'Light That Burns The Sky', 'Light That Burns the Sky') ||
       (move.named('Tera Blast') && (attackSource.teraType || stellarBlast))) {
     move.category = attackSource.stats.atk > attackSource.stats.spa ? 'Physical' : 'Special';
   }
@@ -1218,7 +1235,7 @@ export function calculateAttackSMSSSV(
   let attack: number;
   const attackSource = move.named('Foul Play') ? defender : attacker;
   // Universal Gold: Stellar Orb Tera Blast also picks the higher attacking stat
-  if (move.named('Photon Geyser', 'Light That Burns The Sky') ||
+  if (move.named('Photon Geyser', 'Light That Burns The Sky', 'Light That Burns the Sky') ||
       (move.named('Tera Blast') && (attackSource.teraType ||
         (attackSource.orb() === 'stellar' && !field.isMagicRoom)))) {
     move.category = attackSource.stats.atk > attackSource.stats.spa ? 'Physical' : 'Special';
