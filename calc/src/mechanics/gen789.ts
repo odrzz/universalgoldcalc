@@ -769,9 +769,9 @@ export function calculateBasePowerSMSSSV(
     basePower = move.bp * (defender.status || defender.hasAbility('Comatose') ? 2 : 1);
     desc.moveBP = basePower;
     break;
-  // Universal Gold: Rift Tear doubles against any rift form; Desert Gale is 1.5x in a sandstorm
-  case 'Rift Tear':
-    basePower = move.bp * (defender.rareForm ? 2 : 1);
+  // Universal Gold: Tera Blast doubles against a full rift form; Desert Gale is 1.5x in a sandstorm
+  case 'Tera Blast':
+    basePower = move.bp * (defender.passive() ? 2 : 1); // full rift forms only, not partials
     desc.moveBP = basePower;
     break;
   case 'Desert Gale':

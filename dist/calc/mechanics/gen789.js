@@ -616,8 +616,8 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
             basePower = move.bp * (defender.status || defender.hasAbility('Comatose') ? 2 : 1);
             desc.moveBP = basePower;
             break;
-        case 'Rift Tear':
-            basePower = move.bp * (defender.rareForm ? 2 : 1);
+        case 'Tera Blast':
+            basePower = move.bp * (defender.passive() ? 2 : 1);
             desc.moveBP = basePower;
             break;
         case 'Desert Gale':
