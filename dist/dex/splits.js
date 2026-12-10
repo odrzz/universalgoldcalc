@@ -1606,12 +1606,330 @@ window.UGSPLITS = {
     }
    ],
    "encounters": [],
-   "items": []
+   "items": [
+    {
+     "t": "label",
+     "text": "Route 35"
+    },
+    {
+     "t": "item",
+     "item": "SHEDSHELL",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "item",
+     "item": "TM181",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "National Park"
+    },
+    {
+     "t": "item",
+     "item": "CHOICESCARF",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "item",
+     "item": "ROCKYHELMET",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "item",
+     "item": "TM105",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Route 36"
+    },
+    {
+     "t": "item",
+     "item": "TM086",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Route 37"
+    },
+    {
+     "t": "item",
+     "item": "TM161",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Burned Tower"
+    },
+    {
+     "t": "item",
+     "item": "FOCUSSASH",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "item",
+     "item": "TM107",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Burned Tower B1F - Eusine gives any Universal, Stellar, Nova and Solar Orbs you don't have yet"
+    },
+    {
+     "t": "label",
+     "text": "Ecruteak City"
+    },
+    {
+     "t": "item",
+     "item": "TM108",
+     "qty": 1,
+     "note": "House"
+    },
+    {
+     "t": "item",
+     "item": "REDCARD",
+     "qty": 1,
+     "note": "Dance Theater"
+    },
+    {
+     "t": "label",
+     "text": "Ecruteak City - Mega Guru: pick one Mega Stone (Mega up to 600 BST) for a Pokémon you own"
+    },
+    {
+     "t": "label",
+     "text": "Ecruteak City Gym"
+    },
+    {
+     "t": "item",
+     "item": "TM114",
+     "qty": 1,
+     "note": "From Morty"
+    }
+   ]
   },
   "8": {
    "trainers": [],
    "encounters": [],
-   "items": []
+   "items": [
+    {
+     "t": "label",
+     "text": "Ecruteak City"
+    },
+    {
+     "t": "item",
+     "item": "HM03",
+     "qty": 1,
+     "note": "Dance Theater gentleman, after beating Morty"
+    },
+    {
+     "t": "item",
+     "item": "HOUNDOOMINITE",
+     "qty": 1,
+     "note": "Pond islet"
+    },
+    {
+     "t": "label",
+     "text": "New Bark Town"
+    },
+    {
+     "t": "item",
+     "item": "CLEARAMULET",
+     "qty": 1,
+     "note": "Hidden, in the water east of town"
+    },
+    {
+     "t": "label",
+     "text": "Route 27"
+    },
+    {
+     "t": "item",
+     "item": "SHARPEDONITE",
+     "qty": 1,
+     "note": "East island"
+    },
+    {
+     "t": "item",
+     "item": "ASSAULTVEST",
+     "qty": 1,
+     "note": "Below the cliffs"
+    },
+    {
+     "t": "item",
+     "item": "DAWNSTONE",
+     "qty": 1,
+     "note": "Hidden, southwest grove"
+    },
+    {
+     "t": "label",
+     "text": "Tohjo Falls"
+    },
+    {
+     "t": "item",
+     "item": "BARBARACITE",
+     "qty": 1,
+     "note": "Left ledge"
+    },
+    {
+     "t": "item",
+     "item": "WEAKNESSPOLICY",
+     "qty": 1,
+     "note": "Right ledge"
+    },
+    {
+     "t": "label",
+     "text": "Cherrygrove City"
+    },
+    {
+     "t": "item",
+     "item": "PIDGEOTITE",
+     "qty": 1,
+     "note": "Island south of the dock"
+    },
+    {
+     "t": "item",
+     "item": "DAMPROCK",
+     "qty": 1,
+     "note": "Hidden, northwest islet"
+    },
+    {
+     "t": "label",
+     "text": "Violet City"
+    },
+    {
+     "t": "item",
+     "item": "VICTREEBELITE",
+     "qty": 1,
+     "note": "Tree island by Sprout Tower"
+    },
+    {
+     "t": "item",
+     "item": "MENTALHERB",
+     "qty": 1,
+     "note": "Hidden, east islet"
+    },
+    {
+     "t": "label",
+     "text": "Union Cave"
+    },
+    {
+     "t": "item",
+     "item": "REAPERCLOTH",
+     "qty": 1,
+     "note": "Ledge in the pool"
+    },
+    {
+     "t": "label",
+     "text": "Union Cave B1F"
+    },
+    {
+     "t": "item",
+     "item": "DUSKSTONE",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Union Cave B2F"
+    },
+    {
+     "t": "item",
+     "item": "SABLENITE",
+     "qty": 1,
+     "note": "Top-right room"
+    },
+    {
+     "t": "item",
+     "item": "EJECTBUTTON",
+     "qty": 1,
+     "note": "Southeast ledge"
+    },
+    {
+     "t": "label",
+     "text": "Azalea Town"
+    },
+    {
+     "t": "item",
+     "item": "KINGSROCK",
+     "qty": 1,
+     "note": "Island in the bay"
+    },
+    {
+     "t": "label",
+     "text": "Slowpoke Well"
+    },
+    {
+     "t": "item",
+     "item": "EJECTPACK",
+     "qty": 1,
+     "note": "Lower floor, across the pool"
+    },
+    {
+     "t": "label",
+     "text": "Slowpoke Well B2F"
+    },
+    {
+     "t": "item",
+     "item": "SLOWBRONITE",
+     "qty": 1,
+     "note": "Left room"
+    },
+    {
+     "t": "item",
+     "item": "TOXICORB",
+     "qty": 1,
+     "note": "Right room"
+    },
+    {
+     "t": "label",
+     "text": "Route 34"
+    },
+    {
+     "t": "item",
+     "item": "SHINYSTONE",
+     "qty": 1,
+     "note": "Grove south of the beach"
+    },
+    {
+     "t": "label",
+     "text": "Route 35"
+    },
+    {
+     "t": "item",
+     "item": "AIRBALLOON",
+     "qty": 1,
+     "note": "Pond island"
+    },
+    {
+     "t": "label",
+     "text": "Viridian City"
+    },
+    {
+     "t": "item",
+     "item": "RAZORCLAW",
+     "qty": 1,
+     "note": "Hidden, in the pond"
+    },
+    {
+     "t": "label",
+     "text": "Route 24"
+    },
+    {
+     "t": "item",
+     "item": "RAZORFANG",
+     "qty": 1,
+     "note": "Hidden, in the river"
+    }
+   ]
   },
   "9": {
    "trainers": [],
