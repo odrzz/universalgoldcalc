@@ -246,3 +246,10 @@ h3 { margin:16px 0 6px; font-size:14px; color:var(--acc); border-bottom:1px soli
 .fhow th { text-align:left; vertical-align:top; padding:8px 14px 8px 0; white-space:nowrap; color:var(--acc); }
 .fhow td { padding:8px 0; line-height:1.5; border-bottom:1px solid var(--line); } .fhow th { border-bottom:1px solid var(--line); }
 .fess { display:flex; gap:18px; flex-wrap:wrap; margin:4px 0 2px; }
+
+/* AI tab: the Battle AI guide embedded from Google Docs */
+#aiview { padding:10px 14px 14px; }
+.aibar { display:flex; justify-content:space-between; align-items:center; margin:0 0 8px; color:var(--dim); font-size:13px; }
+.aibar a { color:inherit; }
+.aidoc { width:100%; height:calc(100vh - 170px); min-height:480px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+body.aimode #detail { display:none; }

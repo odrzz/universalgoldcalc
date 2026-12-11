@@ -198,6 +198,7 @@ function setTab(t) {
   tab = t;
   $$('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
   $$('[data-pane]').forEach((x) => x.classList.toggle('hidden', x.dataset.pane !== t));
+  document.body.classList.toggle('aimode', t === 'ai');
   renderList();
   $('#detail').style.top = $('.top').offsetHeight + 'px';
 }
@@ -370,7 +371,17 @@ function renderForms() {
   ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('') + '</tbody></table></div>';
   $('#formsview').innerHTML = h;
 }
-const RENDER = { pokemon: renderPokemon, move: renderMoves, ability: renderAbilities, item: renderItems, split: renderSplit, forms: renderForms };
+// ---- AI tab: the Battle AI guide (Google Doc, shared to anyone with the link) shown inside the dex
+const AI_DOC_ID = '1tVkug1MfgR9ixXgKNcdMCjm58iq4fgzGu0h56hAYD0Q';
+function renderAI() {
+  $('#count').textContent = 'How the Battle AI thinks';
+  if ($('#aiview').dataset.loaded) return;
+  $('#aiview').dataset.loaded = '1';
+  $('#aiview').innerHTML = '<div class="aibar"><span>Universal Gold Battle AI guide</span>' +
+    `<a href="https://docs.google.com/document/d/${AI_DOC_ID}/edit?usp=sharing" target="_blank" rel="noopener">Open in Google Docs ↗</a></div>` +
+    `<iframe class="aidoc" src="https://docs.google.com/document/d/${AI_DOC_ID}/preview" title="Battle AI guide" loading="lazy"></iframe>`;
+}
+const RENDER = { pokemon: renderPokemon, move: renderMoves, ability: renderAbilities, item: renderItems, split: renderSplit, forms: renderForms, ai: renderAI };
 const TABLE = { pokemon: '#list', move: '#list-move', ability: '#list-ability', item: '#list-item' };
 const renderList = () => RENDER[tab]();
 
@@ -1183,7 +1194,7 @@ function select(e) {
   splitEdit = null;
   if (editing && selected !== e) editing = false;
   selected = e;
-  if (tab !== e.kind && tab !== 'split' && tab !== 'forms') setTab(e.kind);
+  if (tab !== e.kind && tab !== 'split' && tab !== 'forms' && tab !== 'ai') setTab(e.kind);
   $$(`${TABLE[e.kind]} tbody tr`).forEach((tr) => tr.classList.toggle('sel', tr.dataset.sec === e.sec));
   showDetail();
   $('#detail').scrollTop = 0;
@@ -1583,16 +1594,17 @@ $('#mcopy').onclick = async () => {
 // ---------------- start ----------------
 function fromHash() {
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h === 'forms') return 'forms';
+  if (h === 'forms' || h === 'ai') return h;
   const sp = h.match(/^split:(\d+)$/);
   if (sp) { $('#ss').value = sp[1]; return 'split'; }
   const m = h.match(/^(move|ability|item):(.+)$/);
   return m ? BY[m[1]][m[2]] : BY.pokemon[h];
 }
 const start = fromHash();
-setTab(start === 'split' || start === 'forms' ? start : start ? start.kind : 'pokemon');
-if (start && start !== 'split' && start !== 'forms') select(start);
-window.addEventListener('hashchange', () => { const e = fromHash(); if (e === 'split' || e === 'forms') setTab(e); else if (e && selected !== e) select(e); });
+const PAGE_TABS = ['split', 'forms', 'ai'];
+setTab(PAGE_TABS.includes(start) ? start : start ? start.kind : 'pokemon');
+if (start && !PAGE_TABS.includes(start)) select(start);
+window.addEventListener('hashchange', () => { const e = fromHash(); if (PAGE_TABS.includes(e)) setTab(e); else if (e && selected !== e) select(e); });
 $('#formsview').addEventListener('click', (ev) => { const a = ev.target.closest('[data-go]'); if (!a) return; ev.preventDefault(); go(a.dataset.go); });
 window.addEventListener('resize', () => { $('#detail').style.top = $('.top').offsetHeight + 'px'; });
 })();
