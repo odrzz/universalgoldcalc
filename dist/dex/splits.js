@@ -1816,9 +1816,142 @@ window.UGSPLITS = {
    ]
   },
   "8": {
-   "trainers": [],
-   "encounters": [],
-   "items": []
+   "trainers": [
+    {
+     "t": "label",
+     "text": "Route 7"
+    },
+    {
+     "t": "trainer",
+     "sec": "PSYCHIC_F,Selene"
+    },
+    {
+     "t": "trainer",
+     "sec": "COOLTRAINER_M,Grant"
+    },
+    {
+     "t": "label",
+     "text": "Celadon Dept. Store"
+    },
+    {
+     "t": "trainer",
+     "sec": "TEAMROCKET_M,Gus"
+    },
+    {
+     "t": "trainer",
+     "sec": "TEAMROCKET_F,Vera"
+    },
+    {
+     "t": "trainer",
+     "sec": "TEAMROCKET_M,Hugo"
+    },
+    {
+     "t": "trainer",
+     "sec": "ROCKETADMIN_Archer,Archer"
+    },
+    {
+     "t": "label",
+     "text": "Celadon City Gym"
+    },
+    {
+     "t": "trainer",
+     "sec": "AROMALADY,Ivy"
+    },
+    {
+     "t": "trainer",
+     "sec": "BEAUTY,Rosalind"
+    },
+    {
+     "t": "trainer",
+     "sec": "LEADER_Erika,Erika"
+    }
+   ],
+   "encounters": [
+    {
+     "t": "enc",
+     "key": "24,0"
+    },
+    {
+     "t": "enc",
+     "key": "37,0"
+    },
+    {
+     "t": "enc",
+     "key": "new-split8-celadon"
+    }
+   ],
+   "items": [
+    {
+     "t": "label",
+     "text": "Route 7"
+    },
+    {
+     "t": "item",
+     "item": "ASSAULTVEST",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "item",
+     "item": "TM129",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Celadon City"
+    },
+    {
+     "t": "item",
+     "item": "AIRBALLOON",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "item",
+     "item": "TM088",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Celadon Dept. Store"
+    },
+    {
+     "t": "item",
+     "item": "WEAKNESSPOLICY",
+     "qty": 1,
+     "note": "Dropped by Archer"
+    },
+    {
+     "t": "label",
+     "text": "Celadon Dept. Store reopens after Archer: 2F berries + evolution items, 3F TMs + Gems (one each), 4F Plates + Memories (one each)"
+    },
+    {
+     "t": "label",
+     "text": "Celadon Dept. Store 4F - Mega Guru (after Archer): pick one Mega Stone (Mega up to 630 BST) for a Pokémon you own"
+    },
+    {
+     "t": "label",
+     "text": "Celadon Gym"
+    },
+    {
+     "t": "item",
+     "item": "TM119",
+     "qty": 1,
+     "note": "From Erika"
+    },
+    {
+     "t": "label",
+     "text": "Route 16"
+    },
+    {
+     "t": "item",
+     "item": "TM133",
+     "qty": 1,
+     "note": ""
+    }
+   ]
   },
   "9": {
    "trainers": [],
@@ -2016,6 +2149,26 @@ window.UGSPLITS = {
         "RIFT",
         42,
         42
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "new-split8-celadon": {
+   "name": "Celadon City",
+   "map": 4,
+   "model": {
+    "methods": [
+     {
+      "method": "Land",
+      "density": 21,
+      "rows": [
+       [
+        10,
+        "RIFT",
+        54,
+        54
        ]
       ]
      }
