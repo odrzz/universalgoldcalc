@@ -355,9 +355,9 @@ export function calculateSMSSSV(
     typeEffectiveness = 1;
   }
 
-  // Universal Gold passives: a Stellar defender takes every hit neutrally, and a Nova attacker's
+  // Universal Gold passives: a Stellar defender takes super-effective hits neutrally (resistances stay), and a Nova attacker's
   // moves are never resisted (type immunities still apply to both)
-  if (typeEffectiveness > 0 && typeEffectiveness !== 1 && defender.passive() === 'stellar') {
+  if (typeEffectiveness > 1 && defender.passive() === 'stellar') {
     typeEffectiveness = 1;
     desc.defenderForm = 'Stellar';
   }

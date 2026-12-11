@@ -326,7 +326,7 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     if (typeEffectiveness === 0 && move.named('Thousand Arrows')) {
         typeEffectiveness = 1;
     }
-    if (typeEffectiveness > 0 && typeEffectiveness !== 1 && defender.passive() === 'stellar') {
+    if (typeEffectiveness > 1 && defender.passive() === 'stellar') {
         typeEffectiveness = 1;
         desc.defenderForm = 'Stellar';
     }

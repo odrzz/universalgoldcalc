@@ -2256,7 +2256,7 @@ function ugFormIconSrc(form, name) {
 }
 var UG_FORM_PASSIVE = {
 	"Universal": "can't have its stats lowered by foes; ignores their boosts",
-	"Stellar": "every hit it takes is neutral",
+	"Stellar": "super-effective hits on it are neutral",
 	"Nova": "its moves are never resisted",
 	"Solar": "moves first in its priority bracket"
 };

@@ -339,7 +339,7 @@ function renderForms() {
     'UNIVERSALORB', 'Gravity Well',
     'Gravity pulls everything down: <b>every Pokémon is grounded</b> (Flying types and Levitate get hit by Ground moves and hazards) and <b>no move can miss</b>.');
   h += card('stellar', 'Stellar', 'Defensive', 'Brilliant crystal, as tough as it is beautiful.',
-    '<b>Every hit it takes is neutral:</b> super-effective and not-very-effective hits both do normal damage. Type immunities still work.',
+    '<b>Super-effective hits do normal damage</b> against it. Its resistances and type immunities still work.',
     'STELLARORB', 'Crystal Lock + Aurora',
     `<b>No stat stage can change</b> (setup moves, Intimidate and stat drops all fail), and <b>every Pokémon heals 1/${n('AURORA_HEAL_DIV', 16)} of its max HP</b> at the end of each turn.`);
   h += card('nova', 'Nova', 'Offensive', 'A burst of uncontained energy.',
