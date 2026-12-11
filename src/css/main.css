@@ -817,3 +817,35 @@ table.field {
     margin-top: 22px;
     margin-right: 41px;
 }
+/* Universal Gold: the "Universal Gold Dex" button next to the title */
+.ug-dex-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    position: relative;
+    top: -7px;
+    margin: 0 14px 0 4px;
+    padding: 6px 12px 6px 9px;
+    border-radius: 999px;
+    border: 1px solid #b8922c;
+    background: linear-gradient(180deg, #f1d77a 0%, #d6b24a 55%, #b8922c 100%);
+    color: #2a2008 !important;
+    font-weight: bold;
+    font-size: 0.95em;
+    letter-spacing: 0.02em;
+    text-decoration: none !important;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.45) inset, 0 2px 6px rgba(0,0,0,0.35);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    vertical-align: middle;
+}
+.ug-dex-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.07);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset, 0 4px 12px rgba(214,178,74,0.45);
+}
+.ug-dex-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.4) inset; }
+.ug-dex-btn:focus-visible { outline: 2px solid #8cf; outline-offset: 2px; }
+.ug-dex-btn svg { width: 17px; height: 17px; fill: none; stroke: #2a2008; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ug-dex-btn .ug-dex-ico circle:last-child { fill: #fff6d6; }
+.ug-dex-btn .ug-dex-arrow { width: 14px; height: 14px; margin-left: -2px; transition: transform 0.12s ease; }
+.ug-dex-btn:hover .ug-dex-arrow { transform: translateX(2px); }
