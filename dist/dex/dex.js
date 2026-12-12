@@ -348,7 +348,7 @@ function renderForms() {
   h += card('nova', 'Nova', 'Offensive', 'A burst of uncontained energy.',
     '<b>Its moves are never resisted:</b> not-very-effective hits do normal damage. Type immunities still stop them.',
     'NOVAORB', 'Event Horizon',
-    '<b>Nobody but a Nova can switch out</b> (Ghost types and Shed Shell included), and Roar, Dragon Tail, Red Card and Eject Button can\'t drag anyone out. <b>Pivot moves still work:</b> U-turn, Volt Switch, Flip Turn, Parting Shot, Teleport, Baton Pass, Chilly Reception and Shed Tail get their user out.');
+    `<b>Anything but a Nova that switches in loses 1/${n('HORIZON_TOLL_DIV', 8)} of its max HP</b>, like an entry hazard nothing avoids (Heavy-Duty Boots and Magic Guard don\'t stop it). Switching out is free, and nobody is trapped. Pokémon sent out at the start of a battle don\'t take it.`);
   h += card('solar', 'Solar', 'Tempo', 'White-hot heat rolling in waves.',
     '<b>It moves first among moves of the same priority</b>, whatever its Speed (Trick Room included). Priority moves still go before it; two Solar Pokémon go by Speed.',
     'SOLARORB', 'Scorched',
