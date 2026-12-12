@@ -253,3 +253,7 @@ h3 { margin:16px 0 6px; font-size:14px; color:var(--acc); border-bottom:1px soli
 .aibar a { color:inherit; }
 .aidoc { width:100%; height:calc(100vh - 170px); min-height:480px; border:1px solid var(--line); border-radius:8px; background:#fff; }
 body.aimode #detail { display:none; }
+
+/* UG mark column in the lists (lined up instead of trailing the name) */
+.dl th.ugc, .dl td.ugc { width:30px; padding-left:2px; padding-right:2px; text-align:center; }
+.dl td.ugc .cbadge { margin-left:0; }

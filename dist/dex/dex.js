@@ -213,6 +213,9 @@ function sortRows(kind, rows, val) {
   });
 }
 const badge = (e) => (isEdited(e) || notesEdited(e) ? '<span class="badge">EDITED</span>' : '') + (isCustom(e) ? '<span class="cbadge" title="Changed or added in Universal Gold">UG</span>' : '');
+// List rows: EDITED stays next to the name, the UG mark gets its own column so they all line up
+const edBadge = (e) => (isEdited(e) || notesEdited(e) ? '<span class="badge">EDITED</span>' : '');
+const ugCell = (e) => `<td class="ugc">${isCustom(e) ? '<span class="cbadge" title="Changed or added in Universal Gold">UG</span>' : ''}</td>`;
 const selCls = (e) => (selected === e ? ' class="sel"' : '');
 
 function learns(e, mv) {
@@ -240,7 +243,7 @@ function renderPokemon() {
     const s = stats(e), ty = list(eff(e, 'Types'));
     const ab1 = list(eff(e, 'Abilities')).map(abilName).join(' / '), hab = list(eff(e, 'HiddenAbilities')).map(abilName).join(' / ');
     return `<tr data-sec="${esc(e.sec)}"${selCls(e)}><td>${icon(e)}</td>` +
-      `<td class="nm">${esc(displayName(e))}${badge(e)}<small>${esc(e.sec)}</small></td>` +
+      `<td class="nm">${esc(displayName(e))}${edBadge(e)}<small>${esc(e.sec)}</small></td>${ugCell(e)}` +
       `<td>${ty.map(typePill).join('')}</td><td class="ab">${esc(ab1)}${hab ? ` <small>${esc(hab)}</small>` : ''}</td>` +
       `<td class="num">${s.hp}</td><td class="num">${s.atk}</td><td class="num">${s.def}</td><td class="num">${s.spa}</td>` +
       `<td class="num">${s.spd}</td><td class="num">${s.spe}</td><td class="num bst">${s.bst}</td></tr>`;
@@ -262,7 +265,7 @@ function renderMoves() {
   $('#count').textContent = `${rows.length} moves`;
   $('#list-move tbody').innerHTML = rows.map((r) => {
     const pw = +(own(r, 'Power') || 0), ac = +(own(r, 'Accuracy') || 0), pr = +(own(r, 'Priority') || 0);
-    return `<tr data-sec="${esc(r.sec)}"${selCls(r)}><td class="nm">${esc(displayName(r))}${badge(r)}<small>${esc(r.sec)}</small></td>` +
+    return `<tr data-sec="${esc(r.sec)}"${selCls(r)}><td class="nm">${esc(displayName(r))}${edBadge(r)}<small>${esc(r.sec)}</small></td>${ugCell(r)}` +
       `<td>${own(r, 'Type') ? typePill(own(r, 'Type')) : ''}</td><td>${catPill(own(r, 'Category'))}</td>` +
       `<td class="num">${pw > 1 ? pw : pw === 1 ? 'Var' : '—'}</td><td class="num">${ac || '—'}</td><td class="num">${esc(own(r, 'TotalPP') || '')}</td>` +
       `<td class="num">${pr ? (pr > 0 ? '+' + pr : pr) : ''}</td><td class="desc">${esc(own(r, 'Description') || '')}</td></tr>`;
@@ -281,7 +284,7 @@ function renderAbilities() {
   sortRows('ability', rows, (r, k) => (k === 'name' ? displayName(r).toLowerCase() : cnt(r)));
   $('#count').textContent = `${rows.length} abilities`;
   $('#list-ability tbody').innerHTML = rows.map((r) =>
-    `<tr data-sec="${esc(r.sec)}"${selCls(r)}><td class="nm">${esc(displayName(r))}${badge(r)}<small>${esc(r.sec)}</small></td>` +
+    `<tr data-sec="${esc(r.sec)}"${selCls(r)}><td class="nm">${esc(displayName(r))}${edBadge(r)}<small>${esc(r.sec)}</small></td>${ugCell(r)}` +
     `<td class="desc">${esc(own(r, 'Description') || '')}</td><td class="num">${cnt(r) || '—'}</td></tr>`).join('');
 }
 function renderItems() {
@@ -302,8 +305,8 @@ function renderItems() {
   $('#count').textContent = `${rows.length} items`;
   $('#list-item tbody').innerHTML = rows.map((r) => {
     const m = own(r, 'Move');
-    return `<tr data-sec="${esc(r.sec)}"${selCls(r)}><td>${itemIcon(r)}</td><td class="nm">${esc(displayName(r))}${badge(r)}` +
-      `${m ? ` <span class="teach">${esc(moveName(m))}</span>` : ''}<small>${esc(r.sec)}</small></td>` +
+    return `<tr data-sec="${esc(r.sec)}"${selCls(r)}><td>${itemIcon(r)}</td><td class="nm">${esc(displayName(r))}${edBadge(r)}` +
+      `${m ? ` <span class="teach">${esc(moveName(m))}</span>` : ''}<small>${esc(r.sec)}</small></td>${ugCell(r)}` +
       `<td>${esc(POCKETS[own(r, 'Pocket')] || own(r, 'Pocket') || '')}</td><td class="num">${+(own(r, 'Price') || 0) || '—'}</td>` +
       `<td class="desc">${esc(own(r, 'Description') || '')}</td></tr>`;
   }).join('');
