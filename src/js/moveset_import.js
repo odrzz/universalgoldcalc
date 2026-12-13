@@ -283,8 +283,8 @@ function addToDex(poke) {
 }
 
 // Universal Gold: Mega sets (Mega, Gigantamax and Primal forms) are kept in Box 2, and follow their
-// regular form: importing the regular Pokemon again copies its level, nature, moves, IVs and EVs onto
-// the Mega's sets. The Mega keeps its own ability, item and Form.
+// regular form: importing the regular Pokemon again copies its level, nature, moves, IVs, EVs and rare
+// Form onto the Mega's sets. The Mega keeps its own ability and item.
 function ugIsMega(name) {
 	return /-(Mega|Gmax|Primal)(\b|-)/.test(name);
 }
@@ -303,6 +303,8 @@ function ugSyncMegas(customsets, baseName, baseSet) {
 			mega.moves = baseSet.moves;
 			mega.ivs = baseSet.ivs;
 			mega.evs = baseSet.evs;
+			// the rare Form belongs to the Pokemon itself, so the Mega has the same one
+			if (baseSet.rareForm) mega.rareForm = baseSet.rareForm; else delete mega.rareForm;
 		}
 	}
 }
