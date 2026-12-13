@@ -445,8 +445,10 @@ const NATURES = ['HARDY','LONELY','BRAVE','ADAMANT','NAUGHTY','BOLD','DOCILE','R
 const TRBY = {}; TR.forEach((t) => { TRBY[t.sec] = t; });
 const ENCKEY = (e) => `${e.map},${e.version}`;
 const ENCBY = {}; ENC.forEach((e) => { ENCBY[ENCKEY(e)] = e; });
-const SPLIT_KEYS = Array.from({ length: CAPS.length }, (_, i) => String(i + 1)).concat([String(CAPS.length + 1), '0']);
-const splitName = (n) => (n === '0' ? 'Not in a split yet' : +n > CAPS.length ? 'Elite Four & Champion' : `Split ${n}`);
+const SPLIT_KEYS = Array.from({ length: CAPS.length }, (_, i) => String(i + 1)).concat(['0']);
+// 18 splits: 1-16 = gyms, 17 = Victory Road, 18 = Elite Four & Champion (Red)
+const SPLIT_EXTRA = { 17: 'Victory Road', 18: 'Elite Four & Champion' };
+const splitName = (n) => (n === '0' ? 'Not in a split yet' : SPLIT_EXTRA[+n] ? `Split ${n}: ${SPLIT_EXTRA[+n]}` : `Split ${n}`);
 function modelFromFields(fields) {
   const m = { head: [], mons: [] };
   for (const [k, v] of fields || []) {

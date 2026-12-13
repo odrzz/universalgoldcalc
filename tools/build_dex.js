@@ -103,7 +103,7 @@ function copyIfChanged(src, dst) {
 
 // ================= Splits: trainers, wild encounters and items found on maps =================
 // Level caps (same list as the Customizable Level Caps plugin); a split = everything up to and including its gym leader.
-const LEVEL_CAPS = [14, 20, 26, 32, 38, 44, 50, 56, 67, 72, 77, 82, 87, 92, 96, 100];
+const LEVEL_CAPS = [14, 20, 26, 32, 38, 44, 50, 56, 62, 68, 72, 76, 80, 84, 88, 92, 96, 100];
 const splitOfLevel = (lv) => { const i = LEVEL_CAPS.findIndex((c) => lv <= c); return i < 0 ? LEVEL_CAPS.length : i + 1; };
 
 // ---- map names: map_metadata Name, else the [###] # comment, else MapInfos
@@ -144,7 +144,7 @@ for (const f of pbsFiles('trainers')) for (const s of readSections(f)) {
   }
   trainers.push(t);
 }
-// Split n ends with the n-th gym leader battle (Elite Four / Champion afterwards = split 17)
+// Split n ends with the n-th gym leader battle (after the 16th leader: split 17 Victory Road, then 18 Elite Four / Champion)
 let splitNo = 1;
 for (const t of trainers) {
   t.split = splitNo;

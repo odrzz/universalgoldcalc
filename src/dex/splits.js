@@ -2158,6 +2158,11 @@ window.UGSPLITS = {
    "trainers": [],
    "encounters": [],
    "items": []
+  },
+  "18": {
+   "trainers": [],
+   "encounters": [],
+   "items": []
   }
  },
  "customTrainers": {},
@@ -2348,8 +2353,8 @@ window.UGSPLITS = {
        [
         10,
         "RIFT",
-        65,
-        65
+        60,
+        60
        ]
       ]
      }
