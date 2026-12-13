@@ -1960,9 +1960,164 @@ window.UGSPLITS = {
    ]
   },
   "9": {
-   "trainers": [],
-   "encounters": [],
-   "items": []
+   "trainers": [
+    {
+     "t": "label",
+     "text": "Route 48"
+    },
+    {
+     "t": "trainer",
+     "sec": "TEAMROCKET_M,Rex"
+    },
+    {
+     "t": "label",
+     "text": "Route 47"
+    },
+    {
+     "t": "trainer",
+     "sec": "TEAMROCKET_F,Kira"
+    },
+    {
+     "t": "trainer",
+     "sec": "TEAMROCKET_M,Boris"
+    },
+    {
+     "t": "trainer",
+     "sec": "TEAMROCKET_F,Sable"
+    },
+    {
+     "t": "trainer",
+     "sec": "ROCKETADMIN_Petrel,Petrel,2"
+    },
+    {
+     "t": "label",
+     "text": "Cliff Edge Gate"
+    },
+    {
+     "t": "trainer",
+     "sec": "ROCKETADMIN_Proton,Proton,1"
+    },
+    {
+     "t": "label",
+     "text": "Cianwood City"
+    },
+    {
+     "t": "trainer",
+     "sec": "RIVAL1,Silver,2"
+    },
+    {
+     "t": "label",
+     "text": "Cianwood City Gym"
+    },
+    {
+     "t": "trainer",
+     "sec": "BLACKBELT,Kenta"
+    },
+    {
+     "t": "trainer",
+     "sec": "CRUSHGIRL,Mika"
+    },
+    {
+     "t": "trainer",
+     "sec": "LEADER_Chuck,Chuck"
+    },
+    {
+     "t": "label",
+     "text": "Cianwood City - dock (after Chuck)"
+    },
+    {
+     "t": "trainer",
+     "sec": "BOSSRIFT,route41"
+    }
+   ],
+   "encounters": [
+    {
+     "t": "enc",
+     "key": "new-split9-garden"
+    },
+    {
+     "t": "enc",
+     "key": "142,0"
+    },
+    {
+     "t": "enc",
+     "key": "86,0"
+    }
+   ],
+   "items": [
+    {
+     "t": "label",
+     "text": "Celadon City - after Erika, a rift outside the Gym sends you to the Peaceful Garden"
+    },
+    {
+     "t": "label",
+     "text": "Route 48"
+    },
+    {
+     "t": "item",
+     "item": "POWERHERB",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Route 47"
+    },
+    {
+     "t": "item",
+     "item": "SAFETYGOGGLES",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "item",
+     "item": "TM018",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Cliff Edge Gate"
+    },
+    {
+     "t": "item",
+     "item": "PUNCHINGGLOVE",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Cianwood City"
+    },
+    {
+     "t": "item",
+     "item": "SECRETPOTION",
+     "qty": 1,
+     "note": "Dropped by Silver - for Jasmine's Ampharos"
+    },
+    {
+     "t": "item",
+     "item": "HM04",
+     "qty": 1,
+     "note": "From Chuck's wife (house next to the Gym)"
+    },
+    {
+     "t": "item",
+     "item": "CHOICEBAND",
+     "qty": 1,
+     "note": "From the strongman (top house by the grass)"
+    },
+    {
+     "t": "label",
+     "text": "Cianwood Gym"
+    },
+    {
+     "t": "item",
+     "item": "TM167",
+     "qty": 1,
+     "note": "From Chuck"
+    }
+   ]
   },
   "10": {
    "trainers": [],
@@ -2175,6 +2330,26 @@ window.UGSPLITS = {
         "RIFT",
         54,
         54
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "new-split9-garden": {
+   "name": "Peaceful Garden",
+   "map": 143,
+   "model": {
+    "methods": [
+     {
+      "method": "Land",
+      "density": 21,
+      "rows": [
+       [
+        10,
+        "RIFT",
+        65,
+        65
        ]
       ]
      }
