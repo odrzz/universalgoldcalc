@@ -318,13 +318,12 @@ function renderForms() {
   const pct = (x) => Math.round(Math.abs(x) * 100) + '%';
   const odds = (k, d) => `1 in ${n(k, d).toLocaleString()}`;
   const charm = (k, d) => { const r = 1 + n('CHARM_EXTRA_ROLLS', 2); return `1 in ${Math.round(n(k, d) / r).toLocaleString()}`; };
-  const orb = (id) => itemLink(id);
   const fimg = (f, sp) => `<img class="fic" src="forms/${f}_${sp}.png" alt="${f}" loading="lazy">`;
   const normal = (sp) => (BY.pokemon[sp] ? icon(BY.pokemon[sp], true) : '');
   $('#count').textContent = 'Universal Gold forms';
   let h = '<div class="formsp">';
   h += '<p class="lead">Any Pokémon can turn up in one of Universal Gold\'s rare rift forms. <b>Full forms</b> (Universal, Stellar, Nova, Solar) recolor the whole Pokémon ' +
-    'and each has a <b>passive</b> that\'s always on, no item needed. Holding its form\'s Orb also opens that form\'s <b>dimension</b> when it comes out in battle. ' +
+    'and each has a <b>passive</b> that\'s always on, no item needed. ' +
     'Full forms are only found in rifts. <b>Partial forms</b> only recolor some parts and are just for looks.</p>';
   const FORMS = ['Universal', 'Stellar', 'Nova', 'Solar'];
   if (F.examples.length) {
@@ -332,34 +331,23 @@ function renderForms() {
       F.examples.map((x) => `<tr><td>${BY.pokemon[x.sp] ? link('pokemon', x.sp, displayName(BY.pokemon[x.sp])) : esc(x.sp)}</td><td>${normal(x.sp)}</td>` +
         FORMS.map((f) => `<td>${x.forms.includes(f) ? fimg(f, x.sp) : ''}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
   }
-  const card = (cls, name, role, look, passive, orbId, dimName, dim) => `<div class="fcard ${cls}"><div class="fhead"><h3>${name}</h3><span class="frole">${role}</span></div>` +
-    `<p class="flook">${look}</p><div class="fpass">Passive (always on)</div><p>${passive}</p>` +
-    `<div class="fdim">Dimension: ${dimName}</div><p>${dim}</p><div class="forb">Opened by: ${orb(orbId)}</div></div>`;
+  // 2026-12-13: Orbs and dimensions were removed from the game, so the cards only show the passive
+  const card = (cls, name, role, look, passive) => `<div class="fcard ${cls}"><div class="fhead"><h3>${name}</h3><span class="frole">${role}</span></div>` +
+    `<p class="flook">${look}</p><div class="fpass">Passive (always on)</div><p>${passive}</p></div>`;
   h += '<div class="fcards">';
   h += card('universal', 'Universal', 'Steady', 'A churning galaxy alive with stars.',
     '<b>Its stats can\'t be lowered</b> by anything except its own moves (Intimidate, Sticky Web and stat-lowering moves all fail; Close Combat still lowers its own). ' +
-      'It also <b>ignores opponents\' stat boosts</b> (Attack, Defense, evasion...) when it attacks or is attacked.',
-    'UNIVERSALORB', 'Gravity Well',
-    'Gravity pulls everything down: <b>every Pokémon is grounded</b> (Flying types and Levitate get hit by Ground moves and hazards) and <b>no move can miss</b>.');
+      'It also <b>ignores opponents\' stat boosts</b> (Attack, Defense, evasion...) when it attacks or is attacked.');
   h += card('stellar', 'Stellar', 'Defensive', 'Brilliant crystal, as tough as it is beautiful.',
-    '<b>Super-effective hits do normal damage</b> against it. Its resistances and type immunities still work.',
-    'STELLARORB', 'Crystal Lock + Aurora',
-    `<b>No stat stage can change</b> (setup moves, Intimidate and stat drops all fail), and <b>every Pokémon heals 1/${n('AURORA_HEAL_DIV', 16)} of its max HP</b> at the end of each turn.`);
+    '<b>Super-effective hits do normal damage</b> against it. Its resistances and type immunities still work.');
   h += card('nova', 'Nova', 'Offensive', 'A burst of uncontained energy.',
-    '<b>Its moves are never resisted:</b> not-very-effective hits do normal damage. Type immunities still stop them.',
-    'NOVAORB', 'Event Horizon',
-    `<b>Anything but a Nova that switches in loses 1/${n('HORIZON_TOLL_DIV', 8)} of its max HP</b>, like an entry hazard nothing avoids (Heavy-Duty Boots and Magic Guard don\'t stop it). Switching out is free, and nobody is trapped. Pokémon sent out at the start of a battle don\'t take it.`);
+    '<b>Its moves are never resisted:</b> not-very-effective hits do normal damage. Type immunities still stop them.');
   h += card('solar', 'Solar', 'Tempo', 'White-hot heat rolling in waves.',
-    '<b>It moves first among moves of the same priority</b>, whatever its Speed (Trick Room included). Priority moves still go before it; two Solar Pokémon go by Speed.',
-    'SOLARORB', 'Scorched',
-    `<b>Priority moves fail against opponents</b> (Protect and other moves a Pokémon uses on itself still work), and <b>all healing is cut to ${pct(n('SCORCHED_HEAL_MULT', 0.5))}</b>.`);
+    '<b>It moves first among moves of the same priority</b>, whatever its Speed (Trick Room included). Priority moves still go before it; two Solar Pokémon go by Speed.');
   h += '</div>';
-  h += '<div class="fnote"><b>How dimensions work:</b> a full form holding its own Orb opens its dimension automatically when it comes out. Each side can open one per battle. ' +
-    'A newer dimension replaces the older one (if both open on the same turn, the slower Pokémon\'s wins). It fades while its Pokémon is on the bench, comes back when it returns, ' +
-    'and collapses for good when that Pokémon faints. Rift bosses never open dimensions. The Orb does nothing for partials or other Pokémon, and Mega Evolutions can\'t hold one (they hold their Mega Stone).</div>';
   h += '<div class="fcard partial"><div class="fhead"><h3>Partial forms</h3><span class="frole">Looks only</span></div>' +
     '<p class="flook">Partial Universal, Partial Stellar, Partial Nova and Partial Solar paint only some parts of the Pokémon (a mane, wings, a shell) in that form\'s colors. ' +
-    'The rest keeps its normal or shiny colors. They have <b>no passive</b>, and Orbs don\'t work on them.</p>' +
+    'The rest keeps its normal or shiny colors. They have <b>no passive</b>.</p>' +
     (F.partials && F.partials.length ? '<div class="fparts">' + F.partials.map((p) => `<span class="fpart"><span class="ic big"><img src="forms/${esc(p.file)}" alt=""></span>${esc(p.label)}<small>${esc(BY.pokemon[p.sp] ? displayName(BY.pokemon[p.sp]) : p.sp)}</small></span>`).join('') + '</div>' : '') +
     '<p class="flook"><b>Essences</b> turn one of your Pokémon into that partial form. They drop after rift battles and can\'t be used on a full-form Pokémon.</p>' +
     `<div class="fess">${itemLink('UNIVERSALESSENCE')} ${itemLink('STELLARESSENCE')} ${itemLink('NOVAESSENCE')} ${itemLink('SOLARESSENCE')}</div></div>`;
@@ -369,8 +357,7 @@ function renderForms() {
     ['Rifts', `Crackling tears in space on some routes. Each holds a full Universal, Stellar, Nova or Solar Pokémon at the level cap minus ${n('RIFT_LEVELS_UNDER', 2)}. ` +
       'Stepping in uses up that route\'s encounter, and what\'s inside is decided the first time you enter, so it can\'t be rerolled. Every rift battle you don\'t lose drops a random Essence.'],
     ['Rift bosses', 'Huge rifts crackling with lightning that block the way. The boss inside can\'t be caught or run from. Beat it to clear the path and get an Essence. See the Splits tab for each boss.'],
-    ['Trainers', `Their Pokémon can randomly be partial forms (${odds('TRAINER_FORM_ODDS', 250)} each). Full forms only appear on certain trainers, with their Orb.`],
-    ['Orbs', 'Orbs are handed out at different points during the game.'],
+    ['Trainers', `Their Pokémon can randomly be partial forms (${odds('TRAINER_FORM_ODDS', 250)} each). Full forms only appear on certain trainers.`],
   ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('') + '</tbody></table></div>';
   $('#formsview').innerHTML = h;
 }
