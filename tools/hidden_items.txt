@@ -278,3 +278,9 @@ IRON
 CALCIUM
 ZINC
 CARBOS
+
+# Form Orbs (removed from the game 2026-12-13; kept as items)
+UNIVERSALORB
+STELLARORB
+NOVAORB
+SOLARORB

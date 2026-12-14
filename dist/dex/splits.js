@@ -1227,6 +1227,16 @@ window.UGSPLITS = {
      "item": "LEAFSTONE",
      "qty": 2,
      "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Bill's rift (reward, any rift)"
+    },
+    {
+     "t": "item",
+     "item": "ADRENALINEORB",
+     "qty": 1,
+     "note": "Bill, after his rift battle"
     }
    ]
   },
