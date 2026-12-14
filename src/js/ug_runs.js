@@ -138,11 +138,12 @@
 		return b;
 	}
 	function buildUI() {
-		var box = document.getElementById("trainer-mons");
+		// its own "Runs" box under Color Codes; falls back to the top of Team/Box
+		var box = document.getElementById("ug-runs-box") || document.getElementById("trainer-mons");
 		if (!box) return;
 		bar = document.createElement("div");
 		bar.id = "ug-runs";
-		bar.style.cssText = "display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;margin:2px 0 6px";
+		bar.style.cssText = "display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;margin:2px 0";
 		var label = document.createElement("label");
 		label.textContent = "Run:";
 		label.htmlFor = "ug-run-select";
@@ -164,7 +165,7 @@
 		bar.appendChild(button("Import", "Load a run from a backup file (added as a new run)", function () { file.click(); }));
 		bar.appendChild(file);
 		var legend = box.querySelector("legend");
-		if (legend && legend.nextSibling) box.insertBefore(bar, legend.nextSibling);
+		if (legend) box.insertBefore(bar, legend.nextSibling);   // right after the legend (appends if it's last)
 		else box.insertBefore(bar, box.firstChild);
 		render();
 	}
