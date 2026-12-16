@@ -1664,11 +1664,11 @@ window.UGSPLITS = {
     },
     {
      "t": "trainer",
-     "sec": "TWINS,Ann"
+     "sec": "LASS,Ann"
     },
     {
      "t": "trainer",
-     "sec": "TWINS,Anne"
+     "sec": "LASS,Anne"
     },
     {
      "t": "label",
