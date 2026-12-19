@@ -2180,10 +2180,6 @@ window.UGSPLITS = {
      "sec": "ROCKETADMIN_Archer,Archer,1"
     },
     {
-     "t": "label",
-     "text": "Route 10 (south)"
-    },
-    {
      "t": "trainer",
      "sec": "ENGINEER,Watts"
     },
@@ -2271,7 +2267,7 @@ window.UGSPLITS = {
      "t": "item",
      "item": "MIRRORHERB",
      "qty": 1,
-     "note": "South of Rock Tunnel"
+     "note": ""
     },
     {
      "t": "label",
@@ -2290,12 +2286,6 @@ window.UGSPLITS = {
      "note": "Needs Surf"
     },
     {
-     "t": "item",
-     "item": "BLUNDERPOLICY",
-     "qty": 1,
-     "note": "Needs Surf"
-    },
-    {
      "t": "label",
      "text": "Rock Tunnel"
     },
@@ -2304,6 +2294,12 @@ window.UGSPLITS = {
      "item": "ABILITYSHIELD",
      "qty": 1,
      "note": "1F"
+    },
+    {
+     "t": "item",
+     "item": "BLUNDERPOLICY",
+     "qty": 1,
+     "note": "1F, south part"
     },
     {
      "t": "item",
