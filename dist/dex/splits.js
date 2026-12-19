@@ -2134,9 +2134,194 @@ window.UGSPLITS = {
    ]
   },
   "10": {
-   "trainers": [],
-   "encounters": [],
-   "items": []
+   "trainers": [
+    {
+     "t": "label",
+     "text": "Route 9"
+    },
+    {
+     "t": "trainer",
+     "sec": "HIKER,Dwayne"
+    },
+    {
+     "t": "trainer",
+     "sec": "PICNICKER,Tia"
+    },
+    {
+     "t": "trainer",
+     "sec": "BIRDKEEPER,Dane"
+    },
+    {
+     "t": "label",
+     "text": "Rock Tunnel"
+    },
+    {
+     "t": "trainer",
+     "sec": "HIKER,Lenny"
+    },
+    {
+     "t": "trainer",
+     "sec": "POKEMANIAC,Ash"
+    },
+    {
+     "t": "trainer",
+     "sec": "ROCKETADMIN_Archer,Archer,1"
+    },
+    {
+     "t": "label",
+     "text": "Route 10 (south)"
+    },
+    {
+     "t": "trainer",
+     "sec": "ENGINEER,Watts"
+    },
+    {
+     "t": "label",
+     "text": "Lavender Town"
+    },
+    {
+     "t": "trainer",
+     "sec": "POKEMONTRAINER_Blue,Blue,3"
+    },
+    {
+     "t": "label",
+     "text": "Route 8"
+    },
+    {
+     "t": "trainer",
+     "sec": "GENTLEMAN,Arthur"
+    },
+    {
+     "t": "trainer",
+     "sec": "JUGGLER,Kip"
+    },
+    {
+     "t": "label",
+     "text": "Saffron City Gym"
+    },
+    {
+     "t": "trainer",
+     "sec": "PSYCHIC_M,Tyron"
+    },
+    {
+     "t": "trainer",
+     "sec": "PSYCHIC_F,Cassie"
+    },
+    {
+     "t": "trainer",
+     "sec": "LEADER_Sabrina,Sabrina"
+    }
+   ],
+   "encounters": [
+    {
+     "t": "enc",
+     "key": "26,0"
+    },
+    {
+     "t": "enc",
+     "key": "27,0"
+    },
+    {
+     "t": "enc",
+     "key": "new-split10-plant"
+    },
+    {
+     "t": "enc",
+     "key": "29,0"
+    }
+   ],
+   "items": [
+    {
+     "t": "label",
+     "text": "Cerulean City - the Rocket grunts on the east road are gone after Chuck"
+    },
+    {
+     "t": "label",
+     "text": "Route 9"
+    },
+    {
+     "t": "item",
+     "item": "SHELLBELL",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Route 10"
+    },
+    {
+     "t": "item",
+     "item": "MIRRORHERB",
+     "qty": 1,
+     "note": "South of Rock Tunnel"
+    },
+    {
+     "t": "label",
+     "text": "Power Plant"
+    },
+    {
+     "t": "item",
+     "item": "CELLBATTERY",
+     "qty": 1,
+     "note": "Needs Surf - down the Route 10 river"
+    },
+    {
+     "t": "item",
+     "item": "BOOSTERENERGY",
+     "qty": 1,
+     "note": "Needs Surf"
+    },
+    {
+     "t": "item",
+     "item": "BLUNDERPOLICY",
+     "qty": 1,
+     "note": "Needs Surf"
+    },
+    {
+     "t": "label",
+     "text": "Rock Tunnel"
+    },
+    {
+     "t": "item",
+     "item": "ABILITYSHIELD",
+     "qty": 1,
+     "note": "1F"
+    },
+    {
+     "t": "item",
+     "item": "TM041",
+     "qty": 1,
+     "note": "B1F"
+    },
+    {
+     "t": "label",
+     "text": "Lavender Town"
+    },
+    {
+     "t": "label",
+     "text": "Mega Guru: pick a Mega Stone after beating Blue"
+    },
+    {
+     "t": "label",
+     "text": "Route 8"
+    },
+    {
+     "t": "item",
+     "item": "TM228",
+     "qty": 1,
+     "note": ""
+    },
+    {
+     "t": "label",
+     "text": "Saffron City Gym"
+    },
+    {
+     "t": "item",
+     "item": "TM218",
+     "qty": 1,
+     "note": "From Sabrina"
+    }
+   ]
   },
   "11": {
    "trainers": [],
@@ -2369,6 +2554,26 @@ window.UGSPLITS = {
         "RIFT",
         60,
         60
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "new-split10-plant": {
+   "name": "Power Plant",
+   "map": 200,
+   "model": {
+    "methods": [
+     {
+      "method": "Land",
+      "density": 21,
+      "rows": [
+       [
+        10,
+        "RIFT",
+        66,
+        66
        ]
       ]
      }
