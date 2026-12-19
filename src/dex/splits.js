@@ -2074,6 +2074,12 @@ window.UGSPLITS = {
      "note": ""
     },
     {
+     "t": "item",
+     "item": "DRAMPANITE",
+     "qty": 1,
+     "note": "North-west nook"
+    },
+    {
      "t": "label",
      "text": "Route 47"
     },
@@ -2120,6 +2126,12 @@ window.UGSPLITS = {
      "item": "CHOICEBAND",
      "qty": 1,
      "note": "From the strongman (top house by the grass)"
+    },
+    {
+     "t": "item",
+     "item": "AERODACTYLITE",
+     "qty": 1,
+     "note": "North end by the cliffs"
     },
     {
      "t": "label",
@@ -2246,6 +2258,12 @@ window.UGSPLITS = {
      "note": ""
     },
     {
+     "t": "item",
+     "item": "GLIMMORANITE",
+     "qty": 1,
+     "note": "North ledge"
+    },
+    {
      "t": "label",
      "text": "Route 10"
     },
@@ -2292,6 +2310,12 @@ window.UGSPLITS = {
      "item": "TM041",
      "qty": 1,
      "note": "B1F"
+    },
+    {
+     "t": "item",
+     "item": "SALAMENCITE",
+     "qty": 1,
+     "note": "B1F, west cave"
     },
     {
      "t": "label",
