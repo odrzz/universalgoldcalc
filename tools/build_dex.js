@@ -480,17 +480,7 @@ const ugForms = { cfg: {}, examples: [] };
     }
     if (ex.forms.length) ugForms.examples.push(ex);
   }
-  const cosDir = path.join(gameDir, 'Graphics', 'Pokemon', 'Cosmic');
-  ugForms.partials = [];
-  for (const [dir, label] of [['Partial', 'Partial Astral'], ['PartialStellar', 'Partial Stellar'], ['PartialNova', 'Partial Nova'], ['PartialSolar', 'Partial Solar']]) {
-    const d = path.join(cosDir, dir, 'Icons');
-    if (!fs.existsSync(d)) continue;
-    const files = fs.readdirSync(d).filter((f) => /^[A-Z0-9_]+\.png$/.test(f));
-    const pick = files.includes('VENUSAUR.png') ? 'VENUSAUR.png' : files.sort()[0];   // same Pokémon in all of them, to compare
-    if (!pick) continue;
-    copyIfChanged(path.join(d, pick), path.join(fdst, `${dir}_${pick}`));
-    ugForms.partials.push({ label, file: `${dir}_${pick}`, sp: pick.replace(/\.png$/, '') });
-  }
+  ugForms.partials = [];   // 2026-12-20: partial forms were removed from the game
 }
 
 // Items hidden from the Items tab (tools/hidden_items.txt; they stay in the game)

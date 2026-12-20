@@ -284,3 +284,9 @@ UNIVERSALORB
 STELLARORB
 NOVAORB
 SOLARORB
+
+# Essences (partial forms were removed from the game on 2026-12-19; the items stay so old saves load)
+UNIVERSALESSENCE
+STELLARESSENCE
+NOVAESSENCE
+SOLARESSENCE
