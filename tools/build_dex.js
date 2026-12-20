@@ -246,7 +246,7 @@ for (const i of mapItems) i.split = splitOfMap(i.map);
 
 // ---- rift bosses (Plugins/Cosmic Variants/028_BossRifts.rb, BOSS_RIFTS), shown with the trainers.
 // Only rifts placed on a map (an event named "BossRift:key") are listed.
-const COSMIC = { full: ['Universal', 'UNIVERSALORB'], stellar: ['Stellar', 'STELLARORB'], nova: ['Nova', 'NOVAORB'], solar: ['Solar', 'SOLARORB'] };
+const COSMIC = { full: ['Astral', 'UNIVERSALORB'], stellar: ['Stellar', 'STELLARORB'], nova: ['Nova', 'NOVAORB'], solar: ['Solar', 'SOLARORB'] };
 const bossFile = path.join(gameDir, 'Plugins', 'Cosmic Variants', '028_BossRifts.rb');
 if (fs.existsSync(bossFile)) {
   const src = fs.readFileSync(bossFile, 'utf8');
@@ -482,7 +482,7 @@ const ugForms = { cfg: {}, examples: [] };
   }
   const cosDir = path.join(gameDir, 'Graphics', 'Pokemon', 'Cosmic');
   ugForms.partials = [];
-  for (const [dir, label] of [['Partial', 'Partial Universal'], ['PartialStellar', 'Partial Stellar'], ['PartialNova', 'Partial Nova'], ['PartialSolar', 'Partial Solar']]) {
+  for (const [dir, label] of [['Partial', 'Partial Astral'], ['PartialStellar', 'Partial Stellar'], ['PartialNova', 'Partial Nova'], ['PartialSolar', 'Partial Solar']]) {
     const d = path.join(cosDir, dir, 'Icons');
     if (!fs.existsSync(d)) continue;
     const files = fs.readdirSync(d).filter((f) => /^[A-Z0-9_]+\.png$/.test(f));

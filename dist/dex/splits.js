@@ -1779,7 +1779,7 @@ window.UGSPLITS = {
     },
     {
      "t": "label",
-     "text": "Burned Tower B1F - Eusine gives any Universal, Stellar, Nova and Solar Orbs you don't have yet"
+     "text": "Burned Tower B1F - Eusine gives any Astral, Stellar, Nova and Solar Orbs you don't have yet"
     },
     {
      "t": "label",

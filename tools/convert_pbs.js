@@ -273,7 +273,7 @@ const POKEMON_KEYS = new Set(['Form', 'Name', 'Moves', 'Ability', 'AbilityIndex'
   'IV', 'EV', 'Happiness', 'Shiny', 'SuperShiny', 'Shadow', 'Ball', 'RareForm', 'SecondAbility', 'HiddenPower']);
 
 // Universal Gold rare forms (RareForm = UNIVERSAL/STELLAR/NOVA/SOLAR; partials are only cosmetic, so they're skipped).
-const RARE_FORMS = { UNIVERSAL: 'Universal', FULL: 'Universal', STELLAR: 'Stellar', NOVA: 'Nova', SOLAR: 'Solar' };
+const RARE_FORMS = { UNIVERSAL: 'Universal', FULL: 'Universal', ASTRAL: 'Universal', STELLAR: 'Stellar', NOVA: 'Nova', SOLAR: 'Solar' };
 
 const setdex = {};
 let index = 0;

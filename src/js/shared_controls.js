@@ -1556,7 +1556,7 @@ function ugSetBoxIcon(img, poke) {
 	if (poke.rareForm && typeof UG_FORM_ORB !== "undefined" && UG_FORM_ORB[poke.rareForm]) {
 		img.dataset.ugFormFallback = normal;
 		img.src = ugFormIconSrc(poke.rareForm, poke.name);
-		img.title = poke.rareForm + " " + poke.name;
+		img.title = ugFormLabel(poke.rareForm) + " " + poke.name;
 	} else {
 		delete img.dataset.ugFormFallback;
 		img.src = normal;
@@ -2248,7 +2248,10 @@ $("#mainResult").click(function () {
 // The damage rules are in calc/src (Pokemon#passive, mechanics/gen789.ts). Orbs open dimensions
 // in battle, which the calc doesn't model; the old Universal Orb second ability is gone.
 //------------------------------------------------------------------------------
-var UG_FORM_ORB = {"Universal": "Universal Orb", "Stellar": "Stellar Orb", "Nova": "Nova Orb", "Solar": "Solar Orb"};
+var UG_FORM_ORB = {"Universal": "Astral Orb", "Stellar": "Stellar Orb", "Nova": "Nova Orb", "Solar": "Solar Orb"};
+// 2026-12-20: the Universal form is shown as "Astral"; "Universal" stays the internal key (icon folders, engine, sets).
+var UG_FORM_LABEL = {"Universal": "Astral"};
+function ugFormLabel(form) { return UG_FORM_LABEL[form] || form; }
 // Calc formes that use another name's rare-form icon (Aegislash-Shield is the game's normal Aegislash)
 var UG_FORM_ICON_ALIAS = {"Aegislash-Shield": "Aegislash", "Aegislash-Both": "Aegislash-Blade"};
 function ugFormIconSrc(form, name) {

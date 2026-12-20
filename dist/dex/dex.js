@@ -322,12 +322,12 @@ function renderForms() {
   const normal = (sp) => (BY.pokemon[sp] ? icon(BY.pokemon[sp], true) : '');
   $('#count').textContent = 'Universal Gold forms';
   let h = '<div class="formsp">';
-  h += '<p class="lead">Any Pokémon can turn up in one of Universal Gold\'s rare rift forms. <b>Full forms</b> (Universal, Stellar, Nova, Solar) recolor the whole Pokémon ' +
+  h += '<p class="lead">Any Pokémon can turn up in one of Universal Gold\'s rare rift forms. <b>Full forms</b> (Astral, Stellar, Nova, Solar) recolor the whole Pokémon ' +
     'and each has a <b>passive</b> that\'s always on, no item needed. ' +
     'Full forms are only found in rifts. <b>Partial forms</b> only recolor some parts and are just for looks.</p>';
   const FORMS = ['Universal', 'Stellar', 'Nova', 'Solar'];
   if (F.examples.length) {
-    h += '<table class="fex"><thead><tr><th></th><th>Normal</th>' + FORMS.map((f) => `<th>${f}</th>`).join('') + '</tr></thead><tbody>' +
+    h += '<table class="fex"><thead><tr><th></th><th>Normal</th>' + FORMS.map((f) => `<th>${f === 'Universal' ? 'Astral' : f}</th>`).join('') + '</tr></thead><tbody>' +
       F.examples.map((x) => `<tr><td>${BY.pokemon[x.sp] ? link('pokemon', x.sp, displayName(BY.pokemon[x.sp])) : esc(x.sp)}</td><td>${normal(x.sp)}</td>` +
         FORMS.map((f) => `<td>${x.forms.includes(f) ? fimg(f, x.sp) : ''}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
   }
@@ -335,7 +335,7 @@ function renderForms() {
   const card = (cls, name, role, look, passive) => `<div class="fcard ${cls}"><div class="fhead"><h3>${name}</h3><span class="frole">${role}</span></div>` +
     `<p class="flook">${look}</p><div class="fpass">Passive (always on)</div><p>${passive}</p></div>`;
   h += '<div class="fcards">';
-  h += card('universal', 'Universal', 'Steady', 'A churning galaxy alive with stars.',
+  h += card('universal', 'Astral', 'Steady', 'A churning galaxy alive with stars.',
     '<b>Its stats can\'t be lowered</b> by anything except its own moves (Intimidate, Sticky Web and stat-lowering moves all fail; Close Combat still lowers its own). ' +
       'It also <b>ignores opponents\' stat boosts</b> (Attack, Defense, evasion...) when it attacks or is attacked.');
   h += card('stellar', 'Stellar', 'Defensive', 'Brilliant crystal, as tough as it is beautiful.',
@@ -346,7 +346,7 @@ function renderForms() {
     '<b>It moves first among moves of the same priority</b>, whatever its Speed (Trick Room included). Priority moves still go before it; two Solar Pokémon go by Speed.');
   h += '</div>';
   h += '<div class="fcard partial"><div class="fhead"><h3>Partial forms</h3><span class="frole">Looks only</span></div>' +
-    '<p class="flook">Partial Universal, Partial Stellar, Partial Nova and Partial Solar paint only some parts of the Pokémon (a mane, wings, a shell) in that form\'s colors. ' +
+    '<p class="flook">Partial Astral, Partial Stellar, Partial Nova and Partial Solar paint only some parts of the Pokémon (a mane, wings, a shell) in that form\'s colors. ' +
     'The rest keeps its normal or shiny colors. They have <b>no passive</b>.</p>' +
     (F.partials && F.partials.length ? '<div class="fparts">' + F.partials.map((p) => `<span class="fpart"><span class="ic big"><img src="forms/${esc(p.file)}" alt=""></span>${esc(p.label)}<small>${esc(BY.pokemon[p.sp] ? displayName(BY.pokemon[p.sp]) : p.sp)}</small></span>`).join('') + '</div>' : '') +
     '<p class="flook"><b>Essences</b> turn one of your Pokémon into that partial form. They drop after rift battles and can\'t be used on a full-form Pokémon.</p>' +
@@ -354,7 +354,7 @@ function renderForms() {
   h += '<h3 class="fsub">Where to find them</h3><table class="fhow"><tbody>' + [
     ['Wild Pokémon', `Full forms never appear in the wild: they're only found in rifts. Each partial form: ${odds('PARTIAL_ODDS', 1535)} (${charm('PARTIAL_ODDS', 1535)} with the Shiny Charm).`],
     ['First encounter on a route', `While a route's Nuzlocke encounter is still open, shinies and partial forms roll at ${odds('FIRST_ENCOUNTER_ODDS', 354)} instead.`],
-    ['Rifts', `Crackling tears in space on some routes. Each holds a full Universal, Stellar, Nova or Solar Pokémon at the level cap minus ${n('RIFT_LEVELS_UNDER', 2)}. ` +
+    ['Rifts', `Crackling tears in space on some routes. Each holds a full Astral, Stellar, Nova or Solar Pokémon at the level cap minus ${n('RIFT_LEVELS_UNDER', 2)}. ` +
       'Stepping in uses up that route\'s encounter, and what\'s inside is decided the first time you enter, so it can\'t be rerolled. Every rift battle you don\'t lose drops a random Essence.'],
     ['Rift bosses', 'Huge rifts crackling with lightning that block the way. The boss inside can\'t be caught or run from. Beat it to clear the path and get an Essence. See the Splits tab for each boss.'],
     ['Trainers', `Their Pokémon can randomly be partial forms (${odds('TRAINER_FORM_ODDS', 250)} each). Full forms only appear on certain trainers.`],
