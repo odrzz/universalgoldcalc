@@ -118,7 +118,7 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
             defender.ability2 = undefined;
         }
     }
-    var isCritical = !defender.hasAbility('Battle Armor', 'Shell Armor') &&
+    var isCritical = !defender.hasAbility('Battle Armor', 'Shell Armor', 'Solid Shell') &&
         (move.isCrit || (attacker.hasAbility('Merciless') && defender.hasStatus('psn', 'tox'))) &&
         move.timesUsed === 1 &&
         defOrb !== 'stellar';
@@ -292,6 +292,8 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
         if (attacker.hasAbility('Corrosion') && move.hasType('Poison') && t === 'Steel')
             return 1;
         var eff = (0, util_2.getMoveEffectiveness)(gen, move, t, isGhostRevealed, field.isGravity, isRingTarget);
+        if (attacker.hasAbility('Overcharge') && move.hasType('Electric') && eff > 0 && eff < 1)
+            return 1;
         if (eff === 0 && move.named('Light That Burns the Sky', 'Light That Burns The Sky'))
             return 1;
         return eff;
@@ -333,6 +335,10 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     if (typeEffectiveness > 0 && typeEffectiveness < 1 && attacker.passive() === 'nova') {
         typeEffectiveness = 1;
         desc.attackerForm = 'Nova';
+    }
+    if (defender.hasAbility('Tera Shell', 'Memory Helix') && defender.curHP() === defender.maxHP() && typeEffectiveness >= 1) {
+        typeEffectiveness = 0.5;
+        desc.defenderAbility = defender.ability;
     }
     if (typeEffectiveness === 0 && atkOrb === 'nova') {
         typeEffectiveness = 0.5;
@@ -955,10 +961,17 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
         (attacker.hasAbility('Iron Fist') && move.flags.punch) ||
         ((attacker.hasAbility('Swarm') || attacker.isSwarmChild) && move.hasType('Bug')) ||
         (attacker.hasAbility('Ion Storm') && move.hasType('Electric')) ||
+        (attacker.hasAbility('Beating Wings') && move.flags.wind) ||
+        (attacker.hasAbility('Overcharge') && move.hasType('Electric')) ||
+        (attacker.hasAbility('Dragon DNA') && move.hasType('Dragon')) ||
         (attacker.hasAbility('Shield of Justice') && move.hasType('Steel', 'Fighting')) ||
         (attacker.hasAbility('Siege of Justice') && move.hasType('Rock', 'Fighting')) ||
         (attacker.hasAbility('Arrow of Justice') && move.hasType('Grass', 'Fighting'))) {
         bpMods.push(4915);
+        desc.attackerAbility = attacker.ability;
+    }
+    if (attacker.hasAbility('Dive Bomb') && attacker.abilityOn) {
+        bpMods.push(5325);
         desc.attackerAbility = attacker.ability;
     }
     if (attacker.hasItem('Punching Glove') && move.flags.punch) {
@@ -1083,7 +1096,7 @@ function calculateAtModsSMSSSV(gen, attacker, defender, move, field, desc) {
         desc.isFlowerGiftAttacker = true;
     }
     else if ((attacker.hasAbility('Guts') && attacker.status && move.category === 'Physical') ||
-        (attacker.curHP() <= attacker.maxHP() / 3 &&
+        (attacker.curHP() <= attacker.maxHP() / 2 &&
             ((attacker.hasAbility('Overgrow') && move.hasType('Grass')) ||
                 (attacker.hasAbility('Blaze') && move.hasType('Fire')) ||
                 (attacker.hasAbility('Torrent') && move.hasType('Water')))) ||
@@ -1329,7 +1342,7 @@ function calculateFinalModsSMSSSV(gen, attacker, defender, move, field, desc, is
         finalMods.push(2048);
         desc.defenderAbility = defender.ability;
     }
-    if (defender.hasAbility('Solid Rock', 'Filter', 'Prism Armor', 'Leaf Guard') &&
+    if (defender.hasAbility('Solid Rock', 'Filter', 'Prism Armor', 'Leaf Guard', 'Solid Shell') &&
         typeEffectiveness > 1) {
         finalMods.push(3072);
         desc.defenderAbility = defender.ability;

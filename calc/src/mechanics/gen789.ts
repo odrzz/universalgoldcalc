@@ -162,7 +162,7 @@ export function calculateSMSSSV(
 
   // Merciless does not ignore Shell Armor, damage dealt to a poisoned Pokemon with Shell Armor
   // will not be a critical hit (UltiMario)
-  const isCritical = !defender.hasAbility('Battle Armor', 'Shell Armor') &&
+  const isCritical = !defender.hasAbility('Battle Armor', 'Shell Armor', 'Solid Shell') &&
     (move.isCrit || (attacker.hasAbility('Merciless') && defender.hasStatus('psn', 'tox'))) &&
     move.timesUsed === 1 &&
     defOrb !== 'stellar'; // Universal Gold: Stellar Orb holders can't be crit
@@ -313,6 +313,8 @@ export function calculateSMSSSV(
     if (attacker.hasAbility('Fulminate') && move.hasType('Electric') && t === 'Ground') return 1;
     if (attacker.hasAbility('Corrosion') && move.hasType('Poison') && t === 'Steel') return 1;
     const eff = getMoveEffectiveness(gen, move, t, isGhostRevealed, field.isGravity, isRingTarget);
+    // Universal Gold: Overcharge, Electric moves hit resisting types for normal damage
+    if (attacker.hasAbility('Overcharge') && move.hasType('Electric') && eff > 0 && eff < 1) return 1;
     // Universal Gold: Light That Burns the Sky ignores type immunities
     if (eff === 0 && move.named('Light That Burns the Sky', 'Light That Burns The Sky')) return 1;
     return eff;
@@ -364,6 +366,11 @@ export function calculateSMSSSV(
   if (typeEffectiveness > 0 && typeEffectiveness < 1 && attacker.passive() === 'nova') {
     typeEffectiveness = 1;
     desc.attackerForm = 'Nova';
+  }
+  // Universal Gold: Tera Shell / Memory Helix, at full HP every damaging hit is not very effective
+  if (defender.hasAbility('Tera Shell', 'Memory Helix') && defender.curHP() === defender.maxHP() && typeEffectiveness >= 1) {
+    typeEffectiveness = 0.5;
+    desc.defenderAbility = defender.ability;
   }
 
   // Universal Gold: Nova Orb turns type immunities into 0.5x hits (ability/item immunities still apply)
@@ -1162,11 +1169,20 @@ export function calculateBPModsSMSSSV(
       // Universal Gold: 1.2x type boosts
       ((attacker.hasAbility('Swarm') || (attacker as any).isSwarmChild) && move.hasType('Bug')) ||
       (attacker.hasAbility('Ion Storm') && move.hasType('Electric')) ||
+      (attacker.hasAbility('Beating Wings') && move.flags.wind) ||
+      (attacker.hasAbility('Overcharge') && move.hasType('Electric')) ||
+      (attacker.hasAbility('Dragon DNA') && move.hasType('Dragon')) ||
       (attacker.hasAbility('Shield of Justice') && move.hasType('Steel', 'Fighting')) ||
       (attacker.hasAbility('Siege of Justice') && move.hasType('Rock', 'Fighting')) ||
       (attacker.hasAbility('Arrow of Justice') && move.hasType('Grass', 'Fighting'))
   ) {
     bpMods.push(4915);
+    desc.attackerAbility = attacker.ability;
+  }
+
+  // Universal Gold: Dive Bomb, first attack after entering battle (checkbox)
+  if (attacker.hasAbility('Dive Bomb') && attacker.abilityOn) {
+    bpMods.push(5325);
     desc.attackerAbility = attacker.ability;
   }
 
@@ -1320,7 +1336,8 @@ export function calculateAtModsSMSSSV(
     desc.isFlowerGiftAttacker = true;
   } else if (
     (attacker.hasAbility('Guts') && attacker.status && move.category === 'Physical') ||
-    (attacker.curHP() <= attacker.maxHP() / 3 &&
+    // Universal Gold: Overgrow, Blaze and Torrent kick in at half HP
+    (attacker.curHP() <= attacker.maxHP() / 2 &&
       ((attacker.hasAbility('Overgrow') && move.hasType('Grass')) ||
        (attacker.hasAbility('Blaze') && move.hasType('Fire')) ||
        (attacker.hasAbility('Torrent') && move.hasType('Water')))) ||
@@ -1641,7 +1658,7 @@ export function calculateFinalModsSMSSSV(
   }
 
   // Universal Gold: Leaf Guard now reduces super-effective damage by 25%
-  if (defender.hasAbility('Solid Rock', 'Filter', 'Prism Armor', 'Leaf Guard') &&
+  if (defender.hasAbility('Solid Rock', 'Filter', 'Prism Armor', 'Leaf Guard', 'Solid Shell') &&
       typeEffectiveness > 1) {
     finalMods.push(3072);
     desc.defenderAbility = defender.ability;
