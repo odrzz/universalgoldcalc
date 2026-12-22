@@ -414,7 +414,7 @@ window.UGSPLITS = {
      "t": "item",
      "item": "COBABERRY",
      "qty": 1,
-     "note": ""
+     "note": "From Li"
     },
     {
      "t": "label",
