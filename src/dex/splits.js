@@ -359,6 +359,12 @@ window.UGSPLITS = {
      "note": ""
     },
     {
+     "t": "item",
+     "item": "POISONBARB",
+     "qty": 1,
+     "note": "Dropped by Monty"
+    },
+    {
      "t": "label",
      "text": "Dark Cave"
     },
@@ -382,7 +388,7 @@ window.UGSPLITS = {
      "t": "item",
      "item": "TM027",
      "qty": 1,
-     "note": ""
+     "note": "From Falkner"
     },
     {
      "t": "item",
@@ -640,7 +646,7 @@ window.UGSPLITS = {
      "t": "item",
      "item": "TM028",
      "qty": 1,
-     "note": ""
+     "note": "From Brock"
     },
     {
      "t": "item",
@@ -936,7 +942,7 @@ window.UGSPLITS = {
      "t": "item",
      "item": "TM060",
      "qty": 1,
-     "note": ""
+     "note": "From Bugsy"
     },
     {
      "t": "item",
@@ -1196,7 +1202,7 @@ window.UGSPLITS = {
      "t": "item",
      "item": "TM231",
      "qty": 1,
-     "note": ""
+     "note": "From Misty"
     },
     {
      "t": "item",
