@@ -107,6 +107,10 @@ window.UGSPLITS = {
      "sec": "POKEMONTRAINER_Lyra,Lyra"
     },
     {
+     "t": "trainer",
+     "sec": "POKEMONTRAINER_Ethan,Ethan"
+    },
+    {
      "t": "label",
      "text": "Route 31"
     },
@@ -318,19 +322,13 @@ window.UGSPLITS = {
      "t": "item",
      "item": "SILVERPOWDER",
      "qty": 1,
-     "note": "From Larry"
+     "note": ""
     },
     {
      "t": "item",
      "item": "REPELCHARM",
      "qty": 1,
      "note": ""
-    },
-    {
-     "t": "item",
-     "item": "ORANBERRY",
-     "qty": 1,
-     "note": "Dropped by Timmy"
     },
     {
      "t": "item",

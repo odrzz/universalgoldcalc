@@ -177,7 +177,8 @@ for (const e of encounters) {
 }
 
 // ---- map events: which trainers are fought where, and the items found / given there
-// t.battle = { kind: 'double' | 'b2b', members: [sec...] } for trainers fought together / back to back
+// t.battle = { kind: 'double' | 'b2b' | 'alt', members: [sec...] } for trainers fought together / back to back /
+// either-or ('alt': the calls sit in different branches of a conditional, e.g. Lyra or Ethan)
 const battleGroups = new Map();
 const bossRiftMaps = {};   // BOSS_RIFTS key -> map id (from the "BossRift:key" event)
 function addBattleGroup(kind, ts) {
@@ -203,11 +204,18 @@ if (rx) {
       const hidden = /hidden/i.test(ev.name || '');
       for (const pg of ev.pages || []) {
         let script = '';
+        const open = [], paths = [];   // open conditional branches; paths = [offset in script, { branch id: side }]
+        let branchId = 0;
         for (const c of pg.list || []) {
+          paths.push([script.length, Object.fromEntries(open.map((b) => [b.id, b.side]))]);
+          if (c.code === 411) { const b = open.find((x) => x.indent === c.indent); if (b) b.side = 1; }
+          else if (c.code === 412) { const k = open.findIndex((x) => x.indent === c.indent); if (k >= 0) open.length = k; }
+          else if (c.code === 111) open.push({ id: ++branchId, side: 0, indent: c.indent });
           if (c.code === 355 || c.code === 655) script += '\n' + c.parameters[0];
           else if (c.code === 111 && c.parameters[0] === 12) script += '\n' + c.parameters[1];
         }
         if (!script) continue;
+        const callPaths = [];
         const calls = [];   // each TrainerBattle.start call on this page: the trainers in it
         for (const m of script.matchAll(/TrainerBattle\.start\w*\s*\(([^)]*)\)/g)) {
           const inCall = [];
@@ -216,12 +224,18 @@ if (rx) {
             if (t && !t.maps.includes(mapId)) t.maps.push(mapId);
             if (t) inCall.push(t);
           }
-          if (inCall.length) calls.push(inCall);
+          if (inCall.length) {
+            let path = {};
+            for (const [off, p] of paths) if (off <= m.index) path = p;
+            calls.push(inCall); callPaths.push(path);
+          }
         }
         // battle groups: 2+ trainers in one call = double battle; 2+ calls in one event page = back-to-back
         const dblRule = /setBattleRule\s*\(\s*["'](double|2v2)["']/.test(script);
         for (const c of calls) if (c.length > 1 || dblRule) addBattleGroup('double', c);
-        if (calls.length > 1) addBattleGroup('b2b', calls.flat());
+        const eitherOr = (a, b) => Object.keys(a).some((k) => k in b && a[k] !== b[k]);
+        const allAlt = callPaths.every((a, x) => callPaths.every((b, y) => x === y || eitherOr(a, b)));
+        if (calls.length > 1) addBattleGroup(allAlt ? 'alt' : 'b2b', calls.flat());
         for (const m of script.matchAll(/pb(ItemBall|ReceiveItem)\s*\(\s*:(\w+)\s*(?:,\s*(\d+))?/g)) {
           mapItems.push({ map: mapId, item: m[2], qty: +(m[3] || 1), kind: m[1] === 'ReceiveItem' ? 'gift' : hidden ? 'hidden' : 'ball' });
         }

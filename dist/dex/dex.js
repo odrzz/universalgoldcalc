@@ -613,11 +613,13 @@ function battleTag(i) {
   if (b.kind === 'behemoth') return '<span class="badge rift" title="A giant Pokémon on the map: can\'t be caught or run from. It changes once, at half HP.">BEHEMOTH</span>';
   const others = b.members.filter((s) => s !== i.sec).map(trShort);
   if (b.kind === 'double') return `<span class="badge dbl" title="Double battle${others.length ? ' with ' + esc(others.join(' & ')) : ''}">DOUBLE</span>`;
+  if (b.kind === 'alt') return `<span class="badge alt" title="You fight only one of them: ${esc(b.members.map(trShort).join(' or '))}">ONE OF ${b.members.length}</span>`;
   const n = b.members.indexOf(i.sec) + 1;
   return `<span class="badge b2b" title="Back-to-back battles: ${esc(b.members.map(trShort).join(' → '))}. No healing in between.">BACK-TO-BACK ${n}/${b.members.length}</span>`;
 }
 function groupHead(b) {
   const names = b.members.map(trShort);
+  if (b.kind === 'alt') return `<div class="ghead"><span class="badge alt">EITHER / OR</span> ${esc(names.join(' or '))} <small>you only fight one of them.</small></div>`;
   return b.kind === 'double'
     ? `<div class="ghead"><span class="badge dbl">DOUBLE BATTLE</span> ${esc(names.join(' & '))}</div>`
     : `<div class="ghead"><span class="badge b2b">BACK-TO-BACK</span> ${esc(names.join(' → '))} <small>fought one after another, with no healing in between.</small></div>`;

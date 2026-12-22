@@ -1663,8 +1663,8 @@ function selectTrainer(value) {
 	document.getElementById("trainer-pok-list-opposing").textContent="";
 	if(value >= 1620){
 		value = 1620;
-	}else if(value<=0){
-		value=1;
+	}else if(!(value > 0)){
+		value=0;
 	}
 	localStorage.setItem("lasttimetrainer", value);
 	all_poks = SETDEX_SS
@@ -1673,10 +1673,7 @@ function selectTrainer(value) {
 		for (i in pok_tr_names) {
 			var index = (poks[pok_tr_names[i]]["index"])
 			if (index == value) {
-				if (window.CURRENT_TRAINER == pok_tr_names[0]){
-					return false
-				}
-				window.CURRENT_TRAINER = pok_tr_names[0]
+				window.CURRENT_TRAINER = pok_tr_names[i]
 				var set = `${pok_name} (${pok_tr_names[i]})`;
 				$('.opposing').val(set);
 				$('.opposing').change();
@@ -1687,28 +1684,49 @@ function selectTrainer(value) {
 	}
 }
 
-function nextTrainer() {
-	if (selectTrainer(nextTrainerId) == false) {
-		if(value >= 1620){
-			return
+// Universal Gold: all trainers in game order, [{id: first set index, name}], read from the sets themselves.
+// (Stepping by counting indexes got stuck when two trainers in a row had the same species, like Lyra and Ethan.)
+function ugTrainerName(setName) {
+	return setName.replace(/ \(\d+\)$/, "");
+}
+function ugTrainerOrder() {
+	var byIndex = [];
+	for (var species in SETDEX_SS) {
+		for (var setName in SETDEX_SS[species]) {
+			var index = SETDEX_SS[species][setName]["index"];
+			if (index !== undefined) byIndex.push([index, ugTrainerName(setName)]);
 		}
-		nextTrainerId++
-		previousTrainer()
 	}
+	byIndex.sort(function (a, b) { return a[0] - b[0]; });
+	var order = [];
+	byIndex.forEach(function (x) {
+		if (!order.length || order[order.length - 1].name !== x[1]) order.push({id: x[0], name: x[1]});
+	});
+	return order;
+}
+function stepTrainer(step) {
+	var order = ugTrainerOrder();
+	var full = $("input.opposing").val() || "";
+	var name = ugTrainerName(full.substring(full.indexOf(" (") + 2, full.lastIndexOf(")")));
+	var at = order.findIndex(function (t) { return t.name === name; });
+	if (at < 0) { // an own set is on the right side: go on from the last trainer that was picked
+		var last = parseInt(localStorage.getItem("lasttimetrainer"), 10) || 0;
+		order.forEach(function (t, k) { if (t.id <= last) at = k; });
+	}
+	var to = order[at + step];
+	if (to) selectTrainer(to.id);
+}
+
+function nextTrainer() {
+	stepTrainer(1);
 }
 
 function previousTrainer() {
-	if (selectTrainer(previousTrainerId) == false) {
-		if(value<=0){
-			return
-		}
-		previousTrainerId--
-		previousTrainer()
-	}
+	stepTrainer(-1);
 }
 function resetTrainer() {
 	if (confirm(truckMessage())){
-		selectTrainer(1);
+		selectTrainer(0);
 		localStorage.removeItem("customsets");
 		$(allPokemon("#importedSetsOptions")).hide();
 		loadDefaultLists();
@@ -2211,7 +2229,7 @@ $(document).ready(function () {
 	//select last trainer
 	var last = parseInt(localStorage.getItem("lasttimetrainer"),10);
 	if (isNaN(last)) {
-		selectTrainer(1);
+		selectTrainer(0);
 	}else{
 		selectTrainer(last);
 	}
