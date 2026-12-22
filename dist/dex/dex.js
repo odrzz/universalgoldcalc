@@ -351,6 +351,7 @@ function renderForms() {
     ['First encounter on a route', `While a route's Nuzlocke encounter is still open, shinies roll at ${odds('FIRST_ENCOUNTER_ODDS', 354)} instead.`],
     ['Rifts', `Crackling tears in space on some routes. Each holds a full Astral, Stellar, Nova or Solar Pokémon at the level cap minus ${n('RIFT_LEVELS_UNDER', 2)}. ` +
       'Stepping in uses up that route\'s encounter, and what\'s inside is decided the first time you enter, so it can\'t be rerolled.'],
+    ['Behemoths', 'Giant Pokémon blocking the way on the map. They have a big HP bar, can\'t be caught or run from, and change once when they reach half HP. Beat one and it goes home.'],
     ['Rift bosses', 'Huge rifts crackling with lightning that block the way. The boss inside can\'t be caught or run from. Beat it to clear the path. See the Splits tab for each boss.'],
     ['Trainers', `Full forms only appear on certain trainers.`],
   ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('') + '</tbody></table></div>';
@@ -609,6 +610,7 @@ function trShort(sec) { const t = TRBY[sec]; return t ? `${t.typeName} ${t.name}
 function battleTag(i) {
   const b = i.battle; if (!b) return '';
   if (b.kind === 'rift') return '<span class="badge rift" title="A boss rift on the map: can\'t be caught or run from. Beat it to clear the way.">RIFT BOSS</span>';
+  if (b.kind === 'behemoth') return '<span class="badge rift" title="A giant Pokémon on the map: can\'t be caught or run from. It changes once, at half HP.">BEHEMOTH</span>';
   const others = b.members.filter((s) => s !== i.sec).map(trShort);
   if (b.kind === 'double') return `<span class="badge dbl" title="Double battle${others.length ? ' with ' + esc(others.join(' & ')) : ''}">DOUBLE</span>`;
   const n = b.members.indexOf(i.sec) + 1;
@@ -646,6 +648,19 @@ function megaRowOf(x) {
   }
   return null;
 }
+// What a trainer hands over when beaten: items of the same split whose note says "From <name>" or "Dropped by <name>"
+// (two names: "From Lyra / Ethan"; anything after " - ", " (" or "," is extra text).
+function trainerGives(i) {
+  const out = [];
+  for (const sp of Object.values(L.splits)) {
+    if (!(sp.trainers || []).some((r) => r.t === 'trainer' && r.sec === i.sec)) continue;
+    for (const r of sp.items || []) {
+      const m = r.t === 'item' && /^(?:From|Dropped by) (.+?)(?: - | \(|,|$)/i.exec(r.note || '');
+      if (m && m[1].split('/').some((n) => n.replace(/^Lt\.\s*/i, '').trim().toLowerCase() === i.name.replace(/^Lt\.\s*/i, '').trim().toLowerCase())) out.push(r);
+    }
+  }
+  return out;
+}
 function trainerCard(i) {
   const boss = BOSS.test(i.type), m = i.model, head = propsDict(m.head);
   const stateTag = i.state === 'edited' ? '<span class="badge" title="Edited in the dex: Copy as PBS and paste it into trainers.txt">EDITED</span>'
@@ -656,6 +671,7 @@ function trainerCard(i) {
     `<div class="tinfo"><b>${esc(i.typeName)} ${esc(i.name)}</b>${i.version ? ` <small>(v${i.version})</small>` : ''} ${stateTag}${battleTag(i)}` +
     `<div class="tloc">${i.state === 'custom' ? 'Made in the dex, not in trainers.txt yet' : i.state === 'missing' ? 'Not in trainers.txt any more' : i.maps.length ? i.maps.map((mm) => esc(mapName(mm))).join(', ') : 'Location not found on a map'}</div>` +
     (head.Items ? `<div class="tloc">Items: ${list(head.Items).map((x) => esc(D.items[x] || x)).join(', ')}</div>` : '') +
+    trainerGives(i).map((r) => `<div class="tloc tgive">Gives: ${itemLink(r.item, r.qty)}</div>`).join('') +
     (i.type === 'BOSSRIFT' ? ''
       : `<div class="tbtns"><button class="btn sm" data-edit="trainer:${esc(i.sec)}">Edit</button><button class="btn sm" data-pbs="trainer:${esc(i.sec)}">PBS</button></div>`) +
     '</div></div><div class="team">';
@@ -670,6 +686,7 @@ function trainerCard(i) {
       `<div>${ty.map(typePill).join('')}</div>` +
       `<div class="tsub">${ab ? link('ability', ab, abilName(ab)) : ''}${p.Nature ? ` · ${esc(p.Nature[0] + p.Nature.slice(1).toLowerCase())}` : ''}` +
       `${p.SecondAbility ? ` · + ${link('ability', p.SecondAbility, abilName(p.SecondAbility))}` : ''}</div>` +
+      (p.BossHP ? `<div class="tsub">HP ×${esc(p.BossHP)}${p.HalfAbility ? ` · at half HP: ${link('ability', p.HalfAbility, abilName(p.HalfAbility))}` : ''}</div>` : '') +
       (p.Item ? `<div class="tsub">${itemLink(p.Item)}</div>` : '') +
       `<div class="mvs">${mvs.map((mv) => moveChip(mv, p.HiddenPower || '')).join('')}</div></div></div>`;
   }

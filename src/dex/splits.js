@@ -103,6 +103,10 @@ window.UGSPLITS = {
      "sec": "YOUNGSTER,Larry"
     },
     {
+     "t": "trainer",
+     "sec": "POKEMONTRAINER_Lyra,Lyra"
+    },
+    {
      "t": "label",
      "text": "Route 31"
     },
@@ -245,6 +249,18 @@ window.UGSPLITS = {
      "note": ""
     },
     {
+     "t": "item",
+     "item": "ORANBERRY",
+     "qty": 1,
+     "note": "Dropped by Silver"
+    },
+    {
+     "t": "item",
+     "item": "PECHABERRY",
+     "qty": 10,
+     "note": ""
+    },
+    {
      "t": "label",
      "text": "Route 46"
     },
@@ -302,13 +318,25 @@ window.UGSPLITS = {
      "t": "item",
      "item": "SILVERPOWDER",
      "qty": 1,
-     "note": ""
+     "note": "From Larry"
     },
     {
      "t": "item",
      "item": "REPELCHARM",
      "qty": 1,
      "note": ""
+    },
+    {
+     "t": "item",
+     "item": "ORANBERRY",
+     "qty": 1,
+     "note": "Dropped by Timmy"
+    },
+    {
+     "t": "item",
+     "item": "TM276",
+     "qty": 1,
+     "note": "From Lyra / Ethan"
     },
     {
      "t": "label",
@@ -1397,6 +1425,12 @@ window.UGSPLITS = {
      "note": "Needs Surf - grove south of the beach"
     },
     {
+     "t": "item",
+     "item": "LEFTOVERS",
+     "qty": 1,
+     "note": "For beating the Behemoth Slaking"
+    },
+    {
      "t": "label",
      "text": "Goldenrod City"
     },
@@ -1428,7 +1462,7 @@ window.UGSPLITS = {
      "t": "item",
      "item": "TM232",
      "qty": 1,
-     "note": ""
+     "note": "From Whitney"
     }
    ]
   },
@@ -1512,7 +1546,7 @@ window.UGSPLITS = {
     },
     {
      "t": "item",
-     "item": "LEFTOVERS",
+     "item": "MENTALHERB",
      "qty": 1,
      "note": "Day Care house"
     },

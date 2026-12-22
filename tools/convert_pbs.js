@@ -355,7 +355,7 @@ for (const file of pbsFiles('trainers')) {
       const props = {};
       for (const k of ['Form', 'Moves', 'Ability', 'Item', 'Nature', 'IV', 'EV']) if (f[k]) props[k] = f[k];
       if (f.Cosmic) props.RareForm = f.Cosmic;
-      addTeam(`Rift Boss ${b.name}`, [{ spec, level: parseInt(lvl, 10), props }]);
+      addTeam(f.BossHP ? `Behemoth ${b.name} x${f.BossHP} HP` : `Rift Boss ${b.name}`, [{ spec, level: parseInt(lvl, 10), props }]);
     }
   }
 }

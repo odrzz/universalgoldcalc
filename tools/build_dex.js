@@ -198,7 +198,7 @@ if (rx) {
     try { map = rx.load(fs.readFileSync(path.join(dataDir, f))); } catch (e) { console.warn(`Skipped ${f}: ${e.message}`); continue; }
     if (!map || !map.events) continue;
     for (const [, ev] of map.events) {
-      const br = /^BossRift:\s*(\w+)\s*$/i.exec(ev.name || '');
+      const br = /^(?:BossRift|Behemoth):\s*(\w+)\s*$/i.exec(ev.name || '');
       if (br) bossRiftMaps[br[1].toLowerCase()] = mapId;
       const hidden = /hidden/i.test(ev.name || '');
       for (const pg of ev.pages || []) {
@@ -247,10 +247,12 @@ for (const i of mapItems) i.split = splitOfMap(i.map);
 // ---- rift bosses (Plugins/Cosmic Variants/028_BossRifts.rb, BOSS_RIFTS), shown with the trainers.
 // Only rifts placed on a map (an event named "BossRift:key") are listed.
 const COSMIC = { full: ['Astral', 'UNIVERSALORB'], stellar: ['Stellar', 'STELLARORB'], nova: ['Nova', 'NOVAORB'], solar: ['Solar', 'SOLARORB'] };
-const bossFile = path.join(gameDir, 'Plugins', 'Cosmic Variants', '028_BossRifts.rb');
-if (fs.existsSync(bossFile)) {
+// Behemoths (077_Behemoths.rb, "Behemoth:key" events) use the same table layout: no rift form, HP multiplier, a change at half HP.
+for (const [bossName, bossTable, behemoth] of [['028_BossRifts.rb', 'BOSS_RIFTS = {', false], ['077_Behemoths.rb', 'BEHEMOTHS = {', true]]) {
+  const bossFile = path.join(gameDir, 'Plugins', 'Cosmic Variants', bossName);
+  if (!fs.existsSync(bossFile)) continue;
   const src = fs.readFileSync(bossFile, 'utf8');
-  const start = src.indexOf('BOSS_RIFTS = {');
+  const start = src.indexOf(bossTable);
   const body = start >= 0 ? src.slice(start, src.indexOf('\n  }\n', start)) : '';
   for (const m of body.matchAll(/^\s{4}(\w+):\s*\{([\s\S]*?)^\s{4}\},?/gm)) {
     const key = m[1].toLowerCase(), b = m[2].replace(/^\s*#.*$/gm, '');
@@ -277,10 +279,14 @@ if (fs.existsSync(bossFile)) {
     if (sym('ability')) fields.push(['Ability', sym('ability')]);
     if (item) fields.push(['Item', item]);
     if (sym('nature')) fields.push(['Nature', sym('nature')]);
-    fields.push(['Cosmic', (COSMIC[cosmic] || COSMIC.full)[0]]);
-    const t = { sec: `BOSSRIFT,${key}`, file: '028_BossRifts.rb', type: 'BOSSRIFT', typeName: 'Rift Boss',
-      name: `${(COSMIC[cosmic] || COSMIC.full)[0]} ${spName}`, version: 0, items: '', maps: [mapId], fields, split,
-      mons: [{ sp, lv, p: Object.fromEntries(fields.slice(1)) }], battle: { kind: 'rift', members: [`BOSSRIFT,${key}`] } };
+    if (!behemoth) fields.push(['Cosmic', (COSMIC[cosmic] || COSMIC.full)[0]]);
+    else {
+      fields.push(['BossHP', (b.match(/\bhp:\s*([\d.]+)/) || [])[1] || '1']);
+      if (sym('half_ability')) fields.push(['HalfAbility', sym('half_ability')]);
+    }
+    const t = { sec: `BOSSRIFT,${key}`, file: bossName, type: 'BOSSRIFT', typeName: behemoth ? 'Behemoth' : 'Rift Boss',
+      name: behemoth ? spName : `${(COSMIC[cosmic] || COSMIC.full)[0]} ${spName}`, version: 0, items: '', maps: [mapId], fields, split,
+      mons: [{ sp, lv, p: Object.fromEntries(fields.slice(1)) }], battle: { kind: behemoth ? 'behemoth' : 'rift', members: [`BOSSRIFT,${key}`] } };
     trainers.push(t);
   }
 }
