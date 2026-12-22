@@ -288,6 +288,7 @@ let bossCount = 0;
 // Double battles (two trainers in one TrainerBattle.start, found by build_dex.js from the map events):
 // both trainers' Pokémon get one shared label, e.g. "Lass Amy & Lass May", so the calc shows them as one team.
 const doubleOf = {};      // trainer section -> [member sections]
+const optionalSecs = new Set();   // trainers you can walk past (build_dex.js, from the maps)
 try {
   const vm = require('vm');
   const ctx = { window: {} };
@@ -296,6 +297,7 @@ try {
   if (fs.existsSync(splitsFile)) vm.runInNewContext(fs.readFileSync(splitsFile, 'utf8'), ctx);
   const D = ctx.window.UGDEX || {}, LAY = ctx.window.UGSPLITS || { splits: {} };
   const all = D.trainers || [], bosses = all.filter((t) => t.type === 'BOSSRIFT');
+  for (const t of all) if (t.optional && !t.boss) optionalSecs.add(t.sec);
   for (const t of all) if (t.battle && t.battle.kind === 'double' && t.battle.members.length > 1) doubleOf[t.sec] = t.battle.members;
   for (const b of bosses) {
     let anchor = null;
@@ -347,7 +349,7 @@ for (const file of pbsFiles('trainers')) {
         team[team.length - 1].props[key] = value;
       }
     }
-    addTeam(label, team);
+    addTeam(label, team, optionalSecs.has(secKey));
     for (const b of bossesAfter[secKey] || []) {
       bossCount++;
       const f = Object.fromEntries(b.fields);
@@ -391,7 +393,7 @@ function megaAbilityFor(id, form, megaData, props) {
   return mNormal[slot] || mNormal[0];
 }
 
-function addTeam(label, team) {
+function addTeam(label, team, optional) {
     const megas = [];
     for (const mon of team) {
       if (!mon.isMega) {
@@ -438,6 +440,7 @@ function addTeam(label, team) {
       if (rare === 'Universal' && mon.props.SecondAbility) set.ability2 = nameOf(abilitiesPBS, mon.props.SecondAbility, 'Ability');
       set.ivs = statSpread(mon.props.IV, TRAINER_IV);
       set.evs = statSpread(mon.props.EV, TRAINER_EV);
+      if (optional) set.optional = true;
       set.index = index++;
 
       const spName = speciesName(id, form);

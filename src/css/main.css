@@ -849,3 +849,7 @@ table.field {
 .ug-dex-btn .ug-dex-ico circle:last-child { fill: #fff6d6; }
 .ug-dex-btn .ug-dex-arrow { width: 14px; height: 14px; margin-left: -2px; transition: transform 0.12s ease; }
 .ug-dex-btn:hover .ug-dex-arrow { transform: translateX(2px); }
+
+/* Universal Gold: tag over the opposing team for trainers you can walk past */
+#trainer-mons legend #ug-optional { display: inline-block; width: auto; min-width: 0; height: auto; float: none; white-space: nowrap; line-height: 1.4; font-size: 0.7em; font-weight: bold; border: 1px solid currentColor; border-radius: 8px; padding: 1px 6px; margin-left: 6px; opacity: 0.75; vertical-align: middle; }
+#trainer-mons legend #ug-optional[hidden] { display: none; }

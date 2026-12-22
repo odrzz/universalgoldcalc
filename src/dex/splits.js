@@ -360,7 +360,7 @@ window.UGSPLITS = {
     },
     {
      "t": "item",
-     "item": "POISONBARB",
+     "item": "SHUCABERRY",
      "qty": 1,
      "note": "Dropped by Monty"
     },

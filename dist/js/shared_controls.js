@@ -553,6 +553,7 @@ $(".set-selector").change(function () {
 	var monNumbers = 0
 	if ($(this).hasClass('opposing')) {
 		topPokemonIcon(fullSetName, $("#p2mon")[0])
+		ugShowOptional(fullSetName);
 		var currentTrainerMon = document.getElementsByClassName('opposite-pok')[0]
 		
 		if (isMonFromCurrentTrainer(currentTrainerMon, fullSetName)){
@@ -1703,6 +1704,15 @@ function ugTrainerOrder() {
 		if (!order.length || order[order.length - 1].name !== x[1]) order.push({id: x[0], name: x[1]});
 	});
 	return order;
+}
+// Universal Gold: OPTIONAL tag over the opposing team (sets from trainers you can walk past, see tools/optional_trainers.js)
+function ugShowOptional(fullSetName) {
+	var tag = document.getElementById("ug-optional");
+	if (!tag) return;
+	var at = fullSetName.indexOf(" (");
+	var sets = (typeof SETDEX_SS !== "undefined" && SETDEX_SS[fullSetName.substring(0, at)]) || {};
+	var set = sets[fullSetName.substring(at + 2, fullSetName.lastIndexOf(")"))];
+	tag.hidden = !(set && set.optional);
 }
 function stepTrainer(step) {
 	var order = ugTrainerOrder();

@@ -663,14 +663,17 @@ function trainerGives(i) {
   }
   return out;
 }
+// Bosses: the boss classes, or an ace at its split's level cap (Monty, Elder Li)
+const isBoss = (i) => BOSS.test(i.type) || !!(TRBY[i.sec] && TRBY[i.sec].boss);
+const optTag = (i) => (TRBY[i.sec] && TRBY[i.sec].optional && !isBoss(i) ? '<span class="badge opt" title="You can walk past this Trainer without battling (unless you turned on All Trainers in the setup)">OPTIONAL</span>' : '');
 function trainerCard(i) {
-  const boss = BOSS.test(i.type), m = i.model, head = propsDict(m.head);
+  const boss = isBoss(i), m = i.model, head = propsDict(m.head);
   const stateTag = i.state === 'edited' ? '<span class="badge" title="Edited in the dex: Copy as PBS and paste it into trainers.txt">EDITED</span>'
     : i.state === 'custom' ? '<span class="badge new" title="Made in the dex: Copy as PBS and paste it into trainers.txt">NEW</span>'
     : i.state === 'missing' ? '<span class="badge warn">NOT FOUND</span>' : '';
   let h = `<div class="tcard${boss ? ' boss' : ''}"><div class="tleft">` +
     (trSprites.has(i.type) ? `<span class="tspr"><img loading="lazy" src="trainers/${encodeURIComponent(i.type)}.png" alt=""></span>` : '<span class="tspr"></span>') +
-    `<div class="tinfo"><b>${esc(i.typeName)} ${esc(i.name)}</b>${i.version ? ` <small>(v${i.version})</small>` : ''} ${stateTag}${battleTag(i)}` +
+    `<div class="tinfo"><b>${esc(i.typeName)} ${esc(i.name)}</b>${i.version ? ` <small>(v${i.version})</small>` : ''} ${stateTag}${battleTag(i)}${optTag(i)}` +
     `<div class="tloc">${i.state === 'custom' ? 'Made in the dex, not in trainers.txt yet' : i.state === 'missing' ? 'Not in trainers.txt any more' : i.maps.length ? i.maps.map((mm) => esc(mapName(mm))).join(', ') : 'Location not found on a map'}</div>` +
     (head.Items ? `<div class="tloc">Items: ${list(head.Items).map((x) => esc(D.items[x] || x)).join(', ')}</div>` : '') +
     trainerGives(i).map((r) => `<div class="tloc tgive">Gives: ${itemLink(r.item, r.qty)}</div>`).join('') +

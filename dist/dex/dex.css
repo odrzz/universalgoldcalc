@@ -201,7 +201,7 @@ h3 { margin:16px 0 6px; font-size:14px; color:var(--acc); border-bottom:1px soli
 .slist.encounters.editing { gap:4px; }
 
 /* trainers fought together */
-.badge.dbl { background:#6fb3ff; } .badge.b2b { background:#ff8a7a; } .badge.alt { background:#8fd694; }
+.badge.dbl { background:#6fb3ff; } .badge.b2b { background:#ff8a7a; } .badge.alt { background:#8fd694; } .badge.opt { background:none; color:#aeb2c6; box-shadow:0 0 0 1px #5b6078 inset; }
 .tgroup { border:2px solid #6fb3ff; border-radius:12px; padding:8px; margin:10px 0; background:#6fb3ff0d; }
 .tgroup.b2b { border-color:#ff8a7a; background:#ff8a7a0d; }
 .tgroup.alt { border-color:#8fd694; background:#8fd6940d; }
