@@ -463,6 +463,10 @@ window.UGSPLITS = {
      "sec": "SCHOOLKID_M,Andrew"
     },
     {
+     "t": "trainer",
+     "sec": "POKEMONTRAINER_Cheren,Cheren"
+    },
+    {
      "t": "label",
      "text": "Viridian Forest"
     },
@@ -573,6 +577,12 @@ window.UGSPLITS = {
     {
      "t": "label",
      "text": "Route 1"
+    },
+    {
+     "t": "item",
+     "item": "BLACKGLASSES",
+     "qty": 1,
+     "note": "From Cheren"
     },
     {
      "t": "item",
