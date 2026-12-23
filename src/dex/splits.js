@@ -555,6 +555,12 @@ window.UGSPLITS = {
      "note": ""
     },
     {
+     "t": "item",
+     "item": "FIGHTINGGEM",
+     "qty": 1,
+     "note": "From Blue"
+    },
+    {
      "t": "label",
      "text": "Oak's Lab"
     },
