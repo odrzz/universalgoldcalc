@@ -468,6 +468,18 @@ window.UGSPLITS = {
     },
     {
      "t": "label",
+     "text": "Route 22"
+    },
+    {
+     "t": "trainer",
+     "sec": "VETERAN_M,Grant"
+    },
+    {
+     "t": "trainer",
+     "sec": "PICNICKER,Dana"
+    },
+    {
+     "t": "label",
      "text": "Viridian Forest"
     },
     {
