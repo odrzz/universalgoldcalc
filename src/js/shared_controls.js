@@ -1,7 +1,10 @@
-// Universal Gold: if an icon isn't in the online sprite collection, use our own copy in img/icons.
+// Universal Gold: normal icons are in img/sprites (a copy of github.com/May8th1995/sprites: loaded from there, GitHub refused
+// some of them at random when a page asked for many). If an icon isn't in that collection, use the game's own in img/icons.
 // If that's missing too, fall back to the base form's icon (Chimecho-Mega -> Chimecho).
 var UG_ICON_SIZE = 36;
-var UG_SPRITE_URL = 'https://raw.githubusercontent.com/May8th1995/sprites/master/';
+var UG_SPRITE_URL = new URL('./img/sprites/', document.baseURI).href;
+// Windows can't have a colon in a file name: Type: Null -> Type Null.png
+function ugSpriteUrl(name) { return UG_SPRITE_URL + encodeURIComponent(name.replace(/:/g, '')) + '.png'; }
 
 document.addEventListener('error', function (e) {
   var img = e.target;
@@ -23,27 +26,27 @@ document.addEventListener('error', function (e) {
     img.src = normal;
     return;
   }
-  var isOnline = src.indexOf('May8th1995/sprites') !== -1;
+  var isOnline = src.indexOf('/img/sprites/') !== -1;
   var isOurs = src.indexOf('/img/icons/') !== -1;
   if (isOnline && src !== img.dataset.ugTried) {
-    // A new icon failed online: try our own copy
+    // A new icon isn't in the collection: try the game's own
     img.dataset.ugName = decodeURIComponent(src.split('/').pop().replace(/\.png$/, ''));
     img.src = './img/icons/' + encodeURIComponent(img.dataset.ugName) + '.png';
   } else if (isOurs || src === img.dataset.ugTried) {
-    // Ours is missing too: try the online icon for the name minus its last part
+    // Ours is missing too: try the collection's icon for the name minus its last part
     var name = img.dataset.ugName || '';
     var cut = name.lastIndexOf('-');
     if (cut <= 0) return;
     img.dataset.ugName = name.slice(0, cut);
-    img.dataset.ugTried = UG_SPRITE_URL + encodeURIComponent(img.dataset.ugName) + '.png';
+    img.dataset.ugTried = ugSpriteUrl(img.dataset.ugName);
     img.src = img.dataset.ugTried;
   }
 }, true);
 
-// Size our own icons to match the online ones. The Pokemon is drawn at UG_ICON_SIZE, and padding
-// makes the whole image (and so its Color Code box) the same size as a normal online icon.
-// Online icons get their normal size back when a slot is reused.
-var UG_REF_SIZE = null; // size of a normal online icon, measured once
+// Size our own icons to match the collection's. The Pokemon is drawn at UG_ICON_SIZE, and padding
+// makes the whole image (and so its Color Code box) the same size as a normal icon.
+// Normal icons get their normal size back when a slot is reused.
+var UG_REF_SIZE = null; // size of a normal icon, measured once
 function ugSizeIcon(img) {
   var isOurs = img.src.indexOf('/img/icons/') !== -1;
   if (!isOurs) {
@@ -74,7 +77,7 @@ function ugSizeIcon(img) {
 document.addEventListener('load', function (e) {
   var img = e.target;
   if (img.tagName !== 'IMG') return;
-  if (img.src.indexOf('/img/icons/') === -1 && img.src.indexOf('May8th1995/sprites') === -1) return;
+  if (img.src.indexOf('/img/icons/') === -1 && img.src.indexOf('/img/sprites/') === -1) return;
   ugSizeIcon(img);
 }, true);
 
@@ -581,7 +584,7 @@ $(".set-selector").change(function () {
 				if (ugSet && ugSet.rareForm) {
 					ugSetBoxIcon(newPoke, {name: pok_name, rareForm: ugSet.rareForm});
 				} else {
-					newPoke.src = `https://raw.githubusercontent.com/May8th1995/sprites/master/${pok_name}.png`;
+					newPoke.src = ugSpriteUrl(pok_name);
 				}
 				newPoke.title = `${next_poks[i]}, ${next_poks[i]} BP`;
 				nextTrainer=`${next_poks[i]}`
@@ -1591,9 +1594,9 @@ function getSrcImgPokemon(poke) {
 		return
 	}
 	if (poke.name == "Aegislash-Shield") {
-		return `https://raw.githubusercontent.com/May8th1995/sprites/master/Aegislash.png`
+		return ugSpriteUrl('Aegislash')
 	} else {
-		return `https://raw.githubusercontent.com/May8th1995/sprites/master/${poke.name}.png`
+		return ugSpriteUrl(poke.name)
 	}
 }
 
