@@ -665,7 +665,7 @@ function trainerGives(i) {
 }
 // Bosses: the boss classes, or an ace at its split's level cap (Monty, Elder Li)
 const isBoss = (i) => BOSS.test(i.type) || !!(TRBY[i.sec] && TRBY[i.sec].boss);
-const optTag = (i) => (TRBY[i.sec] && TRBY[i.sec].optional && !isBoss(i) ? '<span class="badge opt" title="You can walk past this Trainer without battling (unless you turned on All Trainers in the setup)">OPTIONAL</span>' : '');
+const optTag = (i) => (TRBY[i.sec] && TRBY[i.sec].optional && !isBoss(i) ? '<span class="badge opt" title="This battle is your choice (unless you turned on All Trainers in the setup)">OPTIONAL</span>' : '');
 function trainerCard(i) {
   const boss = isBoss(i), m = i.model, head = propsDict(m.head);
   const stateTag = i.state === 'edited' ? '<span class="badge" title="Edited in the dex: Copy as PBS and paste it into trainers.txt">EDITED</span>'

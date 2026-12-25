@@ -1,7 +1,10 @@
 // Which trainers can be walked past? Used by build_dex.js, so the OPTIONAL tag always matches the current maps.
 // A trainer is optional when blocking its tile and its whole line of sight still leaves every way through the map open
 // (map exits, map edges and boss battles, on foot). Trainers of a Gym (a map with a LEADER_ battle) and bosses never count
-// as optional. Where the way through can't be worked out (e.g. floors joined by scripts), nothing is tagged.
+// as optional.
+// 2026-12-24: route Trainers don't spot the player any more, they are talked to and ask Yes / No (the game's 108_RouteTrainers.rb: events
+// named Trainer(N), except in Gyms and on its KEEP_SIGHT maps). They have no line of sight: optional unless they stand in the only way through.
+// For everybody else: where the way through can't be worked out (e.g. floors joined by scripts), nothing is tagged.
 'use strict';
 const table = (o) => { const b = o.__bytes, xs = b.readInt32LE(4), ys = b.readInt32LE(8); return { xs, ys, at: (x, y = 0, z = 0) => { const p = 20 + 2 * (x + y * xs + z * xs * ys); return p + 2 <= b.length ? b.readInt16LE(p) : 0; } }; };
 const DIRS = [[0, 1, 1, 8, 2], [-1, 0, 2, 4, 4], [1, 0, 4, 2, 6], [0, -1, 8, 1, 8]];   // dx, dy, leave bit, enter bit, RMXP direction
@@ -25,7 +28,7 @@ function battlesOf(ev) {
 }
 
 // map, its id, the loaded Tilesets, ids of maps with connections, isBoss(sec) -> [{ secs, state: 'free' | 'blocks' | 'gym' | 'boss' | 'unknown' }]
-function analyze(map, id, tilesets, connected, isBoss) {
+function analyze(map, id, tilesets, connected, isBoss, keepSight = new Set()) {
   const evs = [...map.events.values()], fights = evs.map((e) => ({ e, b: battlesOf(e) })).filter((o) => o.b.size);
   if (!fights.length) return [];
   const ts = tilesets[map.tileset_id], pa = table(ts.passages), pr = table(ts.priorities), tg = table(ts.terrain_tags), t = table(map.data);
@@ -54,7 +57,10 @@ function analyze(map, id, tilesets, connected, isBoss) {
     }
   }
   for (const o of fights) { const k = [...o.b.keys()]; if (k.some(isBoss)) spots.push({ n: 'boss ' + k[0], t: near(o.e.x, o.e.y) }); }
+  const gym = fights.some((o) => [...o.b.keys()].some((k) => /^LEADER/i.test(k)));
+  const asks = (o) => /trainer\(\d+\)/i.test(o.e.name || '') && !gym && !keepSight.has(id) && ![...o.b.keys()].some((k) => /^(LEADER_|ROCKETADMIN|POKEMONTRAINER|RIVAL)/.test(k));
   const sight = (o) => {
+    if (asks(o)) return [key(o.e.x, o.e.y)];
     const e = o.e, p = e.pages[[...o.b.values()][0]], m = /trainer\((\d+)\)/i.exec(e.name || ''), ret = [key(e.x, e.y)];
     if (m && p.trigger !== 0) {
       const d = DIRS.find((q) => q[4] === p.graphic.direction) || DIRS[0];
@@ -81,14 +87,13 @@ function analyze(map, id, tilesets, connected, isBoss) {
     return ret;
   };
   const base = links(new Set()), through = [...base].some((l) => base.has(l.split('|').reverse().join('|')));
-  const gym = fights.some((o) => [...o.b.keys()].some((k) => /^LEADER/i.test(k)));
   const groups = new Map();
   for (const o of fights) { const k = [...o.b.keys()].join('&'); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(o); }
   const cut = (tiles) => { const now = links(new Set(tiles)); return [...base].some((l) => !now.has(l)); };
   const ret = [];
   for (const list of groups.values()) {
     const secs = [...list[0].b.keys()], tiles = list.flatMap(sight);
-    ret.push({ secs, tiles, state: secs.some(isBoss) ? 'boss' : gym ? 'gym' : !through ? 'unknown' : cut(tiles) ? 'blocks' : 'free' });
+    ret.push({ secs, tiles, state: secs.some(isBoss) ? 'boss' : gym ? 'gym' : !through && !list.every(asks) ? 'unknown' : cut(tiles) ? 'blocks' : 'free' });
   }
   // avoiding one must not force you into another
   const free = ret.filter((r) => r.state === 'free');

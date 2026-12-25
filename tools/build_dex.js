@@ -193,11 +193,12 @@ const BOSS = /^(BOSSRIFT|LEADER|RIVAL|POKEMONTRAINER|ROCKETADMIN|ROCKETEXEC|RESE
 for (const t of trainers) t.boss = BOSS.test(t.type) || Math.max(0, ...t.mons.map((m) => m.lv)) >= LEVEL_CAPS[t.split - 1];
 // Optional trainers: worked out from the maps (tools/optional_trainers.js)
 const avoid = {};   // trainer section -> ['free' | 'blocks' | ...], one per map it's on
-let tilesets = null, analyzeMap = null;
+let tilesets = null, analyzeMap = null, keepSight = new Set();
 const connected = new Set();
 try {
   tilesets = rx && rx.load(fs.readFileSync(path.join(dataDir, 'Tilesets.rxdata')));
   analyzeMap = require('./optional_trainers.js').analyze;
+  { const F = path.join(dataDir, '../Plugins/Cosmic Variants/108_RouteTrainers.rb'), k = fs.existsSync(F) && /KEEP_SIGHT\s*=\s*\[([^\]]*)\]/.exec(fs.readFileSync(F, 'utf8')); if (k) keepSight = new Set(k[1].split(',').map(Number)); }
   for (const l of fs.readFileSync(path.join(pbsDir, 'map_connections.txt'), 'utf8').split(/\r?\n/)) {
     const c = l.replace(/#.*/, '').split(','); if (c.length >= 6) { connected.add(+c[0]); connected.add(+c[3]); }
   }
@@ -213,7 +214,7 @@ if (rx) {
     try { map = rx.load(fs.readFileSync(path.join(dataDir, f))); } catch (e) { console.warn(`Skipped ${f}: ${e.message}`); continue; }
     if (!map || !map.events) continue;
     if (tilesets && analyzeMap) {
-      try { for (const r of analyzeMap(map, mapId, tilesets, connected, (s) => !!(trainerBySec[s] && trainerBySec[s].boss))) for (const s of r.secs) (avoid[s] = avoid[s] || []).push(r.state); }
+      try { for (const r of analyzeMap(map, mapId, tilesets, connected, (s) => !!(trainerBySec[s] && trainerBySec[s].boss), keepSight)) for (const s of r.secs) (avoid[s] = avoid[s] || []).push(r.state); }
       catch (e) { console.warn(`Optional trainers: ${f} skipped (${e.message})`); }
     }
     for (const [, ev] of map.events) {
