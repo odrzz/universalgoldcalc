@@ -944,7 +944,7 @@ window.UGSPLITS = {
      "t": "item",
      "item": "BLACKSLUDGE",
      "qty": 1,
-     "note": ""
+     "note": "From Proton"
     },
     {
      "t": "item",
@@ -994,7 +994,49 @@ window.UGSPLITS = {
      "t": "item",
      "item": "CHARCOAL",
      "qty": 1,
-     "note": ""
+     "note": "From Kurt, after the Well"
+    },
+    {
+     "t": "item",
+     "item": "LEVELBALL",
+     "qty": 5,
+     "note": "From Kurt, after the Well"
+    },
+    {
+     "t": "item",
+     "item": "LUREBALL",
+     "qty": 5,
+     "note": "From Kurt, after the Well"
+    },
+    {
+     "t": "item",
+     "item": "MOONBALL",
+     "qty": 5,
+     "note": "From Kurt, after the Well"
+    },
+    {
+     "t": "item",
+     "item": "FRIENDBALL",
+     "qty": 5,
+     "note": "From Kurt, after the Well"
+    },
+    {
+     "t": "item",
+     "item": "LOVEBALL",
+     "qty": 5,
+     "note": "From Kurt, after the Well"
+    },
+    {
+     "t": "item",
+     "item": "HEAVYBALL",
+     "qty": 5,
+     "note": "From Kurt, after the Well"
+    },
+    {
+     "t": "item",
+     "item": "FASTBALL",
+     "qty": 5,
+     "note": "From Kurt, after the Well"
     },
     {
      "t": "item",
