@@ -425,18 +425,6 @@ window.UGSPLITS = {
      "item": "TM230",
      "qty": 1,
      "note": ""
-    },
-    {
-     "t": "item",
-     "item": "MYSTICWATER",
-     "qty": 1,
-     "note": ""
-    },
-    {
-     "t": "item",
-     "item": "TM023",
-     "qty": 1,
-     "note": ""
     }
    ]
   },
@@ -714,6 +702,10 @@ window.UGSPLITS = {
     },
     {
      "t": "trainer",
+     "sec": "POKEMONTRAINER_Hau,Hau"
+    },
+    {
+     "t": "trainer",
      "sec": "TEAMROCKET_M,Vince"
     },
     {
@@ -810,12 +802,6 @@ window.UGSPLITS = {
     },
     {
      "t": "item",
-     "item": "TM230",
-     "qty": 1,
-     "note": ""
-    },
-    {
-     "t": "item",
      "item": "MYSTICWATER",
      "qty": 1,
      "note": ""
@@ -824,7 +810,19 @@ window.UGSPLITS = {
      "t": "item",
      "item": "TM023",
      "qty": 1,
-     "note": ""
+     "note": "Needs Cut"
+    },
+    {
+     "t": "item",
+     "item": "EXPERTBELT",
+     "qty": 1,
+     "note": "From Hau"
+    },
+    {
+     "t": "item",
+     "item": "BIGMALASADA",
+     "qty": 3,
+     "note": "From Hau"
     },
     {
      "t": "label",
@@ -892,7 +890,7 @@ window.UGSPLITS = {
     },
     {
      "t": "item",
-     "item": "EXPERTBELT",
+     "item": "TWISTEDSPOON",
      "qty": 1,
      "note": ""
     },
