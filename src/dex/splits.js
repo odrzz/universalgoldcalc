@@ -1065,6 +1065,10 @@ window.UGSPLITS = {
      "sec": "YOUNGSTER,Ben"
     },
     {
+     "t": "trainer",
+     "sec": "POKEMONTRAINER_Nemona,Nemona"
+    },
+    {
      "t": "label",
      "text": "Mt. Moon"
     },
@@ -1183,6 +1187,12 @@ window.UGSPLITS = {
     {
      "t": "label",
      "text": "Route 3"
+    },
+    {
+     "t": "item",
+     "item": "BLACKBELT",
+     "qty": 1,
+     "note": "From Nemona"
     },
     {
      "t": "item",
