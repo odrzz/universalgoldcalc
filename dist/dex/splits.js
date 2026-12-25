@@ -705,12 +705,12 @@ window.UGSPLITS = {
      "sec": "POKEMONTRAINER_Hau,Hau"
     },
     {
-     "t": "trainer",
-     "sec": "TEAMROCKET_M,Vince"
+     "t": "label",
+     "text": "Sea Spray Town"
     },
     {
      "t": "trainer",
-     "sec": "TEAMROCKET_F,Zara"
+     "sec": "POKEMONTRAINER_Klara,Klara"
     },
     {
      "t": "label",
@@ -719,6 +719,14 @@ window.UGSPLITS = {
     {
      "t": "trainer",
      "sec": "HIKER,Daniel"
+    },
+    {
+     "t": "trainer",
+     "sec": "TEAMROCKET_M,Vince"
+    },
+    {
+     "t": "trainer",
+     "sec": "TEAMROCKET_F,Zara"
     },
     {
      "t": "trainer",
@@ -826,7 +834,13 @@ window.UGSPLITS = {
     },
     {
      "t": "label",
-     "text": "Map 70"
+     "text": "Sea Spray Town"
+    },
+    {
+     "t": "item",
+     "item": "TM091",
+     "qty": 1,
+     "note": "From Klara"
     },
     {
      "t": "item",
