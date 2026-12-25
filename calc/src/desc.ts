@@ -141,6 +141,15 @@ export function getRecovery(
     }
   }
 
+  // Universal Gold: Gale Harvest heals half of all the damage a Flying move deals
+  if (attacker.hasAbility('Gale Harvest') && move.type === 'Flying' && move.category !== 'Status') {
+    const dealt = [minD, maxD].map(d => Math.min(d.reduce((a, b) => a + b, 0) * move.hits, defender.curHP()));
+    if (dealt[1] > 0) {
+      recovery[0] += Math.max(1, Math.round(dealt[0] / 2));
+      recovery[1] += Math.max(1, Math.round(dealt[1] / 2));
+    }
+  }
+
   if (recovery[1] === 0) return {recovery, text};
 
   const minHealthRecovered = toDisplay(notation, recovery[0], attacker.maxHP());

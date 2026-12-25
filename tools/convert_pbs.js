@@ -465,7 +465,7 @@ fs.writeFileSync(SETDEX_FILE, `var ${SETDEX_VAR} = {${setLines.join(',\n')}};\n`
 
 // ---------------- Moves ----------------
 // Each move gets the fields that matter for damage. In the calc these are merged over the stock move,
-// so stock-only details (secondary effects for Sheer Force, etc.) are kept. The "extra" fields are only
+// so stock-only details are kept. The "extra" fields are only
 // used for brand-new moves the calc doesn't know, since the stock data already handles those mechanics.
 
 const FLAG_FIELDS = { Contact: 'makesContact', Punching: 'isPunch', Biting: 'isBite', Bomb: 'isBullet',
@@ -499,6 +499,8 @@ for (const [id, m] of Object.entries(movesPBS)) {
   };
   for (const [flag, field] of Object.entries(FLAG_FIELDS)) entry[field] = flags.includes(flag);
   if (TARGETS[m.Target]) entry.target = TARGETS[m.Target];
+  // Universal Gold: Sheer Force boosts exactly the moves with an effect chance in moves.txt, as in battle
+  if (entry.category !== 'Status') entry.secondaries = Number(m.EffectChance) > 0 ? true : null;
   // Universal Gold: moves that ignore the target's defensive stat changes (Hydrosnipe, like Sacred Sword)
   if (m.FunctionCode === 'IgnoreTargetDefSpDefEvaStatStages') entry.ignoreDefensive = true;
   // Universal Gold moves that reuse a Z-Move / G-Max name are ordinary moves here

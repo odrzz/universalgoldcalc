@@ -75,6 +75,13 @@ function getRecovery(gen, attacker, defender, move, damage, notation) {
             recovery[1] += Math.min(Math.round(maxD[i] * move.hits * percentHealed), max);
         }
     }
+    if (attacker.hasAbility('Gale Harvest') && move.type === 'Flying' && move.category !== 'Status') {
+        var dealt = [minD, maxD].map(function (d) { return Math.min(d.reduce(function (a, b) { return a + b; }, 0) * move.hits, defender.curHP()); });
+        if (dealt[1] > 0) {
+            recovery[0] += Math.max(1, Math.round(dealt[0] / 2));
+            recovery[1] += Math.max(1, Math.round(dealt[1] / 2));
+        }
+    }
     if (recovery[1] === 0)
         return { recovery: recovery, text: text };
     var minHealthRecovered = toDisplay(notation, recovery[0], attacker.maxHP());
