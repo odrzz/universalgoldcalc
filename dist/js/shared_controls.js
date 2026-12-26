@@ -56,10 +56,12 @@ function ugSizeIcon(img) {
   }
   var w = UG_REF_SIZE ? UG_REF_SIZE.w : UG_ICON_SIZE;
   var h = UG_REF_SIZE ? UG_REF_SIZE.h : UG_ICON_SIZE;
-  img.style.boxSizing = 'border-box';
-  img.style.width = w + 'px';
-  img.style.height = h + 'px';
-  img.style.padding = Math.max(0, (h - UG_ICON_SIZE) / 2) + 'px ' + Math.max(0, (w - UG_ICON_SIZE) / 2) + 'px';
+  // content-box: a border goes around the icon, as it does for the normal ones (inside, the box and the Pokemon got smaller)
+  var py = Math.max(0, (h - UG_ICON_SIZE) / 2), px = Math.max(0, (w - UG_ICON_SIZE) / 2);
+  img.style.boxSizing = 'content-box';
+  img.style.width = (w - 2 * px) + 'px';
+  img.style.height = (h - 2 * py) + 'px';
+  img.style.padding = py + 'px ' + px + 'px';
   img.style.objectFit = 'contain';
   img.style.imageRendering = 'pixelated';
 }
