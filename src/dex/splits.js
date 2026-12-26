@@ -1102,6 +1102,14 @@ window.UGSPLITS = {
     },
     {
      "t": "label",
+     "text": "Cerulean City"
+    },
+    {
+     "t": "trainer",
+     "sec": "POKEMONTRAINER_Bianca,Bianca"
+    },
+    {
+     "t": "label",
      "text": "Route 24"
     },
     {
@@ -1277,6 +1285,12 @@ window.UGSPLITS = {
     {
      "t": "label",
      "text": "Cerulean City"
+    },
+    {
+     "t": "item",
+     "item": "THROATSPRAY",
+     "qty": 1,
+     "note": "From Bianca"
     },
     {
      "t": "item",
