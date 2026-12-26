@@ -635,6 +635,7 @@ $(".set-selector").change(function () {
 		var itemObj = pokeObj.find(".item");
 		var randset = $("#randoms").prop("checked") ? randdex[pokemonName] : undefined;
 		var regSets = pokemonName in setdex && setName in setdex[pokemonName];
+		ugBossHP(pokeObj, regSets ? setdex[pokemonName][setName].bossHP : 1);
 q
 		if (randset) {
 			var listItems = randdex[pokemonName].items ? randdex[pokemonName].items : [];
@@ -960,6 +961,7 @@ function createPokemon(pokeInfo) {
 			nature: set.nature,
 			ivs: ivs,
 			evs: evs,
+			bossHP: set.bossHP,
 			moves: pokemonMoves
 		});
 	} else {
@@ -1011,6 +1013,7 @@ function createPokemon(pokeInfo) {
 			teraType: teraType,
 			rareForm: pokeInfo.find(".rareForm").val() || undefined,
 			ability2: pokeInfo.find(".ability2-row").is(":visible") ? (pokeInfo.find("select.ability2").val() || undefined) : undefined,
+			bossHP: pokeInfo.data("bossHP") || undefined,
 			boosts: boosts,
 			curHP: curHP,
 			status: CALC_STATUS[pokeInfo.find(".status").val()],
@@ -1113,6 +1116,12 @@ function createField() {
 	});
 }
 
+// Universal Gold: a Behemoth's HP multiplier (from its set), shown under its HP
+function ugBossHP(poke, times) {
+	poke.data("bossHP", times > 1 ? times : 1);
+	poke.find(".boss-hp").text(times > 1 ? "Behemoth: HP x" + times + ". It changes once at half HP, and no hit can take it past half before that." : "").toggle(times > 1);
+}
+
 function calcHP(poke) {
 	var total = calcStat(poke, "hp");
 	var $maxHP = poke.find(".max-hp");
@@ -1150,6 +1159,7 @@ function calcStat(poke, StatID) {
 	if (gen > 7 && StatID === "hp" && poke.isDynamaxed && total !== 1) {
 		total *= 2;
 	}
+	if (StatID === "hp") total = Math.round(total * (poke.data("bossHP") || 1)); // Universal Gold: Behemoths
 	stat.find(".total").text(total);
 	return total;
 }

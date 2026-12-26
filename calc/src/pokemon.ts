@@ -36,6 +36,7 @@ export class Pokemon implements State.Pokemon {
   teraType?: I.TypeName;
   rareForm?: string;
   ability2?: I.AbilityName;
+  bossHP?: number;
 
   nature: I.NatureName;
   ivs: I.StatsTable;
@@ -78,6 +79,7 @@ export class Pokemon implements State.Pokemon {
     this.teraType = options.teraType;
     this.rareForm = options.rareForm;
     this.ability2 = options.ability2;
+    this.bossHP = options.bossHP;
     this.item = options.item;
     this.nature = options.nature || ('Serious' as I.NatureName);
     this.ivs = Pokemon.withDefault(gen, options.ivs, 31);
@@ -107,6 +109,11 @@ export class Pokemon implements State.Pokemon {
       const val = this.calcStat(gen, stat);
       this.rawStats[stat] = val;
       this.stats[stat] = val;
+    }
+
+    // Universal Gold: Behemoths have more HP than their species (077_Behemoths.rb rounds the same way)
+    if (this.bossHP && this.bossHP !== 1) {
+      this.rawStats.hp = this.stats.hp = Math.round(this.rawStats.hp * this.bossHP);
     }
 
     const curHP = options.curHP || options.originalCurHP;
@@ -202,6 +209,7 @@ export class Pokemon implements State.Pokemon {
       teraType: this.teraType,
       rareForm: this.rareForm,
       ability2: this.ability2,
+      bossHP: this.bossHP,
       toxicCounter: this.toxicCounter,
       moves: this.moves.slice(),
       overrides: this.species,

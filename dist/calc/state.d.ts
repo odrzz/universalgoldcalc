@@ -19,6 +19,7 @@ export declare namespace State {
         teraType?: I.TypeName;
         rareForm?: string;
         ability2?: I.AbilityName;
+        bossHP?: number;
         toxicCounter?: number;
         moves?: I.MoveName[];
         overrides?: Partial<I.Specie>;

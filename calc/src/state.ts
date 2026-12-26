@@ -22,6 +22,8 @@ export namespace State {
     rareForm?: string;
     /** Universal Gold: the Universal Orb's second ability */
     ability2?: I.AbilityName;
+    /** Universal Gold: a Behemoth's HP multiplier (2 = double HP) */
+    bossHP?: number;
     toxicCounter?: number;
     moves?: I.MoveName[];
     overrides?: Partial<I.Specie>;

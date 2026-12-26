@@ -357,6 +357,7 @@ for (const file of pbsFiles('trainers')) {
       const props = {};
       for (const k of ['Form', 'Moves', 'Ability', 'Item', 'Nature', 'IV', 'EV']) if (f[k]) props[k] = f[k];
       if (f.Cosmic) props.RareForm = f.Cosmic;
+      if (f.BossHP) props.BossHP = f.BossHP;
       addTeam(f.BossHP ? `Behemoth ${b.name} x${f.BossHP} HP` : `Rift Boss ${b.name}`, [{ spec, level: parseInt(lvl, 10), props }]);
     }
   }
@@ -441,6 +442,7 @@ function addTeam(label, team, optional) {
       set.ivs = statSpread(mon.props.IV, TRAINER_IV);
       set.evs = statSpread(mon.props.EV, TRAINER_EV);
       if (optional) set.optional = true;
+      if (parseFloat(mon.props.BossHP) > 1) set.bossHP = parseFloat(mon.props.BossHP);
       set.index = index++;
 
       const spName = speciesName(id, form);

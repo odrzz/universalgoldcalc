@@ -24,6 +24,7 @@ export declare class Pokemon implements State.Pokemon {
     teraType?: I.TypeName;
     rareForm?: string;
     ability2?: I.AbilityName;
+    bossHP?: number;
     nature: I.NatureName;
     ivs: I.StatsTable;
     evs: I.StatsTable;

@@ -53,6 +53,7 @@ var Pokemon = (function () {
         this.teraType = options.teraType;
         this.rareForm = options.rareForm;
         this.ability2 = options.ability2;
+        this.bossHP = options.bossHP;
         this.item = options.item;
         this.nature = options.nature || 'Serious';
         this.ivs = Pokemon.withDefault(gen, options.ivs, 31);
@@ -85,6 +86,9 @@ var Pokemon = (function () {
                 if (STATS_1_1 && !STATS_1_1.done && (_a = STATS_1["return"])) _a.call(STATS_1);
             }
             finally { if (e_1) throw e_1.error; }
+        }
+        if (this.bossHP && this.bossHP !== 1) {
+            this.rawStats.hp = this.stats.hp = Math.round(this.rawStats.hp * this.bossHP);
         }
         var curHP = options.curHP || options.originalCurHP;
         this.originalCurHP = curHP && curHP <= this.rawStats.hp ? curHP : this.rawStats.hp;
@@ -210,6 +214,7 @@ var Pokemon = (function () {
             teraType: this.teraType,
             rareForm: this.rareForm,
             ability2: this.ability2,
+            bossHP: this.bossHP,
             toxicCounter: this.toxicCounter,
             moves: this.moves.slice(),
             overrides: this.species
