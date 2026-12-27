@@ -1438,6 +1438,22 @@ window.UGSPLITS = {
     },
     {
      "t": "label",
+     "text": "Goldenrod City"
+    },
+    {
+     "t": "trainer",
+     "sec": "POKEMONTRAINER_Canari,Canari"
+    },
+    {
+     "t": "trainer",
+     "sec": "POKEMONTRAINER_Iono,Iono"
+    },
+    {
+     "t": "trainer",
+     "sec": "POKEMONTRAINER_Larry,Larry"
+    },
+    {
+     "t": "label",
      "text": "Goldenrod City Gym"
     },
     {
@@ -1566,7 +1582,19 @@ window.UGSPLITS = {
      "t": "item",
      "item": "METRONOME",
      "qty": 1,
-     "note": ""
+     "note": "From Canari (Game Corner)"
+    },
+    {
+     "t": "item",
+     "item": "TM072",
+     "qty": 1,
+     "note": "From Iono (Radio Tower)"
+    },
+    {
+     "t": "item",
+     "item": "ROOMSERVICE",
+     "qty": 1,
+     "note": "From Larry"
     },
     {
      "t": "item",
