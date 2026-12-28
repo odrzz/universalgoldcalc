@@ -42,8 +42,22 @@ var items_1 = require("../items");
 var result_1 = require("../result");
 var util_2 = require("./util");
 function calculateSMSSSV(gen, attacker, defender, move, field) {
-    var e_1, _a, e_2, _b;
-    var _c;
+    var e_1, _a, e_2, _b, e_3, _c;
+    var _d;
+    try {
+        for (var _e = __values([attacker, defender]), _f = _e.next(); !_f.done; _f = _e.next()) {
+            var p = _f.value;
+            if (p.passive() === 'universal')
+                p.status = '';
+        }
+    }
+    catch (e_1_1) { e_1 = { error: e_1_1 }; }
+    finally {
+        try {
+            if (_f && !_f.done && (_a = _e["return"])) _a.call(_e);
+        }
+        finally { if (e_1) throw e_1.error; }
+    }
     var attackerFrisk = checkFrisk(gen, attacker, defender);
     var defenderFrisk = checkFrisk(gen, defender, attacker);
     (0, util_2.checkAirLock)(attacker, field);
@@ -136,23 +150,23 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
         var best = 'Psychic';
         var bestMod = -1;
         try {
-            for (var _d = __values(gen.types), _e = _d.next(); !_e.done; _e = _d.next()) {
-                var tp = _e.value;
+            for (var _g = __values(gen.types), _h = _g.next(); !_h.done; _h = _g.next()) {
+                var tp = _h.value;
                 if (['???', 'Stellar'].includes(tp.name))
                     continue;
                 var mod = 1;
                 try {
-                    for (var _f = (e_2 = void 0, __values(defender.types)), _g = _f.next(); !_g.done; _g = _f.next()) {
-                        var dt = _g.value;
-                        mod *= (_c = tp.effectiveness[dt]) !== null && _c !== void 0 ? _c : 1;
+                    for (var _j = (e_3 = void 0, __values(defender.types)), _k = _j.next(); !_k.done; _k = _j.next()) {
+                        var dt = _k.value;
+                        mod *= (_d = tp.effectiveness[dt]) !== null && _d !== void 0 ? _d : 1;
                     }
                 }
-                catch (e_2_1) { e_2 = { error: e_2_1 }; }
+                catch (e_3_1) { e_3 = { error: e_3_1 }; }
                 finally {
                     try {
-                        if (_g && !_g.done && (_b = _f["return"])) _b.call(_f);
+                        if (_k && !_k.done && (_c = _j["return"])) _c.call(_j);
                     }
-                    finally { if (e_2) throw e_2.error; }
+                    finally { if (e_3) throw e_3.error; }
                 }
                 if (mod > bestMod || (mod === bestMod && tp.name === 'Psychic')) {
                     best = tp.name;
@@ -160,12 +174,12 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
                 }
             }
         }
-        catch (e_1_1) { e_1 = { error: e_1_1 }; }
+        catch (e_2_1) { e_2 = { error: e_2_1 }; }
         finally {
             try {
-                if (_e && !_e.done && (_a = _d["return"])) _a.call(_d);
+                if (_h && !_h.done && (_b = _g["return"])) _b.call(_g);
             }
-            finally { if (e_1) throw e_1.error; }
+            finally { if (e_2) throw e_2.error; }
         }
         type = best;
         desc.moveType = type;
@@ -327,11 +341,14 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
         typeEffectiveness = 1;
         desc.defenderForm = 'Stellar';
     }
+    var fullShell = defender.hasAbility('Tera Shell', 'Memory Helix') && defender.curHP() === defender.maxHP();
+    var overpower = false;
     if (typeEffectiveness > 0 && typeEffectiveness < 1 && attacker.passive() === 'nova') {
         typeEffectiveness = 1;
+        overpower = !fullShell;
         desc.attackerForm = 'Nova';
     }
-    if (defender.hasAbility('Tera Shell', 'Memory Helix') && defender.curHP() === defender.maxHP() && typeEffectiveness >= 1) {
+    if (fullShell && typeEffectiveness >= 1 && attacker.passive() !== 'nova') {
         typeEffectiveness = 0.5;
         desc.defenderAbility = defender.ability;
     }
@@ -531,6 +548,8 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
         !move.named('Facade');
     desc.isBurned = applyBurn;
     var finalMods = calculateFinalModsSMSSSV(gen, attacker, defender, move, field, desc, isCritical, typeEffectiveness);
+    if (overpower)
+        finalMods.push(6144);
     var protect = false;
     if (field.defenderSide.isProtected &&
         (attacker.isDynamaxed || (move.isZ && attacker.item && attacker.item.includes(' Z')))) {
@@ -576,6 +595,9 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
                 }
                 return affectedAmount;
             });
+            if (attacker.passive() === 'universal' && !attacker.hasAbility('Contrary')) {
+                return "continue";
+            }
             if (attacker.hasAbility('Contrary')) {
                 dropCount = Math.min(6, dropCount + move.dropsStats);
                 desc.attackerAbility = attacker.ability;
@@ -1037,10 +1059,6 @@ function calculateAttackSMSSSV(gen, attacker, defender, move, field, desc, isCri
         attack = attackSource.rawStats[attackStat];
         desc.defenderAbility = defender.ability;
     }
-    else if (defender.passive() === 'universal' && attackSource.boosts[attackStat] > 0) {
-        attack = attackSource.rawStats[attackStat];
-        desc.defenderForm = 'Universal';
-    }
     else {
         attack = attackSource.stats[attackStat];
         desc.attackBoost = attackSource.boosts[attackStat];
@@ -1179,10 +1197,6 @@ function calculateDefenseSMSSSV(gen, attacker, defender, move, field, desc, isCr
     else if (attacker.hasAbility('Unaware')) {
         defense = defender.rawStats[defenseStat];
         desc.attackerAbility = attacker.ability;
-    }
-    else if (attacker.passive() === 'universal' && defender.boosts[defenseStat] > 0) {
-        defense = defender.rawStats[defenseStat];
-        desc.attackerForm = 'Universal';
     }
     else {
         defense = defender.stats[defenseStat];
@@ -1402,7 +1416,7 @@ var LEAD_FOOT_MOVES = [
     'Aqua Step', 'Triple Axel', 'High Horsepower',
 ];
 function checkHivemind(pokemon) {
-    var e_3, _a;
+    var e_4, _a;
     if (pokemon.hasAbility('Hivemind') && pokemon.curHP() <= pokemon.maxHP() / 3) {
         try {
             for (var _b = __values(['atk', 'def', 'spa', 'spd', 'spe']), _c = _b.next(); !_c.done; _c = _b.next()) {
@@ -1410,17 +1424,17 @@ function checkHivemind(pokemon) {
                 pokemon.boosts[stat] = Math.max(-6, pokemon.boosts[stat] - 1);
             }
         }
-        catch (e_3_1) { e_3 = { error: e_3_1 }; }
+        catch (e_4_1) { e_4 = { error: e_4_1 }; }
         finally {
             try {
                 if (_c && !_c.done && (_a = _b["return"])) _a.call(_b);
             }
-            finally { if (e_3) throw e_3.error; }
+            finally { if (e_4) throw e_4.error; }
         }
     }
 }
 function checkDivination(gen, attacker, defender, move) {
-    var e_4, _a;
+    var e_5, _a;
     if (!defender.hasAbility('Divination'))
         return;
     var bestPower = 0;
@@ -1435,12 +1449,12 @@ function checkDivination(gen, attacker, defender, move) {
             }
         }
     }
-    catch (e_4_1) { e_4 = { error: e_4_1 }; }
+    catch (e_5_1) { e_5 = { error: e_5_1 }; }
     finally {
         try {
             if (_c && !_c.done && (_a = _b["return"])) _a.call(_b);
         }
-        finally { if (e_4) throw e_4.error; }
+        finally { if (e_5) throw e_5.error; }
     }
     if (category === 'Status')
         return;

@@ -356,7 +356,7 @@ function checkMultihitBoost(gen, attacker, defender, move, field, desc, usedWhit
         desc.defenderAbility = defender.ability;
     }
     var simple = attacker.hasAbility('Simple') ? 2 : 1;
-    if (move.dropsStats) {
+    if (move.dropsStats && (attacker.passive() !== 'universal' || attacker.hasAbility('Contrary'))) {
         if (attacker.hasAbility('Unaware')) {
             desc.attackerAbility = attacker.ability;
         }

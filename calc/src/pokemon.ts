@@ -149,11 +149,16 @@ export class Pokemon implements State.Pokemon {
   }
 
   /** Universal Gold: the full rare form's always-on passive (partials have none), or undefined.
-   *  Stellar: every hit taken is neutral. Nova: never resisted. Universal: opponents can't lower
-   *  its stats and it ignores their stat boosts. Solar: moves first within its priority bracket. */
+   *  Stellar: every hit taken is neutral. Nova: resisted hits do 1.5x instead. Universal (Astral): nothing lowers
+   *  its stats (its own moves included), no status conditions, no indirect damage. Solar: moves first within its priority bracket. */
   passive(): OrbGimmick | undefined {
     const orb = this.rareForm ? UG_FORM_ORBS[this.rareForm] : undefined;
     return orb ? orb.gimmick : undefined;
+  }
+
+  /** Universal Gold: takes no indirect damage (Magic Guard, or the Astral passive) */
+  noIndirectDamage() {
+    return this.hasAbility('Magic Guard') || this.passive() === 'universal';
   }
 
   /** Universal Gold: the Universal Orb's second ability, if it's active. */

@@ -52,6 +52,7 @@ export declare class Pokemon implements State.Pokemon {
     hasAbility(...abilities: string[]): boolean;
     orb(): OrbGimmick | undefined;
     passive(): OrbGimmick | undefined;
+    noIndirectDamage(): boolean;
     secondAbility(): I.AbilityName | undefined;
     hasItem(...items: string[]): boolean;
     hasStatus(...statuses: I.StatusName[]): boolean;

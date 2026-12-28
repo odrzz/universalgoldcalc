@@ -2299,9 +2299,9 @@ function ugFormIconSrc(form, name) {
 	return "./img/icons/" + form + "/" + encodeURIComponent(UG_FORM_ICON_ALIAS[name] || name) + ".png";
 }
 var UG_FORM_PASSIVE = {
-	"Universal": "can't have its stats lowered by foes; ignores their boosts",
+	"Universal": "no stat drops (own moves too), status or indirect damage",
 	"Stellar": "super-effective hits on it are neutral",
-	"Nova": "its moves are never resisted",
+	"Nova": "resisted hits do 1.5x damage instead",
 	"Solar": "moves first in its priority bracket"
 };
 

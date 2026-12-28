@@ -125,6 +125,9 @@ var Pokemon = (function () {
         var orb = this.rareForm ? exports.UG_FORM_ORBS[this.rareForm] : undefined;
         return orb ? orb.gimmick : undefined;
     };
+    Pokemon.prototype.noIndirectDamage = function () {
+        return this.hasAbility('Magic Guard') || this.passive() === 'universal';
+    };
     Pokemon.prototype.secondAbility = function () {
         if (!this.ability2 || !this.ability || this.ability2 === this.ability)
             return undefined;

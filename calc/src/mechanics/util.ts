@@ -333,7 +333,8 @@ export function checkMultihitBoost(
   }
 
   const simple = attacker.hasAbility('Simple') ? 2 : 1;
-  if (move.dropsStats) {
+  // Universal Gold: not even its own moves lower an Astral Pokemon's stats
+  if (move.dropsStats && (attacker.passive() !== 'universal' || attacker.hasAbility('Contrary'))) {
     if (attacker.hasAbility('Unaware')) {
       desc.attackerAbility = attacker.ability;
     } else {

@@ -336,12 +336,12 @@ function renderForms() {
     `<p class="flook">${look}</p><div class="fpass">Passive (always on)</div><p>${passive}</p></div>`;
   h += '<div class="fcards">';
   h += card('universal', 'Astral', 'Steady', 'A churning galaxy alive with stars.',
-    '<b>Its stats can\'t be lowered</b> by anything except its own moves (Intimidate, Sticky Web and stat-lowering moves all fail; Close Combat still lowers its own). ' +
-      'It also <b>ignores opponents\' stat boosts</b> (Attack, Defense, evasion...) when it attacks or is attacked.');
+    '<b>Nothing weakens it.</b> Its stats can\'t be lowered, not even by its own moves (Draco Meteor, Close Combat). It can\'t get a status condition, ' +
+      'and it takes no indirect damage: recoil, Life Orb, hazards, weather, Leech Seed... It can still be confused, and Substitute or Belly Drum still cost HP.');
   h += card('stellar', 'Stellar', 'Defensive', 'Brilliant crystal, as tough as it is beautiful.',
     '<b>Super-effective hits do normal damage</b> against it. Its resistances and type immunities still work.');
   h += card('nova', 'Nova', 'Offensive', 'A burst of uncontained energy.',
-    '<b>Its moves are never resisted:</b> not-very-effective hits do normal damage. Type immunities still stop them.');
+    '<b>Resisting it backfires:</b> hits that would be not very effective do <b>1.5x damage</b> instead. Type immunities still stop them.');
   h += card('solar', 'Solar', 'Tempo', 'White-hot heat rolling in waves.',
     '<b>It moves first among moves of the same priority</b>, whatever its Speed (Trick Room included). Priority moves still go before it; two Solar Pokémon go by Speed.');
   h += '</div>';

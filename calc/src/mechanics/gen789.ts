@@ -52,6 +52,11 @@ export function calculateSMSSSV(
 ) {
   // #region Initial
 
+  // Universal Gold: an Astral Pokemon can't have a status condition
+  for (const p of [attacker, defender]) {
+    if (p.passive() === 'universal') p.status = '';
+  }
+
   // Universal Gold: Frisk nullifies the opposing Pokemon's held item
   const attackerFrisk = checkFrisk(gen, attacker, defender);
   const defenderFrisk = checkFrisk(gen, defender, attacker);
@@ -352,17 +357,20 @@ export function calculateSMSSSV(
   }
 
   // Universal Gold passives: a Stellar defender takes super-effective hits neutrally (resistances stay), and a Nova attacker's
-  // moves are never resisted (type immunities still apply to both)
+  // resisted hits do 1.5x instead (Overpower, added to the final mods; not super effective) (type immunities still apply to both)
   if (typeEffectiveness > 1 && defender.passive() === 'stellar') {
     typeEffectiveness = 1;
     desc.defenderForm = 'Stellar';
   }
+  const fullShell = defender.hasAbility('Tera Shell', 'Memory Helix') && defender.curHP() === defender.maxHP();
+  let overpower = false;
   if (typeEffectiveness > 0 && typeEffectiveness < 1 && attacker.passive() === 'nova') {
     typeEffectiveness = 1;
+    overpower = !fullShell;
     desc.attackerForm = 'Nova';
   }
   // Universal Gold: Tera Shell / Memory Helix, at full HP every damaging hit is not very effective
-  if (defender.hasAbility('Tera Shell', 'Memory Helix') && defender.curHP() === defender.maxHP() && typeEffectiveness >= 1) {
+  if (fullShell && typeEffectiveness >= 1 && attacker.passive() !== 'nova') {
     typeEffectiveness = 0.5;
     desc.defenderAbility = defender.ability;
   }
@@ -628,6 +636,7 @@ export function calculateSMSSSV(
     isCritical,
     typeEffectiveness
   );
+  if (overpower) finalMods.push(6144);
 
   let protect = false;
   if (field.defenderSide.isProtected &&
@@ -689,6 +698,10 @@ export function calculateSMSSSV(
         }
         return affectedAmount;
       });
+      if (attacker.passive() === 'universal' && !attacker.hasAbility('Contrary')) {
+        // Universal Gold: not even its own moves lower an Astral Pokemon's stats
+        continue;
+      }
       if (attacker.hasAbility('Contrary')) {
         dropCount = Math.min(6, dropCount + move.dropsStats);
         desc.attackerAbility = attacker.ability;
@@ -1258,10 +1271,6 @@ export function calculateAttackSMSSSV(
   } else if (defender.hasAbility('Unaware')) {
     attack = attackSource.rawStats[attackStat];
     desc.defenderAbility = defender.ability;
-  } else if (defender.passive() === 'universal' && attackSource.boosts[attackStat] > 0) {
-    // Universal Gold: a Universal Pokemon ignores the opposing side's stat boosts
-    attack = attackSource.rawStats[attackStat];
-    desc.defenderForm = 'Universal';
   } else {
     attack = attackSource.stats[attackStat];
     desc.attackBoost = attackSource.boosts[attackStat];
@@ -1441,10 +1450,6 @@ export function calculateDefenseSMSSSV(
   } else if (attacker.hasAbility('Unaware')) {
     defense = defender.rawStats[defenseStat];
     desc.attackerAbility = attacker.ability;
-  } else if (attacker.passive() === 'universal' && defender.boosts[defenseStat] > 0) {
-    // Universal Gold: a Universal Pokemon ignores the opposing side's stat boosts
-    defense = defender.rawStats[defenseStat];
-    desc.attackerForm = 'Universal';
   } else {
     defense = defender.stats[defenseStat];
     desc.defenseBoost = defender.boosts[defenseStat];
