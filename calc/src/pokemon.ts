@@ -6,8 +6,7 @@ import {State} from './state';
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'] as I.StatID[];
 const SPC = new Set(['spc']);
 
-/** Universal Gold full rare forms. Each has a passive that is always on (no item needed);
- *  its Orb only opens a dimension in battle, which the calc doesn't model. */
+/** Universal Gold full rare forms. Each has a passive that is always on (no item needed). */
 export type OrbGimmick = 'universal' | 'stellar' | 'nova' | 'solar';
 export const UG_FORM_ORBS: {[form: string]: {item: string; gimmick: OrbGimmick}} = {
   Universal: {item: 'Universal Orb', gimmick: 'universal'},
@@ -144,7 +143,7 @@ export class Pokemon implements State.Pokemon {
     return !!(second && abilities.includes(second));
   }
 
-  /** Universal Gold: the old Orb gimmicks are gone (the Orbs now open dimensions instead). */
+  /** Universal Gold: the old Orb gimmicks are gone (the Orbs were removed from the game). */
   orb(): OrbGimmick | undefined {
     return undefined;
   }

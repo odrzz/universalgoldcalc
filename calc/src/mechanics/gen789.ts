@@ -64,17 +64,13 @@ export function calculateSMSSSV(
   checkItem(defender, field.isMagicRoom);
   checkWonderRoom(attacker, field.isWonderRoom);
   checkWonderRoom(defender, field.isWonderRoom);
-  // Universal Gold: under Crystal Lock no stat stage can change, so entry/seed boosts and drops don't happen
-  const crystalLock = field.hasDimension('Crystal Lock');
-  if (!crystalLock) {
-    checkSeedBoost(attacker, field);
-    checkSeedBoost(defender, field);
-    checkDauntlessShield(attacker, gen);
-    checkDauntlessShield(defender, gen);
-  }
+  checkSeedBoost(attacker, field);
+  checkSeedBoost(defender, field);
+  checkDauntlessShield(attacker, gen);
+  checkDauntlessShield(defender, gen);
   // Universal Gold: Hivemind (-1 to all stats at 33% HP or less) and Divination (+1 Def or Sp. Def)
   // (skipped for Parental Bond's second hit, since the first hit already applied them)
-  if (!attacker.hasAbility('Parental Bond (Child)') && !crystalLock) {
+  if (!attacker.hasAbility('Parental Bond (Child)')) {
     checkHivemind(attacker);
     checkHivemind(defender);
     checkDivination(gen, attacker, defender, move);
@@ -82,14 +78,12 @@ export function calculateSMSSSV(
 
   computeFinalStats(gen, attacker, defender, field, 'def', 'spd', 'spe');
 
-  if (!crystalLock) {
-    checkIntimidate(gen, attacker, defender);
-    checkIntimidate(gen, defender, attacker);
-    checkDownload(attacker, defender, field.isWonderRoom);
-    checkDownload(defender, attacker, field.isWonderRoom);
-    checkIntrepidSword(attacker, gen);
-    checkIntrepidSword(defender, gen);
-  }
+  checkIntimidate(gen, attacker, defender);
+  checkIntimidate(gen, defender, attacker);
+  checkDownload(attacker, defender, field.isWonderRoom);
+  checkDownload(defender, attacker, field.isWonderRoom);
+  checkIntrepidSword(attacker, gen);
+  checkIntrepidSword(defender, gen);
 
   computeFinalStats(gen, attacker, defender, field, 'atk', 'spa');
 
@@ -441,12 +435,6 @@ export function calculateSMSSSV(
     return result;
   }
 
-  // Universal Gold: in the Scorched dimension, priority moves fail against opponents
-  if (move.priority > 0 && field.hasDimension('Scorched')) {
-    desc.dimension = 'Scorched';
-    return result;
-  }
-
   const weightBasedMove = move.named('Heat Crash', 'Heavy Slam', 'Low Kick', 'Grass Knot');
   if (defender.isDynamaxed && weightBasedMove) {
     return result;
@@ -701,12 +689,6 @@ export function calculateSMSSSV(
         }
         return affectedAmount;
       });
-      // Universal Gold: Crystal Lock stops the move from lowering its user's stats
-      if (field.hasDimension('Crystal Lock')) {
-        desc.dimension = 'Crystal Lock';
-        continue;
-      }
-
       if (attacker.hasAbility('Contrary')) {
         dropCount = Math.min(6, dropCount + move.dropsStats);
         desc.attackerAbility = attacker.ability;

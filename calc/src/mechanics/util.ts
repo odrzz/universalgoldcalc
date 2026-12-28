@@ -288,8 +288,6 @@ export function checkMultihitBoost(
   desc: RawDesc,
   usedWhiteHerb = false
 ) {
-  // Universal Gold: Crystal Lock - no stat stage can change between hits
-  if (field.hasDimension('Crystal Lock')) return usedWhiteHerb;
   // NOTE: attacker.ability must be Parental Bond for these moves to be multi-hit
   if (move.named('Gyro Ball', 'Electro Ball') && defender.hasAbility('Gooey', 'Tangling Hair')) {
     // Gyro Ball (etc) makes contact into Gooey (etc) whenever its inflicting multiple hits because

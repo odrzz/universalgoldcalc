@@ -29,7 +29,7 @@ const EVO_METHODS = ['Level','LevelBloodmoon','LevelMale','LevelFemale','LevelDa
   'LevelDarkInParty','Item','ItemMale','ItemFemale','ItemDay','ItemNight','Happiness','HappinessDay','HappinessNight','HappinessMove',
   'HappinessMoveType','HasMove','HasMoveType','HasInParty','Location','Region','Trade','TradeItem','TradeSpecies','Event','AttackGreater',
   'DefenseGreater','AtkDefEqual','Silcoon','Cascoon','Ninjask','Shedinja','Beauty','HoldItem','HoldItemDay','HoldItemNight','DayHoldItem','NightHoldItem'];
-const POCKETS = { 1:'Items', 2:'Medicine', 3:'Poké Balls', 4:'TMs & HMs', 5:'Berries', 6:'Mail', 7:'Battle Items', 8:'Key Items' };
+const POCKETS = { 1:'Items', 2:'Medicine', 3:'Poké Balls', 4:'TMs & HMs', 5:'Berries', 6:'Mega Stones', 7:'Evolution Items', 8:'Key Items' };
 const CATS = ['Physical', 'Special', 'Status'];
 const TARGETS = ['None','User','NearAlly','UserOrNearAlly','AllAllies','UserAndAllies','NearFoe','RandomNearFoe','AllNearFoes','Foe',
   'AllFoes','NearOther','AllNearOthers','Other','AllBattlers','UserSide','FoeSide','BothSides'];

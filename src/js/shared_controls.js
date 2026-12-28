@@ -1065,7 +1065,6 @@ function createField() {
 	var isMagicRoom = $("#magicroom").prop("checked");
 	var isWonderRoom = $("#wonderroom").prop("checked");
 	var isGravity = $("#gravity").prop("checked");
-	var dimension = $("input:checkbox[name='dimension']:checked").val() || undefined; // Universal Gold
 	var isSR = [$("#srL").prop("checked"), $("#srR").prop("checked")];
 	var weather;
 	var spikes;
@@ -1109,7 +1108,7 @@ function createField() {
 	};
 	return new calc.Field({
 		gameType: gameType, weather: weather, terrain: terrain,
-		isMagicRoom: isMagicRoom, isWonderRoom: isWonderRoom, isGravity: isGravity, dimension: dimension,
+		isMagicRoom: isMagicRoom, isWonderRoom: isWonderRoom, isGravity: isGravity,
 		isBeadsOfRuin: isBeadsOfRuin, isTabletsOfRuin: isTabletsOfRuin,
 		isSwordOfRuin: isSwordOfRuin, isVesselOfRuin: isVesselOfRuin,
 		attackerSide: createSide(0), defenderSide: createSide(1)
@@ -1310,7 +1309,6 @@ function clearField() {
 	$("#switchingL").prop("checked", false);
 	$("#switchingR").prop("checked", false);
 	$("input:checkbox[name='terrain']").prop("checked", false);
-	$("input:checkbox[name='dimension']").prop("checked", false);
 }
 
 function getSetOptions(sets) {
@@ -2288,8 +2286,8 @@ $("#mainResult").click(function () {
 
 //------------------------------------------------------------------------------
 // Universal Gold: rare forms and their always-on passives.
-// The damage rules are in calc/src (Pokemon#passive, mechanics/gen789.ts). Orbs open dimensions
-// in battle, which the calc doesn't model; the old Universal Orb second ability is gone.
+// The damage rules are in calc/src (Pokemon#passive, mechanics/gen789.ts). The Orbs, their second
+// ability and their dimensions were removed from the game.
 //------------------------------------------------------------------------------
 var UG_FORM_ORB = {"Universal": "Astral Orb", "Stellar": "Stellar Orb", "Nova": "Nova Orb", "Solar": "Solar Orb"};
 // 2026-12-20: the Universal form is shown as "Astral"; "Universal" stays the internal key (icon folders, engine, sets).
@@ -2347,11 +2345,6 @@ function ugRefreshRareForm(pokeInfo, reset) {
 	pokeInfo.find("select.ability2").html("").val("");
 	pokeInfo.find(".ability2-row").hide();
 }
-
-// Universal Gold: only one dimension can be open at a time
-$("input:checkbox[name='dimension']").change(function () {
-	if ($(this).prop("checked")) $("input:checkbox[name='dimension']").not(this).prop("checked", false);
-});
 
 $(".rareForm").change(function () {
 	ugRefreshRareForm($(this).closest(".poke-info"), true);

@@ -54,27 +54,22 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     (0, util_2.checkItem)(defender, field.isMagicRoom);
     (0, util_2.checkWonderRoom)(attacker, field.isWonderRoom);
     (0, util_2.checkWonderRoom)(defender, field.isWonderRoom);
-    var crystalLock = field.hasDimension('Crystal Lock');
-    if (!crystalLock) {
-        (0, util_2.checkSeedBoost)(attacker, field);
-        (0, util_2.checkSeedBoost)(defender, field);
-        (0, util_2.checkDauntlessShield)(attacker, gen);
-        (0, util_2.checkDauntlessShield)(defender, gen);
-    }
-    if (!attacker.hasAbility('Parental Bond (Child)') && !crystalLock) {
+    (0, util_2.checkSeedBoost)(attacker, field);
+    (0, util_2.checkSeedBoost)(defender, field);
+    (0, util_2.checkDauntlessShield)(attacker, gen);
+    (0, util_2.checkDauntlessShield)(defender, gen);
+    if (!attacker.hasAbility('Parental Bond (Child)')) {
         checkHivemind(attacker);
         checkHivemind(defender);
         checkDivination(gen, attacker, defender, move);
     }
     (0, util_2.computeFinalStats)(gen, attacker, defender, field, 'def', 'spd', 'spe');
-    if (!crystalLock) {
-        (0, util_2.checkIntimidate)(gen, attacker, defender);
-        (0, util_2.checkIntimidate)(gen, defender, attacker);
-        (0, util_2.checkDownload)(attacker, defender, field.isWonderRoom);
-        (0, util_2.checkDownload)(defender, attacker, field.isWonderRoom);
-        (0, util_2.checkIntrepidSword)(attacker, gen);
-        (0, util_2.checkIntrepidSword)(defender, gen);
-    }
+    (0, util_2.checkIntimidate)(gen, attacker, defender);
+    (0, util_2.checkIntimidate)(gen, defender, attacker);
+    (0, util_2.checkDownload)(attacker, defender, field.isWonderRoom);
+    (0, util_2.checkDownload)(defender, attacker, field.isWonderRoom);
+    (0, util_2.checkIntrepidSword)(attacker, gen);
+    (0, util_2.checkIntrepidSword)(defender, gen);
     (0, util_2.computeFinalStats)(gen, attacker, defender, field, 'atk', 'spa');
     (0, util_2.checkInfiltrator)(attacker, field.defenderSide);
     (0, util_2.checkInfiltrator)(defender, field.attackerSide);
@@ -395,10 +390,6 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
         desc.terrain = field.terrain;
         return result;
     }
-    if (move.priority > 0 && field.hasDimension('Scorched')) {
-        desc.dimension = 'Scorched';
-        return result;
-    }
     var weightBasedMove = move.named('Heat Crash', 'Heavy Slam', 'Low Kick', 'Grass Knot');
     if (defender.isDynamaxed && weightBasedMove) {
         return result;
@@ -585,10 +576,6 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
                 }
                 return affectedAmount;
             });
-            if (field.hasDimension('Crystal Lock')) {
-                desc.dimension = 'Crystal Lock';
-                return "continue";
-            }
             if (attacker.hasAbility('Contrary')) {
                 dropCount = Math.min(6, dropCount + move.dropsStats);
                 desc.attackerAbility = attacker.ability;

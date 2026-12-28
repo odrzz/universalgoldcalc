@@ -46,7 +46,6 @@ export interface RawDesc {
     rivalry?: 'buffed' | 'nerfed';
     terrain?: Terrain;
     weather?: Weather;
-    dimension?: string;
     isDefenderDynamaxed?: boolean;
 }
 export declare function display(gen: Generation, attacker: Pokemon, defender: Pokemon, move: Move, field: Field, damage: Damage, rawDesc: RawDesc, notation?: string, err?: boolean): string;

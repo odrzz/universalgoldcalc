@@ -1,5 +1,5 @@
 import { State } from './state';
-import { GameType, Weather, Terrain, Dimension } from './data/interface';
+import { GameType, Weather, Terrain } from './data/interface';
 export declare class Field implements State.Field {
     gameType: GameType;
     weather?: Weather;
@@ -7,7 +7,6 @@ export declare class Field implements State.Field {
     isMagicRoom: boolean;
     isWonderRoom: boolean;
     isGravity: boolean;
-    dimension?: Dimension;
     isAuraBreak?: boolean;
     isFairyAura?: boolean;
     isDarkAura?: boolean;
@@ -19,7 +18,6 @@ export declare class Field implements State.Field {
     defenderSide: Side;
     constructor(field?: Partial<State.Field>);
     hasWeather(...weathers: Weather[]): boolean;
-    hasDimension(...dims: Dimension[]): boolean;
     hasTerrain(...terrains: Terrain[]): boolean;
     swap(): this;
     clone(): Field;

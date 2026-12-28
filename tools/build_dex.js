@@ -497,12 +497,11 @@ if (!fs.existsSync(layoutFile)) {
 // ---- Universal Gold forms (the dex's Forms tab): numbers read from the game's settings, plus example icons
 const ugForms = { cfg: {}, examples: [] };
 {
-  // settings live in 001_Config.rb, plus Solar's (036_Solar.rb) and the dimensions' (038_Dimensions.rb)
-  const cfgSrc = ['001_Config.rb', '036_Solar.rb', '038_Dimensions.rb'].map((f) => path.join(gameDir, 'Plugins', 'Cosmic Variants', f))
+  // settings live in 001_Config.rb, plus Solar's (036_Solar.rb)
+  const cfgSrc = ['001_Config.rb', '036_Solar.rb'].map((f) => path.join(gameDir, 'Plugins', 'Cosmic Variants', f))
     .filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
   for (const k of ['FULL_ODDS', 'STELLAR_ODDS', 'NOVA_ODDS', 'SOLAR_ODDS', 'PARTIAL_ODDS', 'PARTIAL_STELLAR_ODDS', 'PARTIAL_NOVA_ODDS',
-    'PARTIAL_SOLAR_ODDS', 'CHARM_EXTRA_ROLLS', 'FIRST_ENCOUNTER_ODDS', 'TRAINER_FORM_ODDS', 'RIFT_LEVELS_UNDER',
-    'AURORA_HEAL_DIV', 'HORIZON_TOLL_DIV', 'SCORCHED_HEAL_MULT']) {
+    'PARTIAL_SOLAR_ODDS', 'CHARM_EXTRA_ROLLS', 'FIRST_ENCOUNTER_ODDS', 'TRAINER_FORM_ODDS', 'RIFT_LEVELS_UNDER']) {
     const m = cfgSrc.match(new RegExp(`^\\s*${k}\\s*=\\s*([\\d.]+)`, 'm'));
     if (m) ugForms.cfg[k] = +m[1];
   }

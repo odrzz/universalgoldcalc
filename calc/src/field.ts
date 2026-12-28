@@ -1,5 +1,5 @@
 import {State} from './state';
-import {GameType, Weather, Terrain, Dimension} from './data/interface';
+import {GameType, Weather, Terrain} from './data/interface';
 
 export class Field implements State.Field {
   gameType: GameType;
@@ -8,7 +8,6 @@ export class Field implements State.Field {
   isMagicRoom: boolean;
   isWonderRoom: boolean;
   isGravity: boolean;
-  dimension?: Dimension;
   isAuraBreak?: boolean;
   isFairyAura?: boolean;
   isDarkAura?: boolean;
@@ -25,9 +24,7 @@ export class Field implements State.Field {
     this.weather = field.weather;
     this.isMagicRoom = !!field.isMagicRoom;
     this.isWonderRoom = !!field.isWonderRoom;
-    this.dimension = field.dimension;
-    // Universal Gold: Gravity Well grounds everything, like Gravity
-    this.isGravity = !!field.isGravity || field.dimension === 'Gravity Well';
+    this.isGravity = !!field.isGravity;
     this.isAuraBreak = field.isAuraBreak || false;
     this.isFairyAura = field.isFairyAura || false;
     this.isDarkAura = field.isDarkAura || false;
@@ -42,11 +39,6 @@ export class Field implements State.Field {
 
   hasWeather(...weathers: Weather[]) {
     return !!(this.weather && weathers.includes(this.weather));
-  }
-
-  /** Universal Gold: is this dimension open? */
-  hasDimension(...dims: Dimension[]) {
-    return !!(this.dimension && dims.includes(this.dimension));
   }
 
   hasTerrain(...terrains: Terrain[]) {
@@ -66,7 +58,6 @@ export class Field implements State.Field {
       isMagicRoom: this.isMagicRoom,
       isWonderRoom: this.isWonderRoom,
       isGravity: this.isGravity,
-      dimension: this.dimension,
       attackerSide: this.attackerSide,
       defenderSide: this.defenderSide,
       isAuraBreak: this.isAuraBreak,

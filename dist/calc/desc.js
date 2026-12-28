@@ -353,7 +353,6 @@ function getHazards(gen, defender, defenderSide) {
 function getEndOfTurn(gen, attacker, defender, move, field) {
     var damage = 0;
     var texts = [];
-    var heal = function (amount) { return (field.hasDimension('Scorched') && amount > 0 ? Math.floor(amount / 2) : amount); };
     if (field.hasWeather('Sun', 'Harsh Sunshine')) {
         if (defender.hasAbility('Dry Skin', 'Solar Power')) {
             damage -= Math.floor(defender.maxHP() / 8);
@@ -362,11 +361,11 @@ function getEndOfTurn(gen, attacker, defender, move, field) {
     }
     else if (field.hasWeather('Rain', 'Heavy Rain')) {
         if (defender.hasAbility('Dry Skin')) {
-            damage += heal(Math.floor(defender.maxHP() / 8));
+            damage += Math.floor(defender.maxHP() / 8);
             texts.push('Dry Skin recovery');
         }
         else if (defender.hasAbility('Rain Dish')) {
-            damage += heal(Math.floor(defender.maxHP() / 16));
+            damage += Math.floor(defender.maxHP() / 16);
             texts.push('Rain Dish recovery');
         }
     }
@@ -380,7 +379,7 @@ function getEndOfTurn(gen, attacker, defender, move, field) {
     }
     else if (field.hasWeather('Hail', 'Snow')) {
         if (defender.hasAbility('Ice Body')) {
-            damage += heal(Math.floor(defender.maxHP() / 16));
+            damage += Math.floor(defender.maxHP() / 16);
             texts.push('Ice Body recovery');
         }
         else if (!defender.hasType('Ice') &&
@@ -393,12 +392,12 @@ function getEndOfTurn(gen, attacker, defender, move, field) {
     }
     var loseItem = move.named('Knock Off') && !defender.hasAbility('Sticky Hold');
     if (defender.hasItem('Leftovers') && !loseItem) {
-        damage += heal(Math.floor(defender.maxHP() / 16));
+        damage += Math.floor(defender.maxHP() / 16);
         texts.push('Leftovers recovery');
     }
     else if (defender.hasItem('Black Sludge') && !loseItem) {
         if (defender.hasType('Poison')) {
-            damage += heal(Math.floor(defender.maxHP() / 16));
+            damage += Math.floor(defender.maxHP() / 16);
             texts.push('Black Sludge recovery');
         }
         else if (!defender.hasAbility('Magic Guard', 'Klutz')) {
@@ -422,19 +421,19 @@ function getEndOfTurn(gen, attacker, defender, move, field) {
             texts.push('Liquid Ooze damage');
         }
         else {
-            damage += heal(Math.floor(attacker.maxHP() / (gen.num >= 2 ? 8 : 16)));
+            damage += Math.floor(attacker.maxHP() / (gen.num >= 2 ? 8 : 16));
             texts.push('Leech Seed recovery');
         }
     }
     if (field.hasTerrain('Grassy')) {
         if ((0, util_2.isGrounded)(defender, field)) {
-            damage += heal(Math.floor(defender.maxHP() / 16));
+            damage += Math.floor(defender.maxHP() / 16);
             texts.push('Grassy Terrain recovery');
         }
     }
     if (defender.hasStatus('psn')) {
         if (defender.hasAbility('Poison Heal')) {
-            damage += heal(Math.floor(defender.maxHP() / 8));
+            damage += Math.floor(defender.maxHP() / 8);
             texts.push('Poison Heal');
         }
         else if (!defender.hasAbility('Magic Guard')) {
@@ -444,7 +443,7 @@ function getEndOfTurn(gen, attacker, defender, move, field) {
     }
     else if (defender.hasStatus('tox')) {
         if (defender.hasAbility('Poison Heal')) {
-            damage += heal(Math.floor(defender.maxHP() / 8));
+            damage += Math.floor(defender.maxHP() / 8);
             texts.push('Poison Heal');
         }
         else if (!defender.hasAbility('Magic Guard')) {
@@ -507,13 +506,6 @@ function getEndOfTurn(gen, attacker, defender, move, field) {
         (field.defenderSide.volcalith || move.named('G-Max Volcalith'))) {
         damage -= Math.floor(defender.maxHP() / 6);
         texts.push('Volcalith damage');
-    }
-    if (field.hasDimension('Crystal Lock') && defender.curHP() > 0) {
-        damage += Math.floor(defender.maxHP() / 16);
-        texts.push('Aurora recovery');
-    }
-    if (field.hasDimension('Scorched') && texts.some(function (t) { return /recovery|Poison Heal/.test(t); })) {
-        texts.push('healing halved by Scorched');
     }
     return { damage: damage, texts: texts };
 }
@@ -790,8 +782,6 @@ function buildDescription(description, attacker, defender) {
     else if (description.terrain) {
         output += ' in ' + description.terrain + ' Terrain';
     }
-    if (description.dimension)
-        output += ' in ' + description.dimension;
     if (description.isReflect) {
         output += ' through Reflect';
     }
