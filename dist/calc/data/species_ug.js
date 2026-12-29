@@ -886,7 +886,7 @@ exports.UG_SPECIES = {
     "Morgrem": { "types": ["Dark", "Fairy"], "bs": { "hp": 65, "at": 60, "df": 45, "sa": 75, "sd": 55, "sp": 70 }, "weightkg": 12.5, "nfe": true, "gender": "M", "abilities": { "0": "Prankster", "1": "Frisk", "H": "Suppression" } },
     "Grimmsnarl": { "types": ["Dark", "Fairy"], "bs": { "hp": 95, "at": 120, "df": 65, "sa": 75, "sd": 75, "sp": 80 }, "weightkg": 61, "gender": "M", "abilities": { "0": "Prankster", "1": "Frisk", "H": "Suppression" }, "otherFormes": ["Grimmsnarl-Gmax"] },
     "Obstagoon": { "types": ["Dark", "Normal"], "bs": { "hp": 93, "at": 90, "df": 101, "sa": 60, "sd": 81, "sp": 95 }, "weightkg": 46, "abilities": { "0": "Reckless", "1": "Guts", "H": "Defiant" } },
-    "Perrserker": { "types": ["Steel"], "bs": { "hp": 70, "at": 110, "df": 100, "sa": 50, "sd": 60, "sp": 50 }, "weightkg": 28, "abilities": { "0": "Battle Armor", "1": "Tough Claws", "H": "Steely Spirit" } },
+    "Perrserker": { "types": ["Steel"], "bs": { "hp": 70, "at": 110, "df": 100, "sa": 50, "sd": 60, "sp": 50 }, "weightkg": 28, "abilities": { "0": "Battle Armor", "1": "Tough Claws", "H": "Intimidate" } },
     "Cursola": { "types": ["Ghost"], "bs": { "hp": 90, "at": 45, "df": 70, "sa": 145, "sd": 130, "sp": 30 }, "weightkg": 0.4, "abilities": { "0": "Regenerator", "1": "Cursed Body", "H": "Perish Body" } },
     "Sirfetch’d": { "types": ["Fighting"], "bs": { "hp": 62, "at": 135, "df": 95, "sa": 68, "sd": 82, "sp": 65 }, "weightkg": 117, "abilities": { "0": "Steadfast", "1": "Sharpness", "H": "Scrappy" } },
     "Mr. Rime": { "types": ["Ice", "Psychic"], "bs": { "hp": 80, "at": 85, "df": 75, "sa": 110, "sd": 100, "sp": 70 }, "weightkg": 58.2, "abilities": { "0": "Screen Cleaner", "1": "Snow Warning", "H": "Ice Body" } },
