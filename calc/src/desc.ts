@@ -735,9 +735,34 @@ function predictTotal(
   return total;
 }
 
+// 16 evenly spread values of the total of several hits, each with its own roll (lowest and highest included)
+function sumOfRolls(d: number[], hits: number) {
+  let totals: {[total: number]: number} = {0: 1};
+  for (let i = 0; i < hits; i++) {
+    const next: {[total: number]: number} = {};
+    for (const total of Object.keys(totals).map(Number)) {
+      for (const roll of d) next[total + roll] = (next[total + roll] || 0) + totals[total] / d.length;
+    }
+    totals = next;
+  }
+  const sorted = Object.keys(totals).map(Number).sort((a, b) => a - b);
+  const result = [];
+  for (let i = 0; i < 16; i++) {
+    let left = (i + 0.5) / 16;
+    let k = 0;
+    while (k < sorted.length - 1 && (left -= totals[sorted[k]]) > 0) k++;
+    result.push(sorted[k]);
+  }
+  result[0] = sorted[0];
+  result[15] = sorted[sorted.length - 1];
+  return result;
+}
+
 function squashMultihit(gen: Generation, d: number[], hits: number, err = true) {
   if (d.length === 1) {
     return [d[0] * hits];
+  } else if (hits > 5 && hits < 10) { // Universal Gold: Population Bomb that misses early
+    return sumOfRolls(d, hits);
   } else if (gen.num === 1) {
     const r = [];
     for (let i = 0; i < d.length; i++) {
@@ -779,7 +804,7 @@ function squashMultihit(gen: Generation, d: number[], hits: number, err = true) 
       return [
         10 * d[0], 10 * d[4], 3 * d[4] + 7 * d[5], 5 * d[5] + 5 * d[6], 10 * d[6],
         5 * d[6] + 5 * d[7], 10 * d[7], 7 * d[7] + 3 * d[8], 3 * d[7] + 7 * d[8], 10 * d[8],
-        5 * d[8] + 5 * d[9], 4 * d[9], 5 * d[9] + 5 * d[10], 7 * d[10] + 3 * d[11], 10 * d[11],
+        5 * d[8] + 5 * d[9], 10 * d[9], 5 * d[9] + 5 * d[10], 7 * d[10] + 3 * d[11], 10 * d[11],
         10 * d[15],
       ];
     default:

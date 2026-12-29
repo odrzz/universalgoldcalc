@@ -226,11 +226,11 @@ export function calculateSMSSSV(
       type = 'Dark';
     }
   } else if (move.named('Raging Bull')) {
-    if (attacker.named('Tauros-Paldea')) {
+    if (attacker.named('Tauros-Paldea', 'Tauros-Paldea-Combat')) {
       type = 'Fighting';
-    } else if (attacker.named('Tauros-Paldea-Fire')) {
+    } else if (attacker.named('Tauros-Paldea-Fire', 'Tauros-Paldea-Blaze')) {
       type = 'Fire';
-    } else if (attacker.named('Tauros-Paldea-Water')) {
+    } else if (attacker.named('Tauros-Paldea-Water', 'Tauros-Paldea-Aqua')) {
       type = 'Water';
     }
   }

@@ -46,6 +46,9 @@ var Move = (function () {
                 else if (options.hits) {
                     this.hits = options.hits;
                 }
+                else if (data.multihit[1] > 5) {
+                    this.hits = data.multihit[1];
+                }
                 else {
                     this.hits = (options.ability === 'Skill Link' || options.ability === 'Triple Assault')
                         ? data.multihit[1]

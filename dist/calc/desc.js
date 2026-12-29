@@ -15,6 +15,17 @@ var __read = (this && this.__read) || function (o, n) {
     }
     return ar;
 };
+var __values = (this && this.__values) || function(o) {
+    var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
+    if (m) return m.call(o);
+    if (o && typeof o.length === "number") return {
+        next: function () {
+            if (o && i >= o.length) o = void 0;
+            return { value: o && o[i++], done: !o };
+        }
+    };
+    throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
+};
 exports.__esModule = true;
 
 var result_1 = require("./result");
@@ -562,10 +573,58 @@ function predictTotal(damage, eot, hits, timesUsed, toxicCounter, maxHP) {
     }
     return total;
 }
+function sumOfRolls(d, hits) {
+    var e_1, _a, e_2, _b;
+    var totals = { 0: 1 };
+    for (var i = 0; i < hits; i++) {
+        var next = {};
+        try {
+            for (var _c = (e_1 = void 0, __values(Object.keys(totals).map(Number))), _d = _c.next(); !_d.done; _d = _c.next()) {
+                var total = _d.value;
+                try {
+                    for (var d_1 = (e_2 = void 0, __values(d)), d_1_1 = d_1.next(); !d_1_1.done; d_1_1 = d_1.next()) {
+                        var roll = d_1_1.value;
+                        next[total + roll] = (next[total + roll] || 0) + totals[total] / d.length;
+                    }
+                }
+                catch (e_2_1) { e_2 = { error: e_2_1 }; }
+                finally {
+                    try {
+                        if (d_1_1 && !d_1_1.done && (_b = d_1["return"])) _b.call(d_1);
+                    }
+                    finally { if (e_2) throw e_2.error; }
+                }
+            }
+        }
+        catch (e_1_1) { e_1 = { error: e_1_1 }; }
+        finally {
+            try {
+                if (_d && !_d.done && (_a = _c["return"])) _a.call(_c);
+            }
+            finally { if (e_1) throw e_1.error; }
+        }
+        totals = next;
+    }
+    var sorted = Object.keys(totals).map(Number).sort(function (a, b) { return a - b; });
+    var result = [];
+    for (var i = 0; i < 16; i++) {
+        var left = (i + 0.5) / 16;
+        var k = 0;
+        while (k < sorted.length - 1 && (left -= totals[sorted[k]]) > 0)
+            k++;
+        result.push(sorted[k]);
+    }
+    result[0] = sorted[0];
+    result[15] = sorted[sorted.length - 1];
+    return result;
+}
 function squashMultihit(gen, d, hits, err) {
     if (err === void 0) { err = true; }
     if (d.length === 1) {
         return [d[0] * hits];
+    }
+    else if (hits > 5 && hits < 10) {
+        return sumOfRolls(d, hits);
     }
     else if (gen.num === 1) {
         var r = [];
@@ -609,7 +668,7 @@ function squashMultihit(gen, d, hits, err) {
                 return [
                     10 * d[0], 10 * d[4], 3 * d[4] + 7 * d[5], 5 * d[5] + 5 * d[6], 10 * d[6],
                     5 * d[6] + 5 * d[7], 10 * d[7], 7 * d[7] + 3 * d[8], 3 * d[7] + 7 * d[8], 10 * d[8],
-                    5 * d[8] + 5 * d[9], 4 * d[9], 5 * d[9] + 5 * d[10], 7 * d[10] + 3 * d[11], 10 * d[11],
+                    5 * d[8] + 5 * d[9], 10 * d[9], 5 * d[9] + 5 * d[10], 7 * d[10] + 3 * d[11], 10 * d[11],
                     10 * d[15],
                 ];
             default:

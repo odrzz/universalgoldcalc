@@ -479,7 +479,7 @@ function moveExtras(code) {
   if (/^HitTwoToFiveTimes/.test(code)) extra.multihit = [2, 5];
   else if (/^HitTwoTimes/.test(code)) extra.multihit = 2;
   else if (/^HitThreeTimes/.test(code)) extra.multihit = 3;
-  else if (/^HitTenTimes/.test(code)) extra.multihit = 10;
+  else if (/^HitTenTimes/.test(code)) extra.multihit = [1, 10];
   if (/^RecoilQuarterOfDamageDealt/.test(code)) extra.recoil = [1, 4];
   else if (/^RecoilThirdOfDamageDealt/.test(code)) extra.recoil = [33, 100];
   else if (/^RecoilHalfOfDamageDealt/.test(code)) extra.recoil = [1, 2];

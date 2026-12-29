@@ -96,6 +96,8 @@ export class Move implements State.Move {
           this.hits = data.multihit;
         } else if (options.hits) {
           this.hits = options.hits;
+        } else if (data.multihit[1] > 5) {
+          this.hits = data.multihit[1]; // Population Bomb: all 10, unless one misses
         } else {
           this.hits = (options.ability === 'Skill Link' || (options.ability as string) === 'Triple Assault')
             ? data.multihit[1]

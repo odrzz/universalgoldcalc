@@ -307,7 +307,7 @@ $(".percent-hp").keyup(function () {
 });
 
 $(".ability").bind("keyup change", function () {
-	$(this).closest(".poke-info").find(".move-hits").val($(this).val() === 'Skill Link' ? 5 : 3);
+	$(this).closest(".poke-info").find(".move-hits").each(function () { setMoveHits($(this)); });
 
 	var ability = $(this).closest(".poke-info").find(".ability").val();
 
@@ -446,6 +446,19 @@ $(".status").bind("keyup change", function () {
 	}
 });
 
+// Universal Gold: the hits list goes as far as the move does (2-5, or 1-10 for Population Bomb)
+function setMoveHits(select) {
+	var move = moves[select.siblings("select.move-selector").val()] || {};
+	var range = Array.isArray(move.multihit) ? move.multihit : [2, 5];
+	var options = "";
+	for (var n = range[0]; n <= range[1]; n++) {
+		options += '<option value="' + n + '">' + n + (n === 1 ? " hit" : " hits") + "</option>";
+	}
+	var ability = select.closest(".poke-info").find("select.ability").val();
+	var most = range[1] > 5 || ability === "Skill Link" || ability === "Triple Assault";
+	select.html(options).val(most ? range[1] : Math.min(3, range[1]));
+}
+
 var lockerMove = "";
 // auto-update move details on select
 $(".move-selector").change(function () {
@@ -503,9 +516,7 @@ $(".move-selector").change(function () {
 	if (Array.isArray(move.multihit)) {
 		moveGroupObj.children(".stat-drops").hide();
 		moveGroupObj.children(".move-hits").show();
-		var pokemon = $(this).closest(".poke-info");
-		var moveHits = (pokemon.find(".ability").val() === 'Skill Link') ? 5 : 3;
-		moveGroupObj.children(".move-hits").val(moveHits);
+		setMoveHits(moveGroupObj.children(".move-hits"));
 	} else if (dropsStats) {
 		moveGroupObj.children(".move-hits").hide();
 		moveGroupObj.children(".stat-drops").show();
