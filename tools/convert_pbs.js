@@ -498,8 +498,6 @@ for (const [id, m] of Object.entries(movesPBS)) {
     category: m.Category || 'Status',
     bp: Number(m.Power) || 0,
     priority: Number(m.Priority) || 0,
-    // Shown next to the damage: the AI's last tie-break is the move with more PP left
-    pp: Number(m.TotalPP) || 0,
   };
   for (const [flag, field] of Object.entries(FLAG_FIELDS)) entry[field] = flags.includes(flag);
   if (TARGETS[m.Target]) entry.target = TARGETS[m.Target];
