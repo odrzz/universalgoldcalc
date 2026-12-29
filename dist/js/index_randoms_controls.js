@@ -75,6 +75,7 @@ function performCalculations(pP2, double) {
 		});
 		$(resultLocations[0 + double][i].move + " + label").text(p1.moves[i].name.replace("Hidden Power", "HP"));
 		$(resultLocations[0 + double][i].damage).text(result.moveDesc(notation));
+		showPP(resultLocations[0 + double][i].damage, p1.moves[i].name);
 
 		// P2
 		result = damageResults[1 + double][i];
@@ -89,6 +90,7 @@ function performCalculations(pP2, double) {
 		});
 		$(resultLocations[1 + double][i].move + " + label").text(p2.moves[i].name.replace("Hidden Power", "HP"));
 		$(resultLocations[1 + double][i].damage).text(result.moveDesc(notation));
+		showPP(resultLocations[1 + double][i].damage, p2.moves[i].name);
 
 		// BOTH
 		var bestMove;
@@ -118,6 +120,16 @@ function performCalculations(pP2, double) {
 	}
 	bestResult.prop("checked", true);
 	bestResult.change();
+}
+
+// Universal Gold: the move's PP after its damage. When everything else ties, the AI picks the move with more PP left.
+function showPP(damageSpan, moveName) {
+	var span = $(damageSpan);
+	var move = moves[moveName] || {};
+	var pp = move.pp || (/^Hidden Power/.test(moveName) && (moves['Hidden Power'] || {}).pp) || 0;
+	var tag = span.next(".ug-pp");
+	if (!tag.length) tag = $('<span class="ug-pp" title="Full PP. If moves tie, the AI picks the one with more PP left."></span>').insertAfter(span);
+	tag.text(pp ? pp + " PP" : "");
 }
 
 // Universal Gold: lowest and highest total damage of a move, for the color codes. Parental Bond and

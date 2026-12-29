@@ -357,6 +357,12 @@ th {
 .main-result-group {
     margin: 2em 0 1em;
 }
+.ug-pp {
+    margin-left: 0.6em;
+    font-size: 0.8em;
+    opacity: 0.7;
+    white-space: nowrap;
+}
 .result-move-header {
     font-size: 0.8em;
     font-weight: bold;
