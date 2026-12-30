@@ -1672,10 +1672,6 @@ window.UGSPLITS = {
     },
     {
      "t": "enc",
-     "key": "59,0"
-    },
-    {
-     "t": "enc",
      "key": "new-split6-port"
     }
    ],
