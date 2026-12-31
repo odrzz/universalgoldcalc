@@ -1838,11 +1838,15 @@ window.UGSPLITS = {
     },
     {
      "t": "trainer",
-     "sec": "JUGGLER,Irwin"
+     "sec": "JUGGLER,Percy"
     },
     {
      "t": "trainer",
      "sec": "BIRDKEEPER,Bryan"
+    },
+    {
+     "t": "trainer",
+     "sec": "POKEMONTRAINER_Marnie,Marnie"
     },
     {
      "t": "label",
@@ -1917,9 +1921,15 @@ window.UGSPLITS = {
     },
     {
      "t": "item",
-     "item": "AIRBALLOON",
+     "item": "BINDINGBAND",
      "qty": 1,
      "note": "Needs Surf - pond island"
+    },
+    {
+     "t": "item",
+     "item": "TM199",
+     "qty": 1,
+     "note": "From Marnie"
     },
     {
      "t": "label",
