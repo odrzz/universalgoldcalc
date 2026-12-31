@@ -209,6 +209,8 @@ export function checkIntimidate(gen: Generation, source: Pokemon, target: Pokemo
     target.hasAbility('Clear Body', 'White Smoke', 'Hyper Cutter', 'Full Metal Body') ||
     // More abilities now block Intimidate in Gen 8+ (DaWoblefet, Cloudy Mistral)
     (gen.num >= 8 && target.hasAbility('Inner Focus', 'Own Tempo', 'Oblivious', 'Scrappy')) ||
+    // Universal Gold: Big Pecks blocks every stat drop, Siege of Justice can't be intimidated
+    ['Big Pecks', 'Siege of Justice'].includes(target.ability as string) ||
     target.hasItem('Clear Amulet') ||
     // Universal Gold: opponents can't lower a Universal Pokemon's stats (Contrary/Guard Dog still raise)
     (target.passive() === 'universal' && !target.hasAbility('Contrary', 'Guard Dog'));

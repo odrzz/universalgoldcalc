@@ -236,6 +236,7 @@ exports.checkWonderRoom = checkWonderRoom;
 function checkIntimidate(gen, source, target) {
     var blocked = target.hasAbility('Clear Body', 'White Smoke', 'Hyper Cutter', 'Full Metal Body') ||
         (gen.num >= 8 && target.hasAbility('Inner Focus', 'Own Tempo', 'Oblivious', 'Scrappy')) ||
+        ['Big Pecks', 'Siege of Justice'].includes(target.ability) ||
         target.hasItem('Clear Amulet') ||
         (target.passive() === 'universal' && !target.hasAbility('Contrary', 'Guard Dog'));
     if (source.hasAbility('Intimidate') && source.abilityOn && !blocked) {
