@@ -900,7 +900,9 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
             attacker.hasStatus('brn') && move.category === 'Special') ||
         (attacker.hasAbility('Toxic Boost') &&
             attacker.hasStatus('psn', 'tox') && move.category === 'Physical') ||
-        (attacker.hasAbility('Mega Launcher') && move.named.apply(move, __spreadArray([], __read(MEGA_LAUNCHER_MOVES), false))) ||
+        (attacker.hasAbility('Mega Launcher') &&
+            (!!move.flags.pulse || move.named.apply(move, __spreadArray([], __read(MEGA_LAUNCHER_MOVES), false)))) ||
+        (attacker.hasAbility('Ballistics') && move.named.apply(move, __spreadArray([], __read(BALLISTICS_MOVES), false))) ||
         (attacker.hasAbility('Strong Jaw') && move.flags.bite) ||
         (attacker.hasAbility('Steely Spirit') && move.hasType('Steel')) ||
         (attacker.hasAbility('Sharpness') && move.flags.slicing) ||
@@ -1405,6 +1407,10 @@ function hasTerrainSeed(pokemon) {
 var MEGA_LAUNCHER_MOVES = [
     'Aura Sphere', 'Dark Pulse', 'Dragon Pulse', 'Water Pulse', 'Origin Pulse', 'Terrain Pulse',
     'Flash Cannon', 'Armor Cannon', 'Hydro Cannon', 'Zap Cannon', 'Fleur Cannon', 'Dynamax Cannon',
+];
+var BALLISTICS_MOVES = [
+    'Shadow Ball', 'Energy Ball', 'Mist Ball', 'Electro Ball', 'Gyro Ball', 'Ice Ball', 'Pyro Ball',
+    'Weather Ball', 'Fireball', 'Sludge Bomb', 'Seed Bomb', 'Mud Bomb', 'Magnet Bomb', 'Egg Bomb', 'Syrup Bomb',
 ];
 var COLLIMATOR_MOVES = [
     'Ice Beam', 'Hyper Beam', 'Signal Beam', 'Solar Beam', 'Psybeam', 'Bubble Beam', 'Charge Beam',

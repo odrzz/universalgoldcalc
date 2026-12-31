@@ -1081,8 +1081,11 @@ export function calculateBPModsSMSSSV(
       attacker.hasStatus('brn') && move.category === 'Special') ||
     (attacker.hasAbility('Toxic Boost') &&
       attacker.hasStatus('psn', 'tox') && move.category === 'Physical') ||
-    // Universal Gold: Mega Launcher boosts its own list of pulse and cannon moves
-    (attacker.hasAbility('Mega Launcher') && move.named(...MEGA_LAUNCHER_MOVES)) ||
+    // Universal Gold: Mega Launcher boosts every move with the Pulse flag (moves.txt), and the cannons listed here
+    (attacker.hasAbility('Mega Launcher') &&
+      (!!move.flags.pulse || move.named(...MEGA_LAUNCHER_MOVES))) ||
+    // Universal Gold: Ballistics, moves with Ball or Bomb in the name
+    (attacker.hasAbility('Ballistics') && move.named(...BALLISTICS_MOVES)) ||
     (attacker.hasAbility('Strong Jaw') && move.flags.bite) ||
     (attacker.hasAbility('Steely Spirit') && move.hasType('Steel')) ||
     (attacker.hasAbility('Sharpness') && move.flags.slicing) ||
@@ -1714,6 +1717,11 @@ function hasTerrainSeed(pokemon: Pokemon) {
 const MEGA_LAUNCHER_MOVES = [
   'Aura Sphere', 'Dark Pulse', 'Dragon Pulse', 'Water Pulse', 'Origin Pulse', 'Terrain Pulse',
   'Flash Cannon', 'Armor Cannon', 'Hydro Cannon', 'Zap Cannon', 'Fleur Cannon', 'Dynamax Cannon',
+];
+
+const BALLISTICS_MOVES = [
+  'Shadow Ball', 'Energy Ball', 'Mist Ball', 'Electro Ball', 'Gyro Ball', 'Ice Ball', 'Pyro Ball',
+  'Weather Ball', 'Fireball', 'Sludge Bomb', 'Seed Bomb', 'Mud Bomb', 'Magnet Bomb', 'Egg Bomb', 'Syrup Bomb',
 ];
 
 const COLLIMATOR_MOVES = [
