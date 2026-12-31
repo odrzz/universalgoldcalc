@@ -1637,6 +1637,10 @@ window.UGSPLITS = {
      "sec": "COOLTRAINER_F,Alina"
     },
     {
+     "t": "trainer",
+     "sec": "POKEMONTRAINER_Skyla,Skyla"
+    },
+    {
      "t": "label",
      "text": "Vermilion City"
     },
@@ -1721,6 +1725,18 @@ window.UGSPLITS = {
      "item": "TM236",
      "qty": 1,
      "note": ""
+    },
+    {
+     "t": "item",
+     "item": "TM197",
+     "qty": 1,
+     "note": "From Skyla"
+    },
+    {
+     "t": "item",
+     "item": "FLOATSTONE",
+     "qty": 1,
+     "note": "From Skyla, for the propeller from Route 5"
     },
     {
      "t": "label",
