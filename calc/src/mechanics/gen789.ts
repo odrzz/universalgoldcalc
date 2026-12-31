@@ -311,6 +311,8 @@ export function calculateSMSSSV(
   const effectivenessAgainst = (t: TypeName) => {
     if (attacker.hasAbility('Fulminate') && move.hasType('Electric') && t === 'Ground') return 1;
     if (attacker.hasAbility('Corrosion') && move.hasType('Poison') && t === 'Steel') return 1;
+    // Universal Gold: Spatial Tear (Palkia), Dragon hits Fairy
+    if (attacker.hasAbility('Spatial Tear') && move.hasType('Dragon') && t === 'Fairy') return 1;
     const eff = getMoveEffectiveness(gen, move, t, isGhostRevealed, field.isGravity, isRingTarget);
     // Universal Gold: Overcharge, Electric moves hit resisting types for normal damage
     if (attacker.hasAbility('Overcharge') && move.hasType('Electric') && eff > 0 && eff < 1) return 1;
@@ -1125,6 +1127,8 @@ export function calculateBPModsSMSSSV(
       field.hasWeather('Sand') && move.hasType('Rock', 'Ground', 'Steel')) ||
     (attacker.hasAbility('Analytic') &&
       (turnOrder !== 'first' || field.defenderSide.isSwitching === 'out')) ||
+    // Universal Gold: Propeller Tail, if it moves first
+    (attacker.hasAbility('Propeller Tail') && (turnOrder === 'first' || move.priority > 0)) ||
     (attacker.hasAbility('Tough Claws') && move.flags.contact) ||
     (attacker.hasAbility('Punk Rock') && move.flags.sound) ||
     // Universal Gold: Lead Foot (kicks) and Collimator (beams), 1.3x
@@ -1625,6 +1629,12 @@ export function calculateFinalModsSMSSSV(
   if (!field.isMagicRoom && defender.orb() === 'stellar' && typeEffectiveness > 1) {
     finalMods.push(3072);
     desc.defenderItem = defender.item;
+  }
+
+  // Universal Gold: Huddle halves the first hit after coming in (checkbox)
+  if (defender.hasAbility('Huddle') && defender.abilityOn && !attacker.hasAbility('Parental Bond (Child)')) {
+    finalMods.push(2048);
+    desc.defenderAbility = defender.ability;
   }
 
   if (defender.hasAbility('Multiscale', 'Shadow Shield') &&

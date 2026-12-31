@@ -300,6 +300,8 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
             return 1;
         if (attacker.hasAbility('Corrosion') && move.hasType('Poison') && t === 'Steel')
             return 1;
+        if (attacker.hasAbility('Spatial Tear') && move.hasType('Dragon') && t === 'Fairy')
+            return 1;
         var eff = (0, util_2.getMoveEffectiveness)(gen, move, t, isGhostRevealed, field.isGravity, isRingTarget);
         if (attacker.hasAbility('Overcharge') && move.hasType('Electric') && eff > 0 && eff < 1)
             return 1;
@@ -939,6 +941,7 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
             field.hasWeather('Sand') && move.hasType('Rock', 'Ground', 'Steel')) ||
         (attacker.hasAbility('Analytic') &&
             (turnOrder !== 'first' || field.defenderSide.isSwitching === 'out')) ||
+        (attacker.hasAbility('Propeller Tail') && (turnOrder === 'first' || move.priority > 0)) ||
         (attacker.hasAbility('Tough Claws') && move.flags.contact) ||
         (attacker.hasAbility('Punk Rock') && move.flags.sound) ||
         (attacker.hasAbility('Lead Foot') && move.named.apply(move, __spreadArray([], __read(LEAD_FOOT_MOVES), false))) ||
@@ -1328,6 +1331,10 @@ function calculateFinalModsSMSSSV(gen, attacker, defender, move, field, desc, is
     if (!field.isMagicRoom && defender.orb() === 'stellar' && typeEffectiveness > 1) {
         finalMods.push(3072);
         desc.defenderItem = defender.item;
+    }
+    if (defender.hasAbility('Huddle') && defender.abilityOn && !attacker.hasAbility('Parental Bond (Child)')) {
+        finalMods.push(2048);
+        desc.defenderAbility = defender.ability;
     }
     if (defender.hasAbility('Multiscale', 'Shadow Shield') &&
         defender.curHP() === defender.maxHP() &&
