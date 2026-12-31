@@ -1649,6 +1649,14 @@ window.UGSPLITS = {
      "sec": "POKEMONTRAINER_Blue,Blue,2"
     },
     {
+     "t": "trainer",
+     "sec": "POKEMONTRAINER_Korrina,Korrina"
+    },
+    {
+     "t": "trainer",
+     "sec": "BOSSRIFT,vermilion"
+    },
+    {
      "t": "label",
      "text": "Vermilion City Gym"
     },
@@ -1785,6 +1793,18 @@ window.UGSPLITS = {
      "note": "From Blue"
     },
     {
+     "t": "item",
+     "item": "TM184",
+     "qty": 1,
+     "note": "From Korrina"
+    },
+    {
+     "t": "item",
+     "item": "TM180",
+     "qty": 1,
+     "note": "From Mega Steelix"
+    },
+    {
      "t": "label",
      "text": "Vermilion Port"
     },
@@ -1808,14 +1828,6 @@ window.UGSPLITS = {
   },
   "7": {
    "trainers": [
-    {
-     "t": "label",
-     "text": "Vermilion City"
-    },
-    {
-     "t": "trainer",
-     "sec": "BOSSRIFT,route11"
-    },
     {
      "t": "label",
      "text": "Route 35"
