@@ -1943,7 +1943,7 @@ window.UGSPLITS = {
     },
     {
      "t": "item",
-     "item": "ROCKYHELMET",
+     "item": "BRIGHTPOWDER",
      "qty": 1,
      "note": ""
     },
@@ -1952,6 +1952,12 @@ window.UGSPLITS = {
      "item": "TM105",
      "qty": 1,
      "note": ""
+    },
+    {
+     "t": "item",
+     "item": "TM195",
+     "qty": 1,
+     "note": "From Ariana"
     },
     {
      "t": "label",
